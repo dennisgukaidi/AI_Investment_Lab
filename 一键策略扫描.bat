@@ -1,12 +1,12 @@
 @echo off
-chcp 65001 >nul
 setlocal EnableExtensions
+set "PYTHONIOENCODING=gbk"
 cd /d "%~dp0"
 
-title AI Investment Lab - ç­–ç•¥æ‰«æ
+title AI Investment Lab - ²ßÂÔÉ¨Ãè
 echo ============================================================
-echo   AI Investment Lab  ä¸€é”®ç­–ç•¥æ‰«æï¼ˆä¸é‡æ–°æ‹‰å…¨é‡æ•°æ®ï¼‰
-echo   é€‚ç”¨: æ•°æ®å·²æ›´æ–°ï¼Œåªæƒ³å¿«é€Ÿå‡ºå†³ç­–æ‘˜è¦
+echo   AI Investment Lab  Ò»¼ü²ßÂÔÉ¨Ãè£¨²»ÖØĞÂÀ­È«Á¿Êı¾İ£©
+echo   ÊÊÓÃ: Êı¾İÒÑ¸üĞÂ£¬Ö»Ïë¿ìËÙ³ö¾ö²ßÕªÒª
 echo ============================================================
 echo.
 
@@ -15,12 +15,12 @@ for /f "tokens=1-3 delims=/ " %%a in ("%DATE%") do set D=%%a%%b%%c
 set "LOG=logs\run_radar_%RANDOM%.log"
 
 if not exist ".venv\Scripts\python.exe" (
-    echo [ERR] æœªæ‰¾åˆ° .venv\Scripts\python.exe
+    echo [ERR] Î´ÕÒµ½ .venv\Scripts\python.exe
     pause
     exit /b 1
 )
 
-echo æ­£åœ¨æ‰«æ...
+echo ÕıÔÚÉ¨Ãè...
 ".venv\Scripts\python.exe" -u scripts\strategy_radar.py --verbose
 set "EC=%ERRORLEVEL%"
 
@@ -32,10 +32,10 @@ if exist "output\decision_latest.md" (
 )
 
 echo.
-if "%EC%"=="0" (echo [OK] å®Œæˆ) else (echo [WARN] é€€å‡ºç  %EC%)
-echo å†³ç­–æ‘˜è¦: output\decision_latest.md
-echo å†³ç­–è¡¨:   output\decision_latest.csv
-echo ä¿¡å·å¤ç›˜: output\signal_review_latest.md
+if "%EC%"=="0" (echo [OK] Íê³É) else (echo [WARN] ÍË³öÂë %EC%)
+echo ¾ö²ßÕªÒª: output\decision_latest.md
+echo ¾ö²ß±í:   output\decision_latest.csv
+echo ĞÅºÅ¸´ÅÌ: output\signal_review_latest.md
 echo.
 pause
 endlocal

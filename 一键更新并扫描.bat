@@ -1,13 +1,13 @@
 @echo off
-chcp 65001 >nul
 setlocal EnableExtensions
+set "PYTHONIOENCODING=gbk"
 cd /d "%~dp0"
 
-title AI Investment Lab - æ¯æ—¥ä¸€é”®æ›´æ–°
+title AI Investment Lab - Ã¿ÈÕÒ»¼ü¸üĞÂ
 echo ============================================================
-echo   AI Investment Lab  æ¯æ—¥ä¸€é”®ï¼šæ›´æ–°æ•°æ® + ç­–ç•¥æ‰«æ + å†³ç­–æ‘˜è¦
-echo   ç›®å½•: %CD%
-echo   æ—¶é—´: %DATE% %TIME%
+echo   AI Investment Lab  Ã¿ÈÕÒ»¼ü£º¸üĞÂÊı¾İ + ²ßÂÔÉ¨Ãè + ¾ö²ßÕªÒª
+echo   Ä¿Â¼: %CD%
+echo   Ê±¼ä: %DATE% %TIME%
 echo ============================================================
 echo.
 
@@ -15,15 +15,15 @@ if not exist "logs" mkdir logs
 set "LOG=logs\run_daily_last.log"
 
 if not exist ".venv\Scripts\python.exe" (
-    echo [ERR] æœªæ‰¾åˆ°è™šæ‹Ÿç¯å¢ƒ .venv
-    echo       è¯·å…ˆåœ¨æœ¬ç›®å½•æ‰§è¡Œ: python -m venv .venv
-    echo       ç„¶å: .venv\Scripts\pip install ib_insync pandas numpy yfinance textblob
+    echo [ERR] Î´ÕÒµ½ĞéÄâ»·¾³ .venv
+    echo       ÇëÏÈÔÚ±¾Ä¿Â¼Ö´ĞĞ: python -m venv .venv
+    echo       È»ºó: .venv\Scripts\pip install ib_insync pandas numpy yfinance textblob
     pause
     exit /b 1
 )
 
-echo [1/3] æ¿€æ´»è™šæ‹Ÿç¯å¢ƒå¹¶è¿è¡Œå®Œæ•´æµæ°´çº¿...
-echo       æ—¥å¿—: %LOG%
+echo [1/3] ¼¤»îĞéÄâ»·¾³²¢ÔËĞĞÍêÕûÁ÷Ë®Ïß...
+echo       ÈÕÖ¾: %LOG%
 echo.
 
 ".venv\Scripts\python.exe" -u scripts\run_full_pipeline.py 1> "%LOG%" 2>&1
@@ -31,33 +31,33 @@ set "EC=%ERRORLEVEL%"
 
 echo.
 if "%EC%"=="0" (
-    echo [OK] æµæ°´çº¿ç»“æŸï¼Œé€€å‡ºç  0
+    echo [OK] Á÷Ë®Ïß½áÊø£¬ÍË³öÂë 0
 ) else (
-    echo [WARN] æµæ°´çº¿é€€å‡ºç  %EC% â€” è¯·æŸ¥çœ‹æ—¥å¿—
+    echo [WARN] Á÷Ë®ÏßÍË³öÂë %EC% ¡ª Çë²é¿´ÈÕÖ¾
 )
 
 echo.
-echo [2/3] å°è´¦å›å¡«ä¸å¤ç›˜ï¼ˆè‹¥é›·è¾¾å·²å†™å…¥ä¿¡å·ï¼‰...
+echo [2/3] Ì¨ÕË»ØÌîÓë¸´ÅÌ£¨ÈôÀ×´ïÒÑĞ´ÈëĞÅºÅ£©...
 ".venv\Scripts\python.exe" -u scripts\signal_ledger.py --fill-outcomes --review 1>> "%LOG%" 2>&1
 
 echo.
-echo [3/3] æ‰“å¼€ä»Šæ—¥å†³ç­–æ‘˜è¦...
+echo [3/3] ´ò¿ª½ñÈÕ¾ö²ßÕªÒª...
 if exist "output\decision_latest.md" (
     start "" "output\decision_latest.md"
 ) else (
-    echo [WARN] æœªæ‰¾åˆ° output\decision_latest.md
+    echo [WARN] Î´ÕÒµ½ output\decision_latest.md
 )
 if exist "output\decision_latest.csv" (
     echo       CSV: output\decision_latest.csv
 )
 if exist "output\signal_review_latest.md" (
-    echo       å¤ç›˜: output\signal_review_latest.md
+    echo       ¸´ÅÌ: output\signal_review_latest.md
 )
 
 echo.
 echo ============================================================
-echo   å®Œæˆã€‚ä¼˜å…ˆé˜…è¯»: output\decision_latest.md
-echo   å®Œæ•´æ—¥å¿—: %LOG%
+echo   Íê³É¡£ÓÅÏÈÔÄ¶Á: output\decision_latest.md
+echo   ÍêÕûÈÕÖ¾: %LOG%
 echo ============================================================
 echo.
 pause

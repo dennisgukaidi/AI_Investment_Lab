@@ -1,11 +1,10 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
 
 if exist "output\decision_latest.md" (
     start "" "output\decision_latest.md"
 ) else (
-    echo å°šæœªç”Ÿæˆ decision_latest.mdï¼Œè¯·å…ˆè¿è¡Œã€Œä¸€é”®ç­–ç•¥æ‰«æ.batã€æˆ–ã€Œä¸€é”®æ›´æ–°å¹¶æ‰«æ.batã€
+    echo ÉĞÎ´Éú³É decision_latest.md£¬ÇëÏÈÔËĞĞ¡¸Ò»¼ü²ßÂÔÉ¨Ãè.bat¡¹»ò¡¸Ò»¼ü¸üĞÂ²¢É¨Ãè.bat¡¹
     pause
     exit /b 1
 )
