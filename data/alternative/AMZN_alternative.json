@@ -1,6 +1,6 @@
 {
   "ticker": "AMZN",
-  "collected_at": "2026-06-17T01:11:38.966363+00:00",
+  "collected_at": "2026-08-04T02:49:57.610584+00:00",
   "google_trends": {
     "error": "The request failed: Google returned a response with code 429"
   },
@@ -9,16 +9,16 @@
     "mention_count": 0,
     "top_posts": [],
     "note": "Reddit sentiment analysis requires API configuration",
-    "last_updated": "2026-06-17T01:11:38.958106+00:00"
+    "last_updated": "2026-08-04T02:49:57.601726+00:00"
   },
   "news_sentiment_aggregate": {
-    "average_sentiment": 0.068,
-    "sentiment_category": "neutral",
+    "average_sentiment": 0.134,
+    "sentiment_category": "positive",
     "news_count": 50,
     "sentiment_distribution": {
-      "positive": 14,
-      "negative": 6,
-      "neutral": 30
+      "positive": 29,
+      "negative": 4,
+      "neutral": 17
     }
   }
 }

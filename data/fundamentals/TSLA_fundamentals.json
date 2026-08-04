@@ -1,25 +1,25 @@
 {
   "ticker": "TSLA",
-  "collected_at": "2026-06-17T01:11:45.823199+00:00",
+  "collected_at": "2026-08-04T02:50:02.897618+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 371.2477,
-      "forward_pe": 161.86725,
-      "pb_ratio": 18.480158,
-      "ps_ratio": 15.5272455
+      "pe_ratio": 295.4862,
+      "forward_pe": 145.13142,
+      "pb_ratio": 14.37793,
+      "ps_ratio": 12.276419
     },
     "financial_health": {
-      "debt_to_equity": 18.738,
-      "current_ratio": 2.043,
-      "roe": 0.04901,
-      "roa": 0.022330001
+      "debt_to_equity": 18.373,
+      "current_ratio": 1.941,
+      "roe": 0.046669997,
+      "roa": 0.019299999
     },
     "growth_indicators": {
-      "eps_growth": 0.166,
+      "eps_growth": -0.049,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 1519791243264,
+      "market_cap": 1272070275072,
       "industry": "Auto Manufacturers",
       "sector": "Consumer Cyclical"
     }

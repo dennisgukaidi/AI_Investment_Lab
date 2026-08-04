@@ -1,6 +1,6 @@
 {
   "ticker": "AMD",
-  "collected_at": "2026-06-17T01:12:49.029119+00:00",
+  "collected_at": "2026-08-04T02:50:52.480664+00:00",
   "google_trends": {
     "error": "The request failed: Google returned a response with code 429"
   },
@@ -9,16 +9,16 @@
     "mention_count": 0,
     "top_posts": [],
     "note": "Reddit sentiment analysis requires API configuration",
-    "last_updated": "2026-06-17T01:12:49.020689+00:00"
+    "last_updated": "2026-08-04T02:50:52.468605+00:00"
   },
   "news_sentiment_aggregate": {
     "average_sentiment": 0.088,
     "sentiment_category": "neutral",
     "news_count": 50,
     "sentiment_distribution": {
-      "positive": 22,
+      "positive": 21,
       "negative": 5,
-      "neutral": 23
+      "neutral": 24
     }
   }
 }

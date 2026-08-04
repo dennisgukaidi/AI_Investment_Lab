@@ -1,6 +1,6 @@
 {
   "ticker": "AXP",
-  "collected_at": "2026-06-17T01:12:09.484979+00:00",
+  "collected_at": "2026-08-04T02:50:20.259687+00:00",
   "google_trends": {
     "error": "The request failed: Google returned a response with code 429"
   },
@@ -9,16 +9,16 @@
     "mention_count": 0,
     "top_posts": [],
     "note": "Reddit sentiment analysis requires API configuration",
-    "last_updated": "2026-06-17T01:12:09.476811+00:00"
+    "last_updated": "2026-08-04T02:50:20.250420+00:00"
   },
   "news_sentiment_aggregate": {
-    "average_sentiment": 0.078,
+    "average_sentiment": 0.09,
     "sentiment_category": "neutral",
     "news_count": 50,
     "sentiment_distribution": {
-      "positive": 16,
+      "positive": 19,
       "negative": 3,
-      "neutral": 31
+      "neutral": 28
     }
   }
 }

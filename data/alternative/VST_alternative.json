@@ -1,6 +1,6 @@
 {
   "ticker": "VST",
-  "collected_at": "2026-06-17T01:12:24.996726+00:00",
+  "collected_at": "2026-08-04T02:50:32.107034+00:00",
   "google_trends": {
     "error": "The request failed: Google returned a response with code 429"
   },
@@ -9,16 +9,16 @@
     "mention_count": 0,
     "top_posts": [],
     "note": "Reddit sentiment analysis requires API configuration",
-    "last_updated": "2026-06-17T01:12:24.988659+00:00"
+    "last_updated": "2026-08-04T02:50:32.096615+00:00"
   },
   "news_sentiment_aggregate": {
-    "average_sentiment": 0.14,
-    "sentiment_category": "positive",
+    "average_sentiment": 0.073,
+    "sentiment_category": "neutral",
     "news_count": 50,
     "sentiment_distribution": {
-      "positive": 25,
-      "negative": 3,
-      "neutral": 22
+      "positive": 17,
+      "negative": 5,
+      "neutral": 28
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "ticker": "INTC",
-  "collected_at": "2026-06-17T01:12:04.513479+00:00",
+  "collected_at": "2026-08-04T02:50:16.589611+00:00",
   "google_trends": {
     "error": "The request failed: Google returned a response with code 429"
   },
@@ -9,16 +9,16 @@
     "mention_count": 0,
     "top_posts": [],
     "note": "Reddit sentiment analysis requires API configuration",
-    "last_updated": "2026-06-17T01:12:04.505536+00:00"
+    "last_updated": "2026-08-04T02:50:16.581464+00:00"
   },
   "news_sentiment_aggregate": {
-    "average_sentiment": 0.096,
-    "sentiment_category": "neutral",
+    "average_sentiment": 0.111,
+    "sentiment_category": "positive",
     "news_count": 50,
     "sentiment_distribution": {
-      "positive": 22,
-      "negative": 6,
-      "neutral": 22
+      "positive": 25,
+      "negative": 7,
+      "neutral": 18
     }
   }
 }

@@ -59,11 +59,17 @@ python scripts/strategy_advisor.py
 python scripts/export_to_csv.py
 # 输出: data/ticker_data.csv（36 列，排序: Ticker ASC → Date DESC）
 
-# 步骤 9 — 策略扫描雷达（五模块量化监控，生成 Markdown 报告）
+# 步骤 9 — 策略扫描雷达（五模块量化监控 + 决策摘要）
 python scripts/strategy_radar.py --verbose
-# 输出: output/strategy_radar_YYYYMMDD_HHMM.md
+# 输出:
+#   output/strategy_radar_YYYYMMDD_HHMM.md   — 完整五模块详报（审计用）
+#   output/decision_YYYYMMDD_HHMM.md         — 今日决策摘要（优先阅读）
+#   output/decision_latest.md / .csv         — 固定文件名，方便每日打开
+#   output/decision_state.json               — 快照，供次日「变化视图」diff
 # 说明: 依赖 ticker_metrics 表数据，须在前 8 步全部成功后执行
-# 模块: 大盘状态 / 左侧信号 / 基本面筛选 / 持仓追踪 / 出场信号
+# 模块: 大盘状态 / 左侧信号 / 持仓追踪 / 防洗飞 / 出场信号
+# 决策摘要: 不改策略阈值，只做排序、置信度、组合约束提示与变化 diff
+# 可选: --no-decision-brief 跳过决策摘要
 ```
 
 ### 回填历史数据
@@ -101,9 +107,36 @@ python scripts/strategy_radar.py --as-of YYYY-MM-DD --force-bull
 ### 触发词 3: "策略扫描"（实时）
 
 ```bash
-# 实时四模块策略扫描
+# 实时五模块策略扫描 + 决策摘要
 python scripts/strategy_radar.py --verbose
+# 优先阅读: output/decision_latest.md
 ```
+
+### 触发词 4: "决策摘要" / "今日决策"
+
+```bash
+# 通常已随策略扫描自动生成；仅重渲染上次快照：
+python scripts/decision_brief.py --from-state
+# 阅读: output/decision_latest.md 与 decision_latest.csv
+```
+
+### 触发词 5: "信号复盘" / "台账"
+
+```bash
+python scripts/signal_ledger.py --fill-outcomes --review
+# 台账: data/signal_ledger.csv
+# 复盘: output/signal_review_latest.md
+```
+
+### 日常一键运行（免 VS Code）
+
+| 文件 | 用途 |
+|------|------|
+| `一键更新并扫描.bat` | 完整流水线 + 决策摘要 + 台账（每日推荐） |
+| `一键策略扫描.bat` | 仅雷达/决策（数据已新时） |
+| `一键打开今日决策.bat` | 只打开最新摘要/CSV/复盘 |
+
+双击即可；日志在 `logs\`。
 
 ---
 

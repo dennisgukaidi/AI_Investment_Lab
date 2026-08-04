@@ -1,25 +1,25 @@
 {
   "ticker": "GOOG",
-  "collected_at": "2026-06-17T01:11:35.826761+00:00",
+  "collected_at": "2026-08-04T02:49:55.188383+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 28.007547,
-      "forward_pe": 25.627375,
-      "pb_ratio": 9.391608,
-      "ps_ratio": 10.718098
+      "pe_ratio": 18.679539,
+      "forward_pe": 25.278887,
+      "pb_ratio": 7.318257,
+      "ps_ratio": 10.216712
     },
     "financial_health": {
-      "debt_to_equity": 20.026,
-      "current_ratio": 1.922,
-      "roe": 0.38884997,
-      "roa": 0.14641
+      "debt_to_equity": 18.859,
+      "current_ratio": 2.724,
+      "roe": 0.48676,
+      "roa": 0.12958999
     },
     "growth_indicators": {
-      "eps_growth": 0.812,
+      "eps_growth": 2.979,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 4528375070720,
+      "market_cap": 4555284152320,
       "industry": "Internet Content & Information",
       "sector": "Communication Services"
     }

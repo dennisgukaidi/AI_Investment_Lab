@@ -27,9 +27,20 @@ python scripts/init_db.py --init
 
 ## 🚀 每日一键流程（推荐）
 
+### 方式 A：双击运行（免开 VS Code）
+
+| 脚本 | 做什么 |
+|------|--------|
+| **`一键更新并扫描.bat`** | 完整更新数据 + 策略扫描 + 决策摘要 + 信号台账（**每日推荐**） |
+| **`一键策略扫描.bat`** | 只跑雷达/决策（数据已是新的时） |
+| **`一键打开今日决策.bat`** | 直接打开今日 `decision_latest.md` |
+
+运行结束后会自动打开决策摘要；完整日志在 `logs\` 目录。
+
+### 方式 B：命令行
+
 ```bash
-# 完整流水线：行情 → 新闻 → 基本面 → 宏观 → 分析 → 入库 → 精算 → CSV导出
-# 所有 ticker 自动从 data/watchlist.csv 读取，无需逐个指定
+# 完整流水线：行情 → 新闻 → 基本面 → 宏观 → 分析 → 入库 → 精算 → CSV导出 → 雷达/决策/台账
 python scripts/run_full_pipeline.py
 ```
 
@@ -61,8 +72,8 @@ python -c "import sys; sys.path.insert(0,'scripts'); from fundamental_data_colle
 ### 策略雷达回测
 
 ```bash
-# 实时扫描
-python scripts/strategy_radar.py
+# 实时扫描（同时生成决策摘要）
+python scripts/strategy_radar.py --verbose
 
 # 历史回测（指定截止日期，强制牛市模式）
 python scripts/strategy_radar.py --as-of 2026-03-30 --force-bull
@@ -78,8 +89,18 @@ python scripts/strategy_radar.py --tickers TSLA,AAPL --as-of 2026-04-08 --force-
 | `--tickers A,B,C` | 手动指定标的（默认从 watchlist.csv 读取） |
 | `--print` | 控制台打印完整报告 |
 | `--verbose` | 打印模块处理日志 |
+| `--no-decision-brief` | 跳过决策摘要生成 |
 
-报告输出到 `output/strategy_radar_asof_YYYYMMDD[_bull].md`
+**报告输出：**
+
+| 文件 | 用途 |
+|------|------|
+| `output/strategy_radar_*.md` | 五模块完整详报（审计/深挖） |
+| `output/decision_latest.md` | **每日优先阅读**：30 秒结论、P0/P1 动作、变化视图 |
+| `output/decision_latest.csv` | 标准化决策表（Excel 友好） |
+| `output/decision_state.json` | 快照，用于与上次扫描做 diff |
+
+决策摘要**不修改**你的五模块策略阈值，只做优先级排序、置信度、组合主题/相关约束提示与数据质量降权。
 
 ---
 
@@ -125,15 +146,32 @@ AI_Investment_Lab/
 │   ├── strategy_advisor.py            # ⭐核心 精算回填（UPDATE ticker_metrics）
 │   ├── export_to_csv.py               # ⭐核心 从 ticker_metrics 表直接导出 CSV（36列）
 │   ├── run_full_pipeline.py           # 一键流数据收集
+│   ├── strategy_radar.py              # 五模块策略雷达
+│   ├── decision_brief.py              # 决策摘要（雷达后自动调用）
+│   ├── signal_ledger.py               # 信号台账与事后复盘
 │   └── init_db.py                     # 数据库初始化/清理
 │
+├── 一键更新并扫描.bat           # 免 VS Code 每日完整运行
+├── 一键策略扫描.bat             # 仅扫描/决策
+├── 一键打开今日决策.bat         # 打开最新摘要
 ├── reports/                     # 生成的策略报告/日志
-│   └── strategy_{TICKER}_{YYYYMMDD}.md
-│
+├── output/                      # decision_latest + signal_review
+├── data/signal_ledger.csv       # 信号台账（自动维护）
+├── logs/                        # 一键脚本运行日志
 ├── investment_lab.db            # SQLite 数据库
 ├── rules.md                     # AI 可执行操作手册（触发词→步骤）
 └── README.md                    # 本文件
 ```
+
+## 信号台账与复盘
+
+每次 LIVE 扫描会把 P0/P1 可执行动作记入 `data/signal_ledger.csv`，并尝试回填 5/10/20 日表现。
+
+```bash
+python scripts/signal_ledger.py --fill-outcomes --review
+```
+
+阅读：`output/signal_review_latest.md`（按动作/模块的胜率与均收益）。
 
 ## 数据库（investment_lab.db）
 

@@ -1,25 +1,25 @@
 {
   "ticker": "AXP",
-  "collected_at": "2026-06-17T01:12:11.288134+00:00",
+  "collected_at": "2026-08-04T02:50:21.757384+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 20.917126,
-      "forward_pe": 16.910257,
-      "pb_ratio": 6.835854,
-      "ps_ratio": 3.3787117
+      "pe_ratio": 20.917477,
+      "forward_pe": 17.138166,
+      "pb_ratio": 6.7878313,
+      "ps_ratio": 3.2827945
     },
     "financial_health": {
-      "debt_to_equity": 177.847,
-      "current_ratio": 1.574,
-      "roe": 0.34419,
-      "roa": 0.03796
+      "debt_to_equity": 172.38,
+      "current_ratio": 1.553,
+      "roe": 0.34377,
+      "roa": 0.037920002
     },
     "growth_indicators": {
-      "eps_growth": 0.15,
+      "eps_growth": 0.078,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 232495906816,
+      "market_cap": 232792801280,
       "industry": "Credit Services",
       "sector": "Financial Services"
     }

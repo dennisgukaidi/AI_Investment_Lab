@@ -126,11 +126,14 @@ def main() -> int:
     if run_cmd([PY, "scripts/export_to_csv.py"]) != 0:
         print("[WARN] export_to_csv.py 运行失败（表格可能未更新）")
 
-    # 9) 策略扫描雷达（五模块量化监控，生成 Markdown 报告）
+    # 9) 策略扫描雷达（五模块量化监控 + 决策摘要 decision_latest.md/CSV）
     if run_cmd([PY, "scripts/strategy_radar.py", "--verbose"]) != 0:
         print("[WARN] strategy_radar.py 运行失败")
 
-    print("[OK] 全流程完成（含分析/入库/精算回填/表格导出/策略报告）")
+    print("[OK] 全流程完成（含分析/入库/精算回填/表格导出/策略报告/决策摘要/信号台账）")
+    print("[TIP] 日常决策: output/decision_latest.md")
+    print("[TIP] 信号复盘: output/signal_review_latest.md · 台账 data/signal_ledger.csv")
+    print("[TIP] 也可双击根目录「一键更新并扫描.bat」免开 VS Code")
     return 0
 
 

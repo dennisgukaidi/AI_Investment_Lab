@@ -1949,8 +1949,16 @@ else:
 
 
 def run_radar(repo: RadarDataRepo, watchlist: list[str] | None = None,
-            verbose: bool = False, force_bull: bool = False) -> str:
-    """运行完整的策略雷达扫描（五模块）。"""
+            verbose: bool = False, force_bull: bool = False) -> dict[str, Any]:
+    """运行完整的策略雷达扫描（五模块）。
+
+    Returns:
+        结构化上下文字典，至少包含：
+          - report: 完整 Markdown 雷达报告
+          - left_signals / right_evaluations / washout_results / module5_results
+          - active_holdings / enriched_holdings / kelly_results
+          - macro_result / watchlist 等（供 decision_brief 使用）
+    """
     if watchlist is None:
         watchlist = _read_watchlist_symbols()
 
@@ -2088,7 +2096,31 @@ def run_radar(repo: RadarDataRepo, watchlist: list[str] | None = None,
     )
     report = generator.generate()
 
-    return report
+    # 预取 metrics，供决策摘要层使用（避免 brief 再连库细节耦合）
+    metrics_by_ticker: dict[str, dict[str, Any]] = {}
+    tickers_for_metrics = set(gatekeeper.monitored_tickers) | set(active_holdings.keys())
+    for t in tickers_for_metrics:
+        row = repo.get_latest_ticker_metrics(t)
+        if row:
+            metrics_by_ticker[t] = row
+
+    return {
+        "report": report,
+        "macro_result": macro_result,
+        "system_status": gatekeeper.system_status,
+        "monitored_tickers": list(gatekeeper.monitored_tickers),
+        "excluded_tickers": dict(gatekeeper.excluded_tickers),
+        "left_signals": left_signals,
+        "right_evaluations": right_evaluations,
+        "washout_results": washout_results,
+        "active_holdings": active_holdings,
+        "enriched_holdings": enriched_holdings,
+        "kelly_results": kelly_results,
+        "module5_results": module5_results,
+        "watchlist": list(watchlist),
+        "metrics_by_ticker": metrics_by_ticker,
+        "force_bull": force_bull,
+    }
 
 
 def main():
@@ -2112,6 +2144,8 @@ def main():
                         help="在控制台打印完整报告")
     parser.add_argument("--verbose", action="store_true",
                         help="打印详细处理过程")
+    parser.add_argument("--no-decision-brief", action="store_true",
+                        help="跳过决策摘要（decision_*.md / CSV）生成")
 
     args = parser.parse_args()
 
@@ -2153,12 +2187,15 @@ def main():
     print("=" * 60)
     print()
 
-    report = run_radar(repo, watchlist=watchlist, verbose=args.verbose,
+    result = run_radar(repo, watchlist=watchlist, verbose=args.verbose,
                        force_bull=force_bull)
+    report = result["report"]
 
     # 确定输出路径
     if args.output:
         output_path = pathlib.Path(args.output)
+        # 从自定义路径尽量解析 date_tag
+        date_tag = output_path.stem.replace("strategy_radar_", "")
     else:
         if as_of_date:
             date_tag = as_of_date.replace("-", "")
@@ -2174,12 +2211,36 @@ def main():
     output_path.write_text(report, encoding="utf-8")
     print(f"[OK] 报告已保存至: {output_path}")
 
+    # ---- 决策摘要层（延续五模块策略，输出更可执行） ----
+    if not args.no_decision_brief:
+        try:
+            from decision_brief import generate_decision_brief
+
+            mode = "LIVE"
+            if as_of_date:
+                mode = f"ASOF_{as_of_date}" + ("_FORCE_BULL" if force_bull else "")
+            result["mode"] = mode
+            result["scan_date"] = as_of_date or datetime.now().strftime("%Y-%m-%d")
+            result["radar_report_path"] = str(output_path)
+            paths = generate_decision_brief(result, output_dir=OUTPUT_DIR, date_tag=date_tag)
+            print(f"[OK] 决策摘要: {paths['md']}")
+            print(f"[OK] 决策表CSV: {paths['csv']}")
+            print(f"[OK] 快捷打开: {paths['latest_md']}")
+            if paths.get("ledger"):
+                print(f"[OK] 信号台账: {paths['ledger']} "
+                      f"(写入/更新 {paths.get('ledger_appended', '?')} 条)")
+            if paths.get("review"):
+                print(f"[OK] 信号复盘: {paths['review']}")
+        except Exception as e:
+            print(f"[WARN] 决策摘要生成失败（雷达报告仍可用）: {e}")
+
     if args.print_report:
         print("\n" + report)
 
     print()
     print("=" * 60)
-    print("  扫描完成。")
+    print("  扫描完成。优先阅读 output/decision_latest.md")
+    print("  信号台账 data/signal_ledger.csv · 复盘 output/signal_review_latest.md")
     print("=" * 60)
 
 

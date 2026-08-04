@@ -1,15 +1,15 @@
 {
   "ticker": "VST",
-  "collected_at": "2026-06-17T01:12:26.784302+00:00",
+  "collected_at": "2026-08-04T02:50:33.627359+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 26.479134,
-      "forward_pe": 14.435823,
-      "pb_ratio": 20.457888,
-      "ps_ratio": 2.7503476
+      "pe_ratio": 26.03339,
+      "forward_pe": 15.096408,
+      "pb_ratio": 16.891247,
+      "ps_ratio": 2.704049
     },
     "financial_health": {
-      "debt_to_equity": 355.187,
+      "debt_to_equity": 366.613,
       "current_ratio": 0.896,
       "roe": 0.42898,
       "roa": 0.06022
@@ -19,7 +19,7 @@
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 53480509440,
+      "market_cap": 52580233216,
       "industry": "Utilities - Independent Power Producers",
       "sector": "Utilities"
     }

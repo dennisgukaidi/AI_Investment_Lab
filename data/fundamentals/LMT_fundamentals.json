@@ -1,25 +1,25 @@
 {
   "ticker": "LMT",
-  "collected_at": "2026-06-17T01:12:21.732620+00:00",
+  "collected_at": "2026-08-04T02:50:29.770067+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 25.979158,
-      "forward_pe": 16.701445,
-      "pb_ratio": 16.459875,
-      "ps_ratio": 1.6452823
+      "pe_ratio": 21.634315,
+      "forward_pe": 17.922325,
+      "pb_ratio": 15.379308,
+      "ps_ratio": 1.7569572
     },
     "financial_health": {
-      "debt_to_equity": 276.365,
-      "current_ratio": 1.135,
-      "roe": 0.6764,
-      "roa": 0.07226
+      "debt_to_equity": 234.238,
+      "current_ratio": 1.193,
+      "roe": 0.89165,
+      "roa": 0.08638
     },
     "growth_indicators": {
-      "eps_growth": -0.131,
+      "eps_growth": 4.368,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 123570569216,
+      "market_cap": 135310303232,
       "industry": "Aerospace & Defense",
       "sector": "Industrials"
     }

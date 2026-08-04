@@ -1,12 +1,12 @@
 {
   "ticker": "COST",
-  "collected_at": "2026-06-17T01:12:41.213475+00:00",
+  "collected_at": "2026-08-04T02:50:46.038159+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 49.26011,
-      "forward_pe": 43.608875,
-      "pb_ratio": 26.468159,
-      "ps_ratio": 1.4904327
+      "pe_ratio": 47.967827,
+      "forward_pe": 42.12713,
+      "pb_ratio": 25.593649,
+      "ps_ratio": 1.4411888
     },
     "financial_health": {
       "debt_to_equity": 60.257,
@@ -19,7 +19,7 @@
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 437571682304,
+      "market_cap": 423114276864,
       "industry": "Discount Stores",
       "sector": "Consumer Defensive"
     }

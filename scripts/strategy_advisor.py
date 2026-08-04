@@ -180,11 +180,11 @@ class EnhancedDataRepository:
         # 风险对冲位
         risk_matrix = data.get("risk_matrix", {})
         risk_positioning = RiskPositioning(
-            latest_price=risk_matrix.get("latest_close", 0.0),
-            latest_atr=risk_matrix.get("latest_atr", 0.0),
-            stop_1x5_atr=risk_matrix.get("stop_1x5_atr", 0.0),
-            tp_aggressive=risk_matrix.get("tp_aggressive", 0.0),
-            rr_score=risk_matrix.get("rr_score", 0.0),
+            latest_price=risk_matrix.get("latest_close", 0.0) or 0.0,
+            latest_atr=risk_matrix.get("latest_atr", 0.0) or 0.0,
+            stop_1x5_atr=risk_matrix.get("stop_1x5_atr", 0.0) or 0.0,
+            tp_aggressive=risk_matrix.get("tp_aggressive", 0.0) or 0.0,
+            rr_score=risk_matrix.get("rr_score", 0.0) or 0.0,
         )
         
         # 估值指标（增强）

@@ -1,25 +1,25 @@
 {
   "ticker": "INTC",
-  "collected_at": "2026-06-17T01:12:06.296548+00:00",
+  "collected_at": "2026-08-04T02:50:18.073103+00:00",
   "current_ratios": {
     "valuation_ratios": {
       "pe_ratio": null,
-      "forward_pe": 75.92662,
-      "pb_ratio": 5.277991,
-      "ps_ratio": 10.942345
+      "forward_pe": 44.665646,
+      "pb_ratio": 5.2422376,
+      "ps_ratio": 8.048183
     },
     "financial_health": {
-      "debt_to_equity": 36.028,
-      "current_ratio": 2.312,
-      "roe": -0.02911,
-      "roa": 0.0063099996
+      "debt_to_equity": 48.997,
+      "current_ratio": 1.604,
+      "roe": -0.10715,
+      "roa": 0.0141199995
     },
     "growth_indicators": {
       "eps_growth": null,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 588293275648,
+      "market_cap": 459003985920,
       "industry": "Semiconductors",
       "sector": "Technology"
     }
