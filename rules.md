@@ -90,6 +90,28 @@ python scripts/export_to_csv.py
 python scripts/strategy_radar.py --verbose
 ```
 
+### 免费数据基础（行情/宏观/SEC/账本对账）
+
+```bash
+# 首次或季度回填：watchlist + 基准 10 年日线、FRED 利率/信用利差，并重建市场状态表
+python scripts/download_market_history.py --period 10y
+
+# 每日增量（run_full_pipeline.py 已自动调用）：只更新最近 3 个月
+python scripts/download_market_history.py --period 3mo
+
+# SEC EDGAR 历史财务（周/月更新一次即可）
+# 可用环境变量 SEC_USER_AGENT="你的名字 邮箱" 覆盖默认请求头
+python scripts/download_sec_fundamentals.py --since 2015-01-01
+
+# 手动 holdings.csv 只读对账：输出 output/holdings_reconciliation.md
+python scripts/reconcile_holdings.py
+```
+
+新增数据表：`prices_daily`（含 SPY/QQQ/RSP/^VIX/^VIX3M 与 watchlist 长历史）、
+`macro_series`（FRED）、`market_regime_daily`（由价格+宏观派生）、
+`sec_fundamentals`（SEC XBRL 事实，含 filed 日期）、`ingest_runs`（采集日志）。
+所有采集均可用 `--skip-prices` / `--skip-macro` / `--skip-regime` 等参数拆分执行。
+
 ### 触发词 2: "策略回测 YYYY-MM-DD"
 
 ```bash
@@ -146,4 +168,3 @@ python scripts/signal_ledger.py --fill-outcomes --review
 # 在项目根目录运行（会按 `data/watchlist.csv` 遍历并校验各类数据文件）：
 python scripts/run_full_pipeline.py
 ```
-

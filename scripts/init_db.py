@@ -29,6 +29,113 @@ def _connect() -> sqlite3.Connection:
     return conn
 
 
+def _create_data_foundation_tables(cur: sqlite3.Cursor) -> None:
+    """Create tables for free market history, macro series, SEC facts and regime data."""
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS prices_daily (
+            ticker      TEXT NOT NULL,
+            date        TEXT NOT NULL,
+            open        REAL,
+            high        REAL,
+            low         REAL,
+            close       REAL,
+            adj_close   REAL,
+            volume      REAL,
+            source      TEXT NOT NULL DEFAULT 'yfinance',
+            fetched_at  TEXT NOT NULL,
+            PRIMARY KEY (ticker, date)
+        )
+        """
+    )
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_prices_daily_date ON prices_daily(date)")
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS macro_series (
+            series_id   TEXT NOT NULL,
+            date        TEXT NOT NULL,
+            value       REAL NOT NULL,
+            source      TEXT NOT NULL DEFAULT 'FRED',
+            fetched_at  TEXT NOT NULL,
+            PRIMARY KEY (series_id, date)
+        )
+        """
+    )
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS sec_fundamentals (
+            ticker          TEXT NOT NULL,
+            cik             TEXT NOT NULL,
+            taxonomy        TEXT NOT NULL,
+            concept         TEXT NOT NULL,
+            unit            TEXT NOT NULL,
+            period_start    TEXT NOT NULL DEFAULT '',
+            period_end      TEXT NOT NULL,
+            fiscal_year     INTEGER,
+            fiscal_period   TEXT,
+            form            TEXT NOT NULL DEFAULT '',
+            filed           TEXT NOT NULL DEFAULT '',
+            value           REAL,
+            accession       TEXT NOT NULL DEFAULT '',
+            frame           TEXT,
+            fetched_at      TEXT NOT NULL,
+            PRIMARY KEY (ticker, taxonomy, concept, unit, period_start, period_end, form, filed, accession)
+        )
+        """
+    )
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_sec_fundamentals_lookup ON sec_fundamentals(ticker, concept, period_end)")
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS market_regime_daily (
+            date                    TEXT PRIMARY KEY,
+            spy_close               REAL,
+            spy_ma200               REAL,
+            spy_above_ma200         INTEGER,
+            qqq_close               REAL,
+            qqq_ma200               REAL,
+            qqq_above_ma200         INTEGER,
+            vix_close               REAL,
+            vix3m_close             REAL,
+            vix_term_ratio          REAL,
+            hy_oas                  REAL,
+            baa10y                  REAL,
+            dgs10                   REAL,
+            real_yield_10y          REAL,
+            yield_curve_10y2y       REAL,
+            rsp_spy_ratio           REAL,
+            rsp_spy_20d_change      REAL,
+            spy_drawdown_252d       REAL,
+            qqq_drawdown_252d       REAL,
+            computed_at             TEXT NOT NULL
+        )
+        """
+    )
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS ingest_runs (
+            run_id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            task            TEXT NOT NULL,
+            started_at      TEXT NOT NULL,
+            finished_at     TEXT,
+            status          TEXT,
+            rows_written    INTEGER NOT NULL DEFAULT 0,
+            message         TEXT
+        )
+        """
+    )
+    # Migration for databases created before baa10y was added.
+    regime_cols = {row[1] for row in cur.execute("PRAGMA table_info(market_regime_daily)")}
+    if "baa10y" not in regime_cols:
+        cur.execute("ALTER TABLE market_regime_daily ADD COLUMN baa10y REAL")
+
+
+def ensure_data_foundation_tables(conn: sqlite3.Connection) -> None:
+    """Ensure the free-data tables exist on an existing connection."""
+    cur = conn.cursor()
+    _create_data_foundation_tables(cur)
+    conn.commit()
+
+
 def init_db() -> None:
     """创建所需的表结构（如果尚未存在）。"""
     conn = _connect()
@@ -125,6 +232,7 @@ def init_db() -> None:
         """
     )
 
+    _create_data_foundation_tables(cur)
     conn.commit()
     conn.close()
 

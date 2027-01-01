@@ -56,6 +56,26 @@ python scripts/run_full_pipeline.py
 | 精算 | `strategy_advisor.py` | 回填拥挤度/凯利/相关性 |
 | 导出 | `export_to_csv.py` | → `data/ticker_data.csv` |
 
+## 免费数据基础（2027-01 新增）
+
+```bash
+# 首次回填：10 年日线（watchlist + SPY/QQQ/RSP/^VIX/^VIX3M）+ FRED 利率/信用利差
+python scripts/download_market_history.py --period 10y
+
+# 每日增量（完整流水线已自动执行）
+python scripts/download_market_history.py --period 3mo
+
+# SEC EDGAR 历史财务事实（按申报日，周/月更新一次即可）
+python scripts/download_sec_fundamentals.py --since 2015-01-01
+
+# 只读对账手动持仓 CSV，输出 output/holdings_reconciliation.md
+python scripts/reconcile_holdings.py
+```
+
+新增表：`prices_daily`、`macro_series`、`market_regime_daily`、`sec_fundamentals`、`ingest_runs`。
+数据源：Yahoo Finance（yfinance，免费非官方）、FRED graph CSV、SEC EDGAR。
+SEC 下载建议设置 `SEC_USER_AGENT` 环境变量（包含联系邮箱）；FRED 无需 API key。
+
 ---
 
 ### 单独更新基本面数据（PEG 通道专用）

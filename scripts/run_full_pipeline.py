@@ -71,6 +71,11 @@ def main() -> int:
     if run_cmd([PY, "scripts/macroeconomic_data_collector.py"]) != 0:
         print("[WARN] macroeconomic_data_collector 失败")
 
+    # 3b) Free market/regime history (incremental). SEC fundamentals are updated
+    # separately because they only change with filings.
+    if run_cmd([PY, "scripts/download_market_history.py", "--period", "3mo"]) != 0:
+        print("[WARN] download_market_history.py 失败")
+
     # 4) Alternative & fundamental per ticker
     for t in tickers:
         if run_cmd([PY, "scripts/alternative_data_collector.py", t]) != 0:
@@ -124,6 +129,10 @@ def main() -> int:
     # 故在精算/导出/扫描之前按 raw CSV/JSON/插值三路回填。脚本幂等。
     if run_cmd([PY, "scripts/backfill_close_price.py"]) != 0:
         print("[WARN] backfill_close_price.py 运行失败（不中止）")
+
+    # 6c) 手动持仓账本只读对账（不修改 holdings.csv，仅输出报告）
+    if run_cmd([PY, "scripts/reconcile_holdings.py"]) != 0:
+        print("[WARN] reconcile_holdings.py 运行失败（不中止）")
 
     # 7) 精算回填（默认遍历全部 ticker，静默 UPDATE DB）
     if run_cmd([PY, "scripts/strategy_advisor.py"]) != 0:
