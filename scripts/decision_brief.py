@@ -69,6 +69,9 @@ URGENCY_RANK = {"P0": 0, "P1": 1, "P2": 2}
 # 与现有持仓高相关时，新建左侧降级为 WATCH
 CORR_HARD_CAP = 0.70
 
+# Maximum number of open FIFO lots per ticker for new add recommendations.
+MAX_OPEN_TRANCHES = 3
+
 
 @dataclass
 class DecisionCard:
@@ -244,6 +247,8 @@ def build_cards(ctx: dict[str, Any]) -> list[DecisionCard]:
     kelly_results: dict = ctx.get("kelly_results") or {}
     module5: dict = ctx.get("module5_results") or {}
     metrics_by_ticker: dict = ctx.get("metrics_by_ticker") or {}
+    portfolio_risk: dict = ctx.get("portfolio_risk") or {}
+    risk_budget_exhausted = bool(portfolio_risk.get("exhausted"))
 
     cards: list[DecisionCard] = []
     acted: set[str] = set()
@@ -267,11 +272,8 @@ def build_cards(ctx: dict[str, Any]) -> list[DecisionCard]:
             action, priority, size = "EXIT", "P0", "清仓/锁定"
         elif tag in ("REDUCE_POSITION", "PORTFOLIO_REBALANCE", "REDUCE_DEFENSIVE"):
             action, priority, size = "TRIM", "P0", "减 1/3~1/2"
-        elif tag in ("VALUE_HOLD",) or "DEEP_VALUE" in detail.upper() or "VALUE_HOLD" in detail.upper():
-            if "DEEP_VALUE" in detail.upper() or "补仓" in detail:
-                action, priority, size = "WATCH", "P1", "待左侧确认后补"
-            else:
-                action, priority, size = "HOLD", "P1", "卧倒不动"
+        elif tag in ("VALUE_HOLD", "HOLD_WAIT"):
+            action, priority, size = "HOLD", "P1", "持有等待，停止补仓"
         else:
             action, priority, size = "TRIM", "P1", "按报告执行"
 
@@ -322,11 +324,19 @@ def build_cards(ctx: dict[str, Any]) -> list[DecisionCard]:
             paths.append("路径A动能修复")
         if w.get("path_b_triggered"):
             paths.append("路径B指标共振")
+        action = "REBUY"
+        priority = "P0"
+        conflict_text = "" if macro_ok else "大盘非 OPERATIONAL，回补需人工确认"
+        if risk_budget_exhausted:
+            action = "WATCH"
+            priority = "P2"
+            conf = min(conf, 35)
+            conflict_text = "组合回撤达到 30% 上限，暂停补仓/回补"
         cards.append(
             DecisionCard(
                 date=date_str,
-                priority="P0",
-                action="REBUY",
+                priority=priority,
+                action=action,
                 ticker=ticker,
                 size_pct="10%-15% 试探",
                 price=_fmt_price(price),
@@ -337,7 +347,7 @@ def build_cards(ctx: dict[str, Any]) -> list[DecisionCard]:
                 why=w.get("recommendation") or " + ".join(paths),
                 module="M4",
                 data_quality=dq["label"],
-                conflict="" if macro_ok else "大盘非 OPERATIONAL，回补需人工确认",
+                conflict=conflict_text,
                 mode=mode,
             )
         )
@@ -378,6 +388,21 @@ def build_cards(ctx: dict[str, Any]) -> list[DecisionCard]:
             action = "ADD"
             priority = "P1"
             size = "左侧补仓 5%-10%"
+
+        if risk_budget_exhausted and action in ("BUY_LEFT", "ADD"):
+            action = "HOLD" if ticker in active_holdings else "WATCH"
+            priority = "P2"
+            conf = min(conf, 35)
+            conflict = (conflict + "；" if conflict else "") + "组合回撤达到 30% 上限，暂停补仓"
+        open_lots = len((active_holdings.get(ticker) or {}).get("lots", []))
+        if action == "ADD" and open_lots >= MAX_OPEN_TRANCHES:
+            action = "HOLD"
+            priority = "P2"
+            conf = min(conf, 35)
+            conflict = (
+                (conflict + "；" if conflict else "")
+                + f"已持有 {open_lots} 个批次，达到最多 {MAX_OPEN_TRANCHES} 批限制，停止补仓"
+            )
 
         why = " | ".join(
             filter(
@@ -437,6 +462,17 @@ def build_cards(ctx: dict[str, Any]) -> list[DecisionCard]:
             priority = "P2"
             conflict = f"已超凯利目标（实际{_fmt_pct(actual_w)} > 目标{_fmt_pct(target_w)}×1.2）"
             conf = min(conf, 50)
+        if action == "ADD" and risk_budget_exhausted:
+            action = "HOLD"
+            priority = "P2"
+            conf = min(conf, 35)
+            conflict = "组合回撤达到 30% 上限，暂停加仓"
+        open_lots = len((active_holdings.get(ticker) or {}).get("lots", []))
+        if action == "ADD" and open_lots >= MAX_OPEN_TRANCHES:
+            action = "HOLD"
+            priority = "P2"
+            conf = min(conf, 35)
+            conflict = f"已持有 {open_lots} 个批次，达到最多 {MAX_OPEN_TRANCHES} 批限制，停止加仓"
 
         if ticker in acted and action == "ADD":
             # 已有更优先卡片，跳过重复 ADD
@@ -699,7 +735,7 @@ def render_markdown(
     status = meta.get("system_status", "UNKNOWN")
     spy = meta.get("spy_regime", "unknown")
     mode = meta.get("mode", "LIVE")
-    status_icon = "🟢" if status == "OPERATIONAL" else "🔴"
+    status_icon = {"OPERATIONAL": "🟢", "CAUTION": "🟡"}.get(status, "🔴")
 
     # 统计
     actions_today = [c for c in cards if c.action not in ("HOLD", "SKIP") and c.priority in ("P0", "P1")]
@@ -744,6 +780,16 @@ def render_markdown(
         )
     else:
         lines.append("- **组合**：未能计算总市值（检查 holdings.csv 与行情）")
+
+    pr = meta.get("portfolio_risk") or {}
+    if pr.get("high_water_mark") is not None:
+        dd = pr.get("drawdown")
+        dd_text = f"{dd:.1%}" if isinstance(dd, (int, float)) else "—"
+        budget_state = "已触发：停止补仓" if pr.get("exhausted") else "未触发，可继续按规则补仓"
+        lines.append(
+            f"- **风险预算**：组合权益 `${pr.get('equity', 0):,.0f}` · 高水位 `${pr.get('high_water_mark', 0):,.0f}` · "
+            f"当前回撤 `{dd_text}` / 上限 `30%` → {budget_state}"
+        )
 
     themes = portfolio.get("themes") or {}
     heavy = [(k, v) for k, v in themes.items() if v >= 0.20 and k not in ("SAFE",)]
@@ -912,7 +958,7 @@ def render_markdown(
     lines.append("")
     lines.append("### 使用说明")
     lines.append("- **置信度 < 60**：仅作参考，建议人工复核原始雷达报告。")
-    lines.append("- **策略逻辑未改**：阈值仍以 `strategy_radar.py` 五模块为准；本文件只排序与呈现。")
+    lines.append("- **策略与约束**：五模块规则以 `strategy_radar.py` 为准；本文件额外施加组合回撤 30% 上限和单票最多 3 个持有批次的补仓约束。")
     lines.append("- **详情报表**：同一次扫描的 `strategy_radar_*.md`。")
     lines.append("- **机器可读**：同目录 `decision_*.csv` / `decision_state.json`。")
     lines.append("")
@@ -977,6 +1023,7 @@ def generate_decision_brief(
         "holding_tickers": set((ctx.get("active_holdings") or {}).keys()),
         "radar_report": ctx.get("radar_report_path"),
         "date_tag": date_tag,
+        "portfolio_risk": ctx.get("portfolio_risk") or {},
     }
 
     md_text = render_markdown(cards, meta, portfolio, changes, dq_issues)

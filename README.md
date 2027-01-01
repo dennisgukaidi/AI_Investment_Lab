@@ -81,6 +81,15 @@ SEC 下载建议设置 `SEC_USER_AGENT` 环境变量（包含联系邮箱）；F
 
 ---
 
+## 当前交易与风控规则（2027-01）
+
+- 大盘状态：SPY 与 QQQ 同时站上 200 日线 → `OPERATIONAL`；同时跌破 → `MELTDOWN`；一上一下 → `CAUTION`。非 `OPERATIONAL` 一律禁止左侧新开仓、右侧加仓与防洗飞回补。
+- 不因价格下跌自动止损/减仓：趋势转弱时输出 `VALUE_HOLD` 或 `HOLD_WAIT`，持有等待、停止补仓；已盈利的止盈/再平衡路径仍保留。
+- 真实估值：左侧建仓和便宜持有使用 `valuation_daily` 的 SEC 真实 PE/PB 5 年分位；旧 `PE_Percentile` 仅代表 90 日价格分位。
+- 补仓约束：单票最多 **3 个未平仓买入批次**；组合权益从高水位回撤达到 **30%** 时暂停所有补仓/加仓/回补。高水位保存在 `portfolio_state`，首次 LIVE 运行从当前权益开始记录。
+
+---
+
 ### 单独更新基本面数据（PEG 通道专用）
 
 ```bash
@@ -254,7 +263,7 @@ python scripts/signal_ledger.py --fill-outcomes --review
 - `import_analysis_to_db.py` 在执行基础表导入的同时，会自动同步写入 `ticker_metrics`
 - `backfill_close_price.py` 需在入库后、精算/导出/扫描前运行（`run_full_pipeline.py` 已内置）；`--dry-run` 可先预览不写入
 - `strategy_advisor.py` 默认静默模式（仅 UPDATE DB），加 `--verbose` 查看完整报告
-- 主数据库 `investment_lab.db` 当前纳入 Git 以保留历史备份
+- 主数据库 `investment_lab.db` 与 `data/` 全部保留在本地，不进入 Git；代码、规则与文档入库
 
 ## 策略报告内容
 

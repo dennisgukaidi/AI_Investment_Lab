@@ -163,6 +163,17 @@ def _create_data_foundation_tables(cur: sqlite3.Cursor) -> None:
         """
     )
     cur.execute("CREATE INDEX IF NOT EXISTS idx_valuation_lookup ON valuation_daily(ticker, date)")
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS portfolio_state (
+            id                  INTEGER PRIMARY KEY CHECK (id = 1),
+            high_water_mark     REAL NOT NULL,
+            last_equity         REAL NOT NULL,
+            last_drawdown       REAL,
+            updated_at          TEXT NOT NULL
+        )
+        """
+    )
     # Lightweight migrations for databases created before new regime columns.
     regime_cols = {row[1] for row in cur.execute("PRAGMA table_info(market_regime_daily)")}
     for name in ("baa10y", "spy_ma20", "spy_ma50", "qqq_ma20", "qqq_ma50"):

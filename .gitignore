@@ -40,21 +40,8 @@ ENV/
 # 默认：仓库只保留“代码 + 规则/配置”，运行产物（数据、报告、数据库）不入库。
 # 如需提交数据样例，请自行在此处放开对应路径。
 *.db
-# 主数据库纳入版本控制（含历史行情+指标+回算数据，约 5MB，用于备份恢复）
-!investment_lab.db
-
-# data/ 下只保留 watchlist 与必要的 .gitkeep，其余一律视为运行产物
-data/alternative/
-data/analysis/
-data/fundamentals/
-data/holdings/
-data/macroeconomic/
-data/news/
-data/raw/*.csv
-data/raw/*.xlsx
-data/raw/*.parquet
-!data/raw/.gitkeep
-!data/watchlist.csv
+# 所有本地数据（行情、数据库、观察清单、持仓）都不入库
+data/
 
 # Reports with sensitive data
 reports/*.pdf

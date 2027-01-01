@@ -115,6 +115,13 @@ python scripts/reconcile_holdings.py
 `sec_fundamentals`（SEC XBRL 事实，含 filed 日期）、`ingest_runs`（采集日志）。
 `valuation_daily`（真实估值历史，按 filing 日期 point-in-time）、
 `corporate_actions`（拆股调整）。
+
+### 当前风控口径
+
+- 大盘：SPY 和 QQQ 同时站上 MA200 才 `OPERATIONAL`；非 OPERATIONAL 禁止新开/加仓/回补。
+- 持仓：趋势 `bear_core` 时不再自动割肉，输出 `VALUE_HOLD`（真实估值低位）或 `HOLD_WAIT`（其余），持有等待并停止补仓。
+- 补仓：单票最多 3 个未平仓买入批次；组合从高水位回撤达到 30% 时停止全部补仓/加仓/回补。
+- 高水位存于 `portfolio_state`，首次 LIVE 扫描以当前权益初始化。
 所有采集均可用 `--skip-prices` / `--skip-macro` / `--skip-regime` 等参数拆分执行。
 
 ### 触发词 2: "策略回测 YYYY-MM-DD"

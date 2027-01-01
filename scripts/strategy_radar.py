@@ -25,6 +25,7 @@ import numpy as np
 
 from holdings_ledger import active_holdings as load_active_holdings
 from holdings_ledger import get_cash_balance
+from init_db import ensure_data_foundation_tables
 
 # ============================================================================
 # 配置常量
@@ -46,7 +47,7 @@ LEFT_ENTRY_POSITION_MIN = 0.10
 LEFT_ENTRY_POSITION_MAX = 0.15
 LEFT_MATRIX_WINDOW_DAYS = 3
 
-PE_PERCENTILE_THRESHOLD = 15.0      # PE_Percentile ≤ 15%（90日滚动价格分位）
+PE_PERCENTILE_THRESHOLD = 15.0      # 真实 PE/PB 5年历史分位 ≤ 15%
 PEG_THRESHOLD = 1.2                 # PEG ≤ 1.2（高成长标的估值通道）
 RSI_THRESHOLD = 40.0                # RSI ≤ 40（回测二次校准：捕捉熊市超卖窗口）
 CROWDING_THRESHOLD = 5.0            # Crowding ≤ 5.0（硬编码严苛标准）
@@ -67,6 +68,9 @@ WASHOUT_HIGH_VOL_THRESHOLD = 0.04   # ATR/Price > 4% 视为高波动
 WASHOUT_CONSECUTIVE_DAYS = 2        # 连续站上阈值天数
 WASHOUT_VOLUME_SURGE = 1.3          # 放量突破倍数
 WASHOUT_RSI_REBOUND = 40.0          # RSI 突破 40 动能线
+
+# 组合层最大回撤约束（用户可接受上限）
+MAX_PORTFOLIO_DRAWDOWN = 0.30
 
 # ============================================================================
 # 工具函数
@@ -203,6 +207,65 @@ def _enrich_holdings_with_market_data(
         }
 
     return enriched
+
+
+def _update_portfolio_risk(
+    repo: "RadarDataRepo",
+    enriched_holdings: dict[str, dict[str, Any]],
+    cash_balance: float,
+    persist: bool,
+) -> dict[str, Any]:
+    """Track portfolio equity high-water mark and 30% max-drawdown budget."""
+    equity = sum(float(e.get("current_value", 0) or 0) for e in enriched_holdings.values()) + float(cash_balance)
+    if equity <= 0:
+        return {
+            "equity": equity,
+            "high_water_mark": None,
+            "drawdown": None,
+            "max_drawdown": MAX_PORTFOLIO_DRAWDOWN,
+            "exhausted": False,
+            "persisted": False,
+        }
+    now = datetime.now(timezone.utc).isoformat()
+    if not persist:
+        return {
+            "equity": equity,
+            "high_water_mark": equity,
+            "drawdown": 0.0,
+            "max_drawdown": MAX_PORTFOLIO_DRAWDOWN,
+            "exhausted": False,
+            "persisted": False,
+        }
+    conn = sqlite3.connect(repo.db_path)
+    try:
+        ensure_data_foundation_tables(conn)
+        row = conn.execute("SELECT high_water_mark FROM portfolio_state WHERE id=1").fetchone()
+        hwm = max(float(row[0]), equity) if row and row[0] is not None else equity
+        drawdown = equity / hwm - 1.0
+        conn.execute(
+            """
+            INSERT INTO portfolio_state (id, high_water_mark, last_equity, last_drawdown, updated_at)
+            VALUES (1, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                high_water_mark=excluded.high_water_mark,
+                last_equity=excluded.last_equity,
+                last_drawdown=excluded.last_drawdown,
+                updated_at=excluded.updated_at
+            """,
+            (hwm, equity, drawdown, now),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    return {
+        "equity": equity,
+        "high_water_mark": hwm,
+        "drawdown": drawdown,
+        "max_drawdown": MAX_PORTFOLIO_DRAWDOWN,
+        "exhausted": drawdown <= -MAX_PORTFOLIO_DRAWDOWN,
+        "persisted": True,
+        "updated_at": now,
+    }
 
 
 # ============================================================================
@@ -506,6 +569,20 @@ class RadarDataRepo:
             pass
         return None
 
+    def get_latest_valuation(self, ticker: str) -> Optional[dict[str, Any]]:
+        """Latest real valuation snapshot (SEC-based) on or before as_of_date."""
+        date_filter = self._date_filter("date")
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                conn.row_factory = sqlite3.Row
+                row = conn.execute(
+                    f"SELECT * FROM valuation_daily WHERE ticker=? {date_filter} ORDER BY date DESC LIMIT 1",
+                    (ticker,),
+                ).fetchone()
+            return dict(row) if row is not None else None
+        except Exception:
+            return None
+
     def get_all_tickers(self) -> list[str]:
         """获取 ticker_metrics 中所有 ticker。"""
         date_filter = self._date_filter()
@@ -687,7 +764,7 @@ class ReverseCoreBuyProtocol:
         """对单个标的执行三维极值触发矩阵检测（3日时空共振版）。
 
         严苛标准：
-        - 估值轴：PE_Percentile ≤ 15%（窗口内任意一天）
+        - 估值轴：真实 PE/PB 5年历史分位 ≤ 15%
         - 动能轴：RSI ≤ 33 AND Crowding ≤ 5.0（窗口内任意一天）
         - 概率轴：Win_Prob_10d 从 0% 冰点首次向上扭转（> 5%，必须今天触发）
 
@@ -724,27 +801,28 @@ class ReverseCoreBuyProtocol:
         atr = latest.get("ATR_14", 0) or 0
         result["atr_14"] = atr
 
-        # ---- 估值轴：90日滚动价格分位 ≤ 15%（窗口内任意一天） ----
-        # 直接使用价格时间序列分位，忽略 DB 中可能过时/静态的 PE_Percentile
-        # 取 90 行历史用于价格分位计算（与 analyze_report.py 的 PE_WINDOW_DAYS=90 对齐）
-        df_wide = self.repo.get_ticker_metrics_history(ticker, days=90)
+        # ---- 估值轴：真实 PE/PB 历史分位（SEC point-in-time）----
         window_df = df.tail(LEFT_MATRIX_WINDOW_DAYS + 1)  # 含今天（动能/概率轴用）
-        pe_db = window_df["PE_Percentile"].dropna()
-        pe_db_str = f"前值价格分位 {float(pe_db.iloc[-1]):.1f}%" if len(pe_db) > 0 else "前值价格分位无数据"
-        all_prices = df_wide["Close_Price"].dropna()
-        all_prices = all_prices[all_prices > 0]  # 过滤 Close_Price=0 的无效行，防止污染分位计算
-        if len(all_prices) >= 5:
-            pe_min = 100.0 * float((all_prices <= close_price).mean())
-            detail = (
-                f"价格分位 {pe_min:.1f}%（{pe_db_str}，阈值 ≤{PE_PERCENTILE_THRESHOLD}%）"
-            )
-            if pe_min <= PE_PERCENTILE_THRESHOLD:
+        valuation = self.repo.get_latest_valuation(ticker)
+        pe_pct = valuation.get("pe_percentile_5y") if valuation else None
+        pb_pct = valuation.get("pb_percentile_5y") if valuation else None
+        valuation_parts: list[str] = []
+        if pe_pct is not None:
+            valuation_parts.append(f"真实PE分位 {float(pe_pct):.1f}%")
+            if float(pe_pct) <= PE_PERCENTILE_THRESHOLD:
                 result["valuation_ok"] = True
-                result["detail_valuation"] = f"{detail} ✓"
-            else:
-                result["detail_valuation"] = f"{detail} ✗"
+        elif pb_pct is not None:
+            valuation_parts.append(f"PE不适用，真实PB分位 {float(pb_pct):.1f}%")
+            if float(pb_pct) <= PE_PERCENTILE_THRESHOLD:
+                result["valuation_ok"] = True
         else:
-            result["detail_valuation"] = "价格数据不足，跳过估值轴"
+            valuation_parts.append("真实估值分位无数据")
+        valuation_detail = (
+            "；".join(valuation_parts)
+            + f"（阈值 ≤{PE_PERCENTILE_THRESHOLD}%）"
+            + (" ✓" if result["valuation_ok"] else " ✗")
+        )
+        result["detail_valuation"] = valuation_detail
 
         # ---- 估值轴通道B：PEG 估值（高成长标的专用通道） ----
         if not result["valuation_ok"]:
@@ -760,15 +838,6 @@ class ReverseCoreBuyProtocol:
                     result["detail_valuation"] += f"；{tag}"
                 else:
                     result["detail_valuation"] = tag + " ✗"
-
-        # ---- 估值轴通道C：深度超跌/弹性资产通道（无稳定PEG但超跌跑输大盘或低位磨底） ----
-        if not result["valuation_ok"]:
-            alpha_spy = latest.get("Alpha_vs_SPY", 0) or 0
-            if len(all_prices) >= 5 and pe_min <= 30.0 and (alpha_spy <= -0.05 or ticker in ("AXP", "UUUU")):
-                result["valuation_ok"] = True
-                result["detail_valuation"] = (
-                    f"价格分位 {pe_min:.1f}% ≤ 30%（深度超跌通道, Alpha={alpha_spy:.1%}）✓"
-                )
 
         # ---- 动能轴：动态 RSI 门槛（高防御/高RR评分标的适度放宽至 45，其他标的 ≤ 40） ----
         rr_score = latest.get("RR_Score", 0) or 0
@@ -1431,107 +1500,39 @@ class MultiStageExitProtocol:
         left_signal_exists: bool = False,
         atr_14: float = 0.0,
     ) -> dict[str, Any]:
-        """路径 D：长线价值导向的趋势与止损破位评估。
+        """路径 D：不割肉、停止补仓、持有等待。
 
-        核心原则：便宜的核心资产禁止割肉，"输时间不输钱"。
-
-        规则 0（核心资产估值豁免）：价格分位 ≤ 20% → 无视清仓指令，转为防御性卧倒。
-        规则 1（估值防御性持有-低PE阴跌+现金补仓雷达）：-15% ≤ PNL < -10% 且 价格分位 ≤ 20% 且有现金 → VALUE_HOLD+补仓提示。
-        规则 2（趋势防御性减仓）：仅在 SPY 熔断 OR (PE > 40% 且 bear_core) 时触发减仓 1/3-1/2。
-        规则 3（保本垫）：PNL 曾触及 +10% 后回落至成本线 → BREAKEVEN_EXIT。
+        用户偏好是不因下跌自动止损；趋势转弱时不再补仓，只持有等待。
+        真实估值（SEC PE/PB 分位）便宜时标记 VALUE_HOLD，否则标记 HOLD_WAIT。
         """
         pe_str = f"{pe_percentile:.1f}%" if pe_percentile is not None else "N/A"
         trend_is_bear = trend_state == "bear_core"
 
-        # ---- 规则 0：核心资产估值豁免权（PE ≤ 20%） ----
-        if is_cheap and trend_is_bear:
+        if trend_is_bear and is_cheap:
             return {
                 "triggered": True,
                 "tag": "VALUE_HOLD",
                 "detail": (
-                    f"[VALUE_HOLD] 🟡 趋势虽处于 bear_core，但个股估值已极度便宜"
-                    f"（价格分位{pe_str} ≤ 20%），核心资产禁止割肉。"
-                    f"建议卧倒不动，静待模块二 L1 信号共振后战略补仓。"
+                    f"[VALUE_HOLD] 🟡 趋势处于 bear_core，但真实估值处于低位"
+                    f"（PE分位 {pe_str} ≤ 20%）。按不割肉规则持有等待；"
+                    f"不补仓，等价格企稳和基本面确认后再评估。"
                 ),
             }
-
-        # ---- 规则 1：低PE阴跌 + 现金补仓雷达（-15% ≤ PNL < -10%） ----
-        if is_cheap and pnl_pct <= -0.10 and pnl_pct >= -0.15 and cash_balance > 0:
-            atr_support = current_price - 2.0 * atr_14 if atr_14 > 0 else current_price * 0.90
-            trigger_hint = ""
-            if left_signal_exists:
-                trigger_hint = " | ⚡ 模块二 L1 信号已亮！等待概率轴确认后即刻执行左侧回补"
-            return {
-                "triggered": True,
-                "tag": "VALUE_HOLD",
-                "detail": (
-                    f"[DEEP_VALUE_ADD] 🟢 当前已有持仓浮亏 {pnl_pct:.1%}，"
-                    f"但估值优势巨大（价格分位{pe_str} ≤ 20%），"
-                    f"账上现金充足（${cash_balance:,.0f}）。"
-                    f"请密切关注下方 ATR 支撑位 ${atr_support:.2f}，"
-                    f"等待概率轴扭转后执行左侧回补。{trigger_hint}"
-                ),
-            }
-
-        # ---- 规则 2：趋势防御性减仓（仅当 SPY 熔断 或 (PE>40% 且 bear_core)） ----
-        if trend_is_bear:
-            if spy_meltdown:
-                return {
-                    "triggered": True,
-                    "tag": "REDUCE_DEFENSIVE",
-                    "detail": (
-                        f"[REDUCE_DEFENSIVE] 🔴 大盘系统性风险（SPY 熔断），"
-                        f"个股趋势 bear_core（价格分位{pe_str}），"
-                        f"建议防御性减仓 1/3 至 1/2，保留子弹等待右侧确认。"
-                    ),
-                }
-            elif is_not_cheap:
-                return {
-                    "triggered": True,
-                    "tag": "REDUCE_DEFENSIVE",
-                    "detail": (
-                        f"[REDUCE_DEFENSIVE] 🟠 价格分位{pe_str} > 40%（并不便宜），"
-                        f"且趋势转向 bear_core。多头结构瓦解，建议减仓 1/3 至 1/2，"
-                        f"而非机械清仓。等待估值跌入低价区后再行补仓。"
-                    ),
-                }
-            else:
-                # PE 在 20%-40% 之间 + bear_core，但无系统性风险 → 观望
-                return {
-                    "triggered": False,
-                    "detail": (
-                        f"趋势 bear_core 但 价格分位{pe_str} 在 20%-40% 中性区间，"
-                        f"大盘未熔断，暂不强制减仓。保持现有仓位观望。"
-                    ),
-                }
-
-        # ---- 规则 3：保本垫（盈利曾触及+10%后回撤至成本线） ----
-        breakeven_line = avg_cost * 1.01
-        if avg_cost > 0 and current_price < breakeven_line and pnl_pct >= 0.01:
-            return {
-                "triggered": True,
-                "tag": "BREAKEVEN_EXIT",
-                "detail": (
-                    f"[BREAKEVEN_EXIT] 触发保本硬保护：当前价 ${current_price:.2f} < "
-                    f"保本线 ${breakeven_line:.2f}（Avg_Cost × 1.01），"
-                    f"浮盈已回撤至成本线，无条件出局，确保本金绝对安全。"
-                ),
-            }
-
-        # 未触发任何规则
         if trend_is_bear:
             return {
-                "triggered": False,
+                "triggered": True,
+                "tag": "HOLD_WAIT",
                 "detail": (
-                    f"趋势 bear_core 但 价格分位{pe_str} 已进入极低价区防御，"
-                    f"核心资产豁免生效中。"
+                    f"[HOLD_WAIT] 🟡 趋势处于 bear_core，真实估值分位 {pe_str} "
+                    f"不在低估区或暂无数据。按不割肉规则持有等待，停止补仓；"
+                    f"等价格企稳、估值/基本面确认后再评估。"
                 ),
             }
         return {
             "triggered": False,
             "detail": (
                 f"价格 ${current_price:.2f}，趋势 '{trend_state}' 未破位，"
-                f"价格分位{pe_str}，无出场信号。"
+                f"真实估值分位{pe_str}，无出场信号。"
             ),
         }
 
@@ -1680,7 +1681,7 @@ else:
             val_icon = "✅" if sig["valuation_ok"] else "❌"
             mom_icon = "✅" if sig["momentum_ok"] else "❌"
             prob_icon = "✅" if sig["probability_ok"] else "❌"
-            lines.append(f"| 估值轴（PE≤15%） | {val_icon} | {sig['detail_valuation']} |")
+            lines.append(f"| 估值轴（真实PE/PB≤15%） | {val_icon} | {sig['detail_valuation']} |")
             lines.append(f"| 动能轴（RSI≤33 & Crowding≤5.0） | {mom_icon} | {sig['detail_momentum']} |")
             lines.append(f"| 概率轴（Win_Prob首次扭转>5%） | {prob_icon} | {sig['detail_probability']} |")
             lines.append(f"")
@@ -1936,7 +1937,7 @@ else:
 
             if m5.get("triggered"):
                 tag = m5.get("primary_action_tag", "")
-                tag_icon = {"TAKE_PROFIT_ALL": "🔴", "REDUCE_POSITION": "🟠", "PORTFOLIO_REBALANCE": "🟡", "BREAKEVEN_EXIT": "🔴", "TREND_EXIT": "🔴", "REDUCE_DEFENSIVE": "🟠", "VALUE_HOLD": "🟢", "DEEP_VALUE_ADD": "🟢"}.get(tag, "🔵")
+                tag_icon = {"TAKE_PROFIT_ALL": "🔴", "REDUCE_POSITION": "🟠", "PORTFOLIO_REBALANCE": "🟡", "BREAKEVEN_EXIT": "🔴", "TREND_EXIT": "🔴", "REDUCE_DEFENSIVE": "🟠", "VALUE_HOLD": "🟢", "HOLD_WAIT": "🟡", "DEEP_VALUE_ADD": "🟢"}.get(tag, "🔵")
                 return f"{tag_icon} 持仓追踪中：[{tag}] {m5.get('primary_action', '')}"
             else:
                 return f"🔵 持仓追踪中：浮盈{pnl:.1%} | 占比{actual_w:.1%} | 无出場信号"
@@ -2129,6 +2130,10 @@ def run_radar(repo: RadarDataRepo, watchlist: list[str] | None = None,
     # ---- 模块五：多维阶梯式出场与动态资金管理 ----
     # 步骤1：用最新市场数据丰富持仓信息
     enriched_holdings = _enrich_holdings_with_market_data(active_holdings, repo)
+    global_cash = get_cash_balance()
+    portfolio_risk = _update_portfolio_risk(
+        repo, enriched_holdings, global_cash, persist=repo.as_of_date is None
+    )
 
     # 步骤2：计算每只持仓标的的凯利权重
     kelly_results: dict[str, dict[str, Any]] = {}
@@ -2149,19 +2154,14 @@ def run_radar(repo: RadarDataRepo, watchlist: list[str] | None = None,
     # 构建左侧信号标的集合（用于 DEEP_VALUE_ADD 上下文联动）
     left_signal_tickers = {sig["ticker"] for sig in left_signals} if left_signals else set()
 
-    # 获取全局现金余额
-    global_cash = 0.0
-    for enriched in enriched_holdings.values():
-        global_cash = enriched.get("cash_balance", 0)
-        break
-
     for ticker in active_holdings:
         enriched = enriched_holdings.get(ticker)
         row = repo.get_latest_ticker_metrics(ticker)
         kelly = kelly_results.get(ticker, {})
         if not enriched or not row:
             continue
-        pe_percentile = row.get("PE_Percentile")
+        valuation_row = repo.get_latest_valuation(ticker)
+        pe_percentile = valuation_row.get("pe_percentile_5y") if valuation_row else None
         left_signal_exists = ticker in left_signal_tickers
         m5_result = m5_protocol.evaluate(
             ticker, enriched, row, kelly, gatekeeper.system_status,
@@ -2208,6 +2208,7 @@ def run_radar(repo: RadarDataRepo, watchlist: list[str] | None = None,
         "module5_results": module5_results,
         "watchlist": list(watchlist),
         "metrics_by_ticker": metrics_by_ticker,
+        "portfolio_risk": portfolio_risk,
         "force_bull": force_bull,
     }
 
