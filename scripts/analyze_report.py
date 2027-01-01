@@ -35,6 +35,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from holdings_ledger import active_holdings
+
 # ---------------------------------------------------------------------------
 # 路径配置（可通过环境变量或 CLI 参数覆盖）
 # ---------------------------------------------------------------------------
@@ -151,42 +153,14 @@ def load_recent_news(ticker: str, days: int = 14) -> list[dict]:
 
 
 def extract_cost_price(ticker: str, price_df: pd.DataFrame | None = None) -> float:
-    """优先从 `data/holdings/holdings.json` 中读取成本价；找不到时回退到 `rules.md`，再回退到最新收盘价。
-
-    若已在分析流程中加载过行情，传入 ``price_df`` 可避免重复读盘。
-    """
-    # 1) holdings.json
-    holdings_path = BASE_DIR / "data" / "holdings" / "holdings.json"
+    """Return FIFO remaining-lot cost from holdings.csv; fallback to latest close."""
     try:
-        if holdings_path.is_file():
-            obj = json.loads(holdings_path.read_text(encoding="utf-8"))
-            h = obj.get("holdings", {})
-            if ticker in h:
-                val = h[ticker].get("averageCost")
-                if val is not None:
-                    try:
-                        return float(val)
-                    except Exception:
-                        pass
+        positions = active_holdings()
+        if ticker.upper() in positions:
+            return float(positions[ticker.upper()]["avg_cost"])
     except Exception:
-        # 若解析失败，回退到下一种方式
         pass
 
-    # 2) 兼容旧流程：rules.md 中的成本价
-    rules_path = BASE_DIR / "rules.md"
-    try:
-        text = rules_path.read_text(encoding="utf-8")
-    except OSError:
-        text = ""
-    pattern = rf"\|\s*{re.escape(ticker)}\s*\|[^|]*\|\s*\$(?P<price>[0-9,.]+)"
-    match = re.search(pattern, text)
-    if match:
-        try:
-            return float(match.group("price").replace(",", ""))
-        except Exception:
-            pass
-
-    # 3) 最后回退：使用已加载的行情或再读 CSV
     df = price_df if price_df is not None else load_price_data(ticker)
     return float(df["close"].iloc[-1])
 

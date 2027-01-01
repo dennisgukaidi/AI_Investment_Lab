@@ -68,11 +68,14 @@ python scripts/download_market_history.py --period 3mo
 # SEC EDGAR 历史财务事实（按申报日，周/月更新一次即可）
 python scripts/download_sec_fundamentals.py --since 2015-01-01
 
+# 用 SEC 历史财务 + 日线计算真实 PE/PB/PS 及 5 年分位
+python scripts/build_valuation_history.py
+
 # 只读对账手动持仓 CSV，输出 output/holdings_reconciliation.md
 python scripts/reconcile_holdings.py
 ```
 
-新增表：`prices_daily`、`macro_series`、`market_regime_daily`、`sec_fundamentals`、`ingest_runs`。
+新增表：`prices_daily`、`macro_series`、`market_regime_daily`、`sec_fundamentals`、`valuation_daily`、`corporate_actions`、`ingest_runs`。
 数据源：Yahoo Finance（yfinance，免费非官方）、FRED graph CSV、SEC EDGAR。
 SEC 下载建议设置 `SEC_USER_AGENT` 环境变量（包含联系邮箱）；FRED 无需 API key。
 
@@ -171,6 +174,11 @@ AI_Investment_Lab/
 │   ├── strategy_radar.py              # 五模块策略雷达
 │   ├── decision_brief.py              # 决策摘要（雷达后自动调用）
 │   ├── signal_ledger.py               # 信号台账与事后复盘
+│   ├── holdings_ledger.py             # holdings.csv 解析 + FIFO 剩余批次成本
+│   ├── download_market_history.py     # 免费长历史行情/FRED/市场状态
+│   ├── download_sec_fundamentals.py   # SEC 历史财务事实
+│   ├── build_valuation_history.py     # 真实估值历史（PE/PB/PS分位）
+│   ├── reconcile_holdings.py          # 持仓账本只读对账
 │   └── init_db.py                     # 数据库初始化/清理
 │
 ├── 一键更新并扫描.bat           # 免 VS Code 每日完整运行
@@ -218,7 +226,7 @@ python scripts/signal_ledger.py --fill-outcomes --review
 |------|------|------|
 | 基础 | Date, Ticker, Status, Entry_Ref | 日期/标的/持仓状态/参考成本 |
 | 动能 | Close_Price, Trend_State, RSI, ATR_14 | 价格/趋势/RSI/波动率 |
-| 估值 | IV_Rank, IV_Status, PE_Percentile, Crowding_Index, Crowding_Label | IV分位/PE分位/拥挤度 |
+| 估值 | IV_Rank, IV_Status, PE_Percentile, Crowding_Index, Crowding_Label | IV分位/90日价格分位/拥挤度（真实估值见 `valuation_daily`） |
 | 精算 | Kelly_Pct, Max_Corr_R2, Breakeven_Days | 凯利仓位/最大相关性/回本天数 |
 | 概率 | Win/Risk/Target_Prob × 10d/20d/60d | Bootstrap 三时区概率分布 |
 | 风控 | Hard_Stop_Loss, Target_Aggressive, RR_Ratio, RR_Score | 止损位/目标价/RR评分 |
@@ -246,7 +254,7 @@ python scripts/signal_ledger.py --fill-outcomes --review
 - `import_analysis_to_db.py` 在执行基础表导入的同时，会自动同步写入 `ticker_metrics`
 - `backfill_close_price.py` 需在入库后、精算/导出/扫描前运行（`run_full_pipeline.py` 已内置）；`--dry-run` 可先预览不写入
 - `strategy_advisor.py` 默认静默模式（仅 UPDATE DB），加 `--verbose` 查看完整报告
-- DB 文件 `.gitignore` 已忽略，不会提交到仓库
+- 主数据库 `investment_lab.db` 当前纳入 Git 以保留历史备份
 
 ## 策略报告内容
 
@@ -272,7 +280,7 @@ python scripts/signal_ledger.py --fill-outcomes --review
 
 ## 注意事项
 - 所有脚本执行前需激活虚拟环境：`.venv\Scripts\activate`
-- 禁止直接手动编辑持仓数据（由 `portfolio_pipeline.py` 通过 TWS 自动维护）
+- 交易与持仓以 `data/holdings.csv` 为准（手工维护；成本按 FIFO 剩余批次计算），`data/holdings/holdings.json` 仅为 TWS 快照
 - 如需实盘交易操作，AI 必须先向用户确认并获得明确许可
 - `.gitignore` 已排除所有运行产物（data/ 子目录、reports/、*.db），仅仓库保留代码+配置
 

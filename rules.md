@@ -5,7 +5,7 @@
 ## 前提与约束
 - 运行前激活虚拟环境：Windows: `.venv\Scripts\activate`
 - Python 版本应为 3.8+
-- 禁止直接手动编辑持仓数据（由 `scripts/portfolio_pipeline.py` 自动维护 `data/holdings/holdings.json`）
+- 交易与持仓以 `data/holdings.csv` 为准（手工维护，按 FIFO 剩余批次计算成本）；`data/holdings/holdings.json` 仅为 TWS 快照，不再作为成本口径
 - 数据库核心表：`ticker_metrics`（36 列，复合主键 Date+Ticker），由流水线自动维护
 
 ## 核心数据流水线（两阶段架构）
@@ -103,6 +103,9 @@ python scripts/download_market_history.py --period 3mo
 # 可用环境变量 SEC_USER_AGENT="你的名字 邮箱" 覆盖默认请求头
 python scripts/download_sec_fundamentals.py --since 2015-01-01
 
+# 用 SEC 历史财务 + 日线构建真实估值历史（PE/PB/PS 及滚动5年分位）
+python scripts/build_valuation_history.py
+
 # 手动 holdings.csv 只读对账：输出 output/holdings_reconciliation.md
 python scripts/reconcile_holdings.py
 ```
@@ -110,6 +113,8 @@ python scripts/reconcile_holdings.py
 新增数据表：`prices_daily`（含 SPY/QQQ/RSP/^VIX/^VIX3M 与 watchlist 长历史）、
 `macro_series`（FRED）、`market_regime_daily`（由价格+宏观派生）、
 `sec_fundamentals`（SEC XBRL 事实，含 filed 日期）、`ingest_runs`（采集日志）。
+`valuation_daily`（真实估值历史，按 filing 日期 point-in-time）、
+`corporate_actions`（拆股调整）。
 所有采集均可用 `--skip-prices` / `--skip-macro` / `--skip-regime` 等参数拆分执行。
 
 ### 触发词 2: "策略回测 YYYY-MM-DD"

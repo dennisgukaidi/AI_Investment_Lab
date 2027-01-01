@@ -89,9 +89,13 @@ def _create_data_foundation_tables(cur: sqlite3.Cursor) -> None:
         CREATE TABLE IF NOT EXISTS market_regime_daily (
             date                    TEXT PRIMARY KEY,
             spy_close               REAL,
+            spy_ma20                REAL,
+            spy_ma50                REAL,
             spy_ma200               REAL,
             spy_above_ma200         INTEGER,
             qqq_close               REAL,
+            qqq_ma20                REAL,
+            qqq_ma50                REAL,
             qqq_ma200               REAL,
             qqq_above_ma200         INTEGER,
             vix_close               REAL,
@@ -123,10 +127,47 @@ def _create_data_foundation_tables(cur: sqlite3.Cursor) -> None:
         )
         """
     )
-    # Migration for databases created before baa10y was added.
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS corporate_actions (
+            ticker      TEXT NOT NULL,
+            date        TEXT NOT NULL,
+            action_type TEXT NOT NULL,
+            value       REAL NOT NULL,
+            source      TEXT NOT NULL DEFAULT 'yfinance',
+            fetched_at  TEXT NOT NULL,
+            PRIMARY KEY (ticker, date, action_type)
+        )
+        """
+    )
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS valuation_daily (
+            date                    TEXT NOT NULL,
+            ticker                  TEXT NOT NULL,
+            price                   REAL,
+            eps_ttm                 REAL,
+            revenue_ttm             REAL,
+            shares_outstanding      REAL,
+            book_value_per_share    REAL,
+            pe_ttm                  REAL,
+            pb                      REAL,
+            ps                      REAL,
+            pe_percentile_5y        REAL,
+            pb_percentile_5y        REAL,
+            ps_percentile_5y        REAL,
+            latest_filed            TEXT,
+            computed_at             TEXT NOT NULL,
+            PRIMARY KEY (date, ticker)
+        )
+        """
+    )
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_valuation_lookup ON valuation_daily(ticker, date)")
+    # Lightweight migrations for databases created before new regime columns.
     regime_cols = {row[1] for row in cur.execute("PRAGMA table_info(market_regime_daily)")}
-    if "baa10y" not in regime_cols:
-        cur.execute("ALTER TABLE market_regime_daily ADD COLUMN baa10y REAL")
+    for name in ("baa10y", "spy_ma20", "spy_ma50", "qqq_ma20", "qqq_ma50"):
+        if name not in regime_cols:
+            cur.execute(f"ALTER TABLE market_regime_daily ADD COLUMN {name} REAL")
 
 
 def ensure_data_foundation_tables(conn: sqlite3.Connection) -> None:

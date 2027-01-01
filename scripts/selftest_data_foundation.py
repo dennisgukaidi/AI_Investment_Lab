@@ -12,8 +12,10 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from download_sec_fundamentals import extract_fact_rows
+from build_valuation_history import split_divisor, ttm_value
+from holdings_ledger import match_fifo
 from init_db import ensure_data_foundation_tables
-from reconcile_holdings import match_fifo, validate_rows
+from reconcile_holdings import validate_rows
 
 
 def main() -> int:
@@ -68,6 +70,21 @@ def main() -> int:
     }
     rows = extract_fact_rows("TEST", 123, facts, "2015-01-01", "now")
     assert len(rows) == 1 and rows[0][6] == "2025-12-31" and rows[0][10] == "2026-02-01"
+
+    # Split adjustments: pre-split per-share facts are divided to the current share basis.
+    assert split_divisor([("2024-06-10", 10.0)], "2024-01-01") == 10.0
+    assert split_divisor([("2024-06-10", 10.0)], "2024-06-10") == 1.0
+
+    # TTM: current YTD + prior FY - prior YTD.
+    ttm_facts = [
+        {"start": "2024-01-01", "end": "2024-12-31", "filed": "2025-02-01", "value": 10.0},
+        {"start": "2025-01-01", "end": "2025-06-30", "filed": "2025-07-31", "value": 6.0},
+        {"start": "2024-01-01", "end": "2024-06-30", "filed": "2024-07-31", "value": 5.0},
+    ]
+    value, end = ttm_value(ttm_facts, "2025-08-01")
+    assert value == 11.0 and end == "2025-06-30"
+    # Before the FY2024 filing date the annual value must not be visible.
+    assert ttm_value(ttm_facts, "2025-01-15")[0] is None
 
     print("[OK] data foundation self-test passed")
     return 0

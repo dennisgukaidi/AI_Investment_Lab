@@ -521,7 +521,7 @@ def build_cards(ctx: dict[str, Any]) -> list[DecisionCard]:
             if pe is not None:
                 _pe = _safe_float(pe)
                 if not math.isnan(_pe):
-                    why_parts.append(f"PE分位 {_pe:.1f}%")
+                    why_parts.append(f"价格分位 {_pe:.1f}%")
             rsi = row.get("RSI")
             if rsi is not None:
                 _rsi = _safe_float(rsi)

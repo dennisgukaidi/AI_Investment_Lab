@@ -30,6 +30,8 @@ try:
 except Exception:
     stats = None
 
+from holdings_ledger import active_holdings as load_active_holdings
+
 
 # ============================================================================
 # 核心数据类
@@ -516,18 +518,15 @@ class EnhancedStrategyAdvisor:
         tech = snap.technicals
         macro = snap.macro_context or {}
 
-        # --- 持仓状态与成本 ---
-        holdings_path = pathlib.Path(__file__).resolve().parents[1] / "data" / "holdings" / "holdings.json"
+        # --- 持仓状态与成本（holdings.csv 剩余批次） ---
         status = "未持有"
         entry_ref = risk.latest_price
         try:
-            if holdings_path.is_file():
-                obj = json.loads(holdings_path.read_text(encoding="utf-8"))
-                h = obj.get("holdings", {})
-                if snap.ticker in h:
-                    hd = h[snap.ticker]
-                    status = f"持有 {hd.get('position', 0)} 股"
-                    entry_ref = hd.get("averageCost", risk.latest_price)
+            positions = load_active_holdings()
+            if snap.ticker in positions:
+                hd = positions[snap.ticker]
+                status = f"持有 {hd.get('total_qty', 0):g} 股"
+                entry_ref = hd.get("avg_cost", risk.latest_price)
         except Exception:
             pass
 
@@ -683,28 +682,27 @@ class EnhancedStrategyAdvisor:
         ticker = snap.ticker
         price = snap.risk_positioning.latest_price
         
-        # 读取持仓逻辑保持不变
-        holdings_path = pathlib.Path(__file__).resolve().parents[1] / "data" / "holdings" / "holdings.json"
+        # 读取 holdings.csv 的剩余批次
         holding_flag = ""
         holding_line = ""
         try:
-            if holdings_path.is_file():
-                obj = json.loads(holdings_path.read_text(encoding="utf-8"))
-                holdings = obj.get("holdings", {})
-                if ticker in holdings:
-                    h = holdings[ticker]
-                    pos = h.get("position")
-                    avg = h.get("averageCost")
-                    mkt = h.get("marketPrice")
-                    holding_flag = "**持仓**：已持有"
-                    holding_line = f"**持仓详情**：{ticker} {pos} 股，成本 ${float(avg):.2f}，市价 ${float(mkt):.2f}"
-                    self._mode = "Portfolio Management"
-                    self._baseline_price = float(avg) if avg is not None else None
-                else:
-                    holding_flag = "**持仓**：未持有"
-                    holding_line = ""
-                    self._mode = "New Entry Analysis"
-                    self._baseline_price = None
+            positions = load_active_holdings()
+            if ticker in positions:
+                h = positions[ticker]
+                pos = h.get("total_qty", 0)
+                avg = h.get("avg_cost", 0)
+                holding_flag = "**持仓**：已持有"
+                holding_line = (
+                    f"**持仓详情**：{ticker} {float(pos):g} 股，成本 ${float(avg):.2f}，"
+                    f"市价 ${float(price):.2f}"
+                )
+                self._mode = "Portfolio Management"
+                self._baseline_price = float(avg) if avg is not None else None
+            else:
+                holding_flag = "**持仓**：未持有"
+                holding_line = ""
+                self._mode = "New Entry Analysis"
+                self._baseline_price = None
         except Exception:
             holding_flag = ""
             holding_line = ""
@@ -996,7 +994,7 @@ class EnhancedStrategyAdvisor:
         
         # 估值
         if snap.valuation.pe_percentile:
-            lines.append(f"**PE 分位**：{snap.valuation.pe_percentile:.0f}%")
+            lines.append(f"**价格分位**：{snap.valuation.pe_percentile:.0f}%")
         
         return "\n".join(lines)
 
@@ -1328,7 +1326,7 @@ class EnhancedStrategyAdvisor:
                 logic.append(f"量化胜率：60日回本率 {win_rate:.0%}，概率优势明显")
         if getattr(snap.valuation, 'pe_percentile', None) is not None:
             if snap.valuation.pe_percentile > 80:
-                logic.append(f"估值面：PE 分位 {snap.valuation.pe_percentile:.0f}%，估值压力较大")
+                logic.append(f"估值面：价格分位 {snap.valuation.pe_percentile:.0f}%，估值压力较大")
         return logic
 
     # ========== 精算指标提取方法（供 build_metrics_row 内部使用） ==========
@@ -1373,7 +1371,7 @@ class EnhancedStrategyAdvisor:
             if snap.bootstrap_probs[20].prob_touch_stop > 0.5:
                 risks.append(f"20日内触及止损线的概率达 {snap.bootstrap_probs[20].prob_touch_stop:.0%}，需做好风控")
         if getattr(snap.valuation, 'pe_percentile', None) and snap.valuation.pe_percentile > 90:
-            risks.append(f"PE 分位极高（{snap.valuation.pe_percentile:.0f}%），缺乏安全边际，下跌空间大")
+            risks.append(f"价格分位极高（{snap.valuation.pe_percentile:.0f}%），缺乏安全边际，下跌空间大")
         if getattr(snap.valuation, 'iv_percentile', None) and snap.valuation.iv_percentile > 80:
             risks.append(f"IV 处于高位（{snap.valuation.iv_percentile:.0f}%），波动性可能加剧")
         return risks
@@ -1404,17 +1402,12 @@ def _process_ticker(
     verbose: bool = False,
 ) -> bool:
     """处理单个 ticker：生成报告 + 写入 ticker_metrics 表。返回是否成功。"""
-    # 优先从 data/holdings/holdings.json 中读取持仓成本
-    holdings_path = pathlib.Path(__file__).resolve().parents[1] / "data" / "holdings" / "holdings.json"
+    # 从 holdings.csv 的剩余批次读取成本
     cost_from_holdings = None
     try:
-        if holdings_path.is_file():
-            obj = json.loads(holdings_path.read_text(encoding="utf-8"))
-            h = obj.get("holdings", {})
-            if ticker in h:
-                val = h[ticker].get("averageCost")
-                if val is not None:
-                    cost_from_holdings = float(val)
+        positions = load_active_holdings()
+        if ticker in positions:
+            cost_from_holdings = float(positions[ticker]["avg_cost"])
     except Exception:
         cost_from_holdings = None
 

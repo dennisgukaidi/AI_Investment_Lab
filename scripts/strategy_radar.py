@@ -23,6 +23,9 @@ from typing import Any, Optional
 import pandas as pd
 import numpy as np
 
+from holdings_ledger import active_holdings as load_active_holdings
+from holdings_ledger import get_cash_balance
+
 # ============================================================================
 # 配置常量
 # ============================================================================
@@ -107,40 +110,6 @@ def _read_holdings_csv() -> dict[str, list[dict[str, Any]]]:
     return result
 
 
-def _get_active_holdings(records: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str, Any]]:
-    """从交易记录中提取当前仍在持有的标的（买入但未卖出）。
-
-    返回 {ticker: {"avg_cost": float, "total_qty": float, "last_buy_date": str}}
-    """
-    active: dict[str, dict[str, Any]] = {}
-    for ticker, trades in records.items():
-        # 跳过 CASH 行（由 _enrich_holdings_with_market_data 单独处理）
-        if ticker == "CASH":
-            continue
-        total_bought = 0.0
-        total_sold = 0.0
-        cost_sum = 0.0
-        last_buy_date = ""
-        first_buy_found = False
-        for t in trades:
-            if t["buy_qty"] > 0:
-                first_buy_found = True
-                total_bought += t["buy_qty"]
-                cost_sum += t["buy_price"] * t["buy_qty"]
-                last_buy_date = t["date"]
-            if t["sell_qty"] > 0:
-                if first_buy_found:
-                    total_sold += t["sell_qty"]
-        net = total_bought - total_sold
-        if net > 0.001 and total_bought > 0:
-            active[ticker] = {
-                "avg_cost": cost_sum / total_bought if total_bought > 0 else 0,
-                "total_qty": net,
-                "last_buy_date": last_buy_date,
-            }
-    return active
-
-
 def _get_last_stop_out_30d(records: dict[str, list[dict[str, Any]]],
                            ticker: str,
                            latest_date: str = "") -> dict[str, Any] | None:
@@ -192,19 +161,7 @@ def _enrich_holdings_with_market_data(
     """
     enriched: dict[str, dict[str, Any]] = {}
 
-    # 读取 CASH 行
-    cash_balance = 0.0
-    try:
-        if HOLDINGS_CSV.is_file():
-            df = pd.read_csv(HOLDINGS_CSV)
-            df.columns = df.columns.str.strip()
-            cash_rows = df[df["Ticker"].str.strip().str.upper() == "CASH"]
-            if not cash_rows.empty:
-                cash_qty = float(cash_rows.iloc[-1].get("Buy_Qty", 0) or 0)
-                if cash_qty > 0:
-                    cash_balance = cash_qty
-    except Exception:
-        pass
+    cash_balance = get_cash_balance()
 
     # 计算每只正股的最新市场价格
     total_stock_value = 0.0
@@ -214,7 +171,10 @@ def _enrich_holdings_with_market_data(
         if row and row.get("Close_Price", 0) > 0:
             ticker_prices[ticker] = float(row["Close_Price"])
         else:
-            ticker_prices[ticker] = active_holdings[ticker].get("avg_cost", 0)
+            fallback_price = repo.get_latest_price(ticker)
+            ticker_prices[ticker] = (
+                float(fallback_price) if fallback_price else active_holdings[ticker].get("avg_cost", 0)
+            )
 
     # 先算全部股票市值
     for ticker, pos in active_holdings.items():
@@ -370,6 +330,53 @@ class RadarDataRepo:
         }
         date_filter = self._date_filter()
 
+        # Preferred source: derived market_regime_daily (SPY/QQQ MA200 + VIX/credit context).
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                conn.row_factory = sqlite3.Row
+                row = conn.execute(
+                    f"SELECT * FROM market_regime_daily WHERE 1=1 {date_filter} ORDER BY date DESC LIMIT 1"
+                ).fetchone()
+            if row is not None and row["spy_close"] is not None and row["spy_ma200"] is not None:
+                spy_above = row["spy_above_ma200"]
+                qqq_above = row["qqq_above_ma200"]
+                result.update(
+                    {
+                        "spy_regime": "bull_core" if spy_above else "bear_core",
+                        "qqq_regime": (
+                            "bull_core" if qqq_above else "bear_core"
+                        ) if qqq_above is not None else "unknown",
+                        "spy_close": row["spy_close"],
+                        "spy_ma20": row["spy_ma20"],
+                        "spy_ma50": row["spy_ma50"],
+                        "spy_ma200": row["spy_ma200"],
+                        "spy_close_vs_ma200": row["spy_close"] - row["spy_ma200"],
+                        "qqq_close": row["qqq_close"],
+                        "qqq_ma20": row["qqq_ma20"],
+                        "qqq_ma50": row["qqq_ma50"],
+                        "qqq_ma200": row["qqq_ma200"],
+                        "qqq_close_vs_ma200": (
+                            row["qqq_close"] - row["qqq_ma200"]
+                            if row["qqq_close"] is not None and row["qqq_ma200"] is not None
+                            else None
+                        ),
+                        "regime_date": row["date"],
+                        "vix_close": row["vix_close"],
+                        "vix_term_ratio": row["vix_term_ratio"],
+                        "hy_oas": row["hy_oas"],
+                        "baa10y": row["baa10y"],
+                        "dgs10": row["dgs10"],
+                        "real_yield_10y": row["real_yield_10y"],
+                        "yield_curve_10y2y": row["yield_curve_10y2y"],
+                        "spy_drawdown_252d": row["spy_drawdown_252d"],
+                        "qqq_drawdown_252d": row["qqq_drawdown_252d"],
+                        "regime_source": "market_regime_daily",
+                    }
+                )
+                return result
+        except Exception:
+            pass
+
         # 获取 SPY 状态
         with sqlite3.connect(self.db_path) as conn:
             try:
@@ -484,6 +491,21 @@ class RadarDataRepo:
             return None
         return df.iloc[-1].to_dict()
 
+    def get_latest_price(self, ticker: str) -> Optional[float]:
+        """Latest close from prices_daily (used for benchmarks held without ticker_metrics)."""
+        date_filter = self._date_filter("date")
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                row = conn.execute(
+                    f"SELECT close FROM prices_daily WHERE ticker=? {date_filter} ORDER BY date DESC LIMIT 1",
+                    (ticker,),
+                ).fetchone()
+            if row and row[0] is not None:
+                return float(row[0])
+        except Exception:
+            pass
+        return None
+
     def get_all_tickers(self) -> list[str]:
         """获取 ticker_metrics 中所有 ticker。"""
         date_filter = self._date_filter()
@@ -575,7 +597,8 @@ class MacroGatekeeper:
     def evaluate(self, watchlist: list[str]) -> dict[str, Any]:
         """执行宏观评估，返回状态摘要。
 
-        单点校验逻辑：只需 SPY 处于 ['bull_core', 'neutral_bull'] 即可 OPERATIONAL。
+        双指数确认：SPY 与 QQQ 都在 200 日线上方才 OPERATIONAL；
+        两者都在下方为 MELTDOWN，一上一下为 CAUTION（同样禁止新开仓）。
 
         Args:
             watchlist: 从 watchlist.csv 读取的完整标的列表
@@ -584,14 +607,20 @@ class MacroGatekeeper:
         spy_regime = self.macro_state.get("spy_regime", "unknown")
         close_vs_ma200 = self.macro_state.get("spy_close_vs_ma200")
         is_above_ma200 = close_vs_ma200 is not None and close_vs_ma200 > 0
+        qqq_regime = self.macro_state.get("qqq_regime", "unknown")
+        qqq_close_vs_ma200 = self.macro_state.get("qqq_close_vs_ma200")
+        qqq_known = qqq_regime != "unknown" or qqq_close_vs_ma200 is not None
+        spy_ok = (spy_regime in MACRO_BULL_STATES) or is_above_ma200
+        qqq_ok = (qqq_regime in MACRO_BULL_STATES) or (
+            qqq_close_vs_ma200 is not None and qqq_close_vs_ma200 > 0
+        )
 
-        # 【单点校验】：
-        # 1. 处于多头/修复状态 (bull_core, bull_partial, neutral_bull)
-        # 2. 或者价格站稳在 MA200 年线上方（大趋势处于牛市洗盘，非系统性破位）
-        if (spy_regime in MACRO_BULL_STATES) or is_above_ma200:
+        if spy_ok and (not qqq_known or qqq_ok):
             self.system_status = "OPERATIONAL"
-        else:
+        elif qqq_known and not spy_ok and not qqq_ok:
             self.system_status = "MELTDOWN"
+        else:
+            self.system_status = "CAUTION"
 
         # 构建监控列表：watchlist 中所有在 ticker_metrics 有数据的标的
         self._build_monitored_list(watchlist)
@@ -599,13 +628,19 @@ class MacroGatekeeper:
         return {
             "system_status": self.system_status,
             "spy_regime": spy_regime,
-            "qqq_regime": self.macro_state.get("qqq_regime", "unknown"),
+            "qqq_regime": qqq_regime,
+            "regime_date": self.macro_state.get("regime_date"),
+            "regime_source": self.macro_state.get("regime_source", "quantitative_fallback"),
             "spy_ma200": self.macro_state.get("spy_ma200"),
             "spy_ma20": self.macro_state.get("spy_ma20"),
             "spy_ma50": self.macro_state.get("spy_ma50"),
             "qqq_ma200": self.macro_state.get("qqq_ma200"),
             "qqq_ma20": self.macro_state.get("qqq_ma20"),
             "qqq_ma50": self.macro_state.get("qqq_ma50"),
+            "vix_close": self.macro_state.get("vix_close"),
+            "vix_term_ratio": self.macro_state.get("vix_term_ratio"),
+            "hy_oas": self.macro_state.get("hy_oas"),
+            "baa10y": self.macro_state.get("baa10y"),
             "monitored_count": len(self.monitored_tickers),
             "excluded": self.excluded_tickers,
         }
@@ -695,7 +730,7 @@ class ReverseCoreBuyProtocol:
         df_wide = self.repo.get_ticker_metrics_history(ticker, days=90)
         window_df = df.tail(LEFT_MATRIX_WINDOW_DAYS + 1)  # 含今天（动能/概率轴用）
         pe_db = window_df["PE_Percentile"].dropna()
-        pe_db_str = f"PE静态 {float(pe_db.iloc[-1]):.1f}%" if len(pe_db) > 0 else "PE无数据"
+        pe_db_str = f"前值价格分位 {float(pe_db.iloc[-1]):.1f}%" if len(pe_db) > 0 else "前值价格分位无数据"
         all_prices = df_wide["Close_Price"].dropna()
         all_prices = all_prices[all_prices > 0]  # 过滤 Close_Price=0 的无效行，防止污染分位计算
         if len(all_prices) >= 5:
@@ -1400,8 +1435,8 @@ class MultiStageExitProtocol:
 
         核心原则：便宜的核心资产禁止割肉，"输时间不输钱"。
 
-        规则 0（核心资产估值豁免）：PE分位 ≤ 20% → 无视清仓指令，转为防御性卧倒。
-        规则 1（估值防御性持有-低PE阴跌+现金补仓雷达）：-15% ≤ PNL < -10% 且 PE分位 ≤ 20% 且有现金 → VALUE_HOLD+补仓提示。
+        规则 0（核心资产估值豁免）：价格分位 ≤ 20% → 无视清仓指令，转为防御性卧倒。
+        规则 1（估值防御性持有-低PE阴跌+现金补仓雷达）：-15% ≤ PNL < -10% 且 价格分位 ≤ 20% 且有现金 → VALUE_HOLD+补仓提示。
         规则 2（趋势防御性减仓）：仅在 SPY 熔断 OR (PE > 40% 且 bear_core) 时触发减仓 1/3-1/2。
         规则 3（保本垫）：PNL 曾触及 +10% 后回落至成本线 → BREAKEVEN_EXIT。
         """
@@ -1415,7 +1450,7 @@ class MultiStageExitProtocol:
                 "tag": "VALUE_HOLD",
                 "detail": (
                     f"[VALUE_HOLD] 🟡 趋势虽处于 bear_core，但个股估值已极度便宜"
-                    f"（PE分位{pe_str} ≤ 20%），核心资产禁止割肉。"
+                    f"（价格分位{pe_str} ≤ 20%），核心资产禁止割肉。"
                     f"建议卧倒不动，静待模块二 L1 信号共振后战略补仓。"
                 ),
             }
@@ -1431,7 +1466,7 @@ class MultiStageExitProtocol:
                 "tag": "VALUE_HOLD",
                 "detail": (
                     f"[DEEP_VALUE_ADD] 🟢 当前已有持仓浮亏 {pnl_pct:.1%}，"
-                    f"但估值优势巨大（PE分位{pe_str} ≤ 20%），"
+                    f"但估值优势巨大（价格分位{pe_str} ≤ 20%），"
                     f"账上现金充足（${cash_balance:,.0f}）。"
                     f"请密切关注下方 ATR 支撑位 ${atr_support:.2f}，"
                     f"等待概率轴扭转后执行左侧回补。{trigger_hint}"
@@ -1446,7 +1481,7 @@ class MultiStageExitProtocol:
                     "tag": "REDUCE_DEFENSIVE",
                     "detail": (
                         f"[REDUCE_DEFENSIVE] 🔴 大盘系统性风险（SPY 熔断），"
-                        f"个股趋势 bear_core（PE分位{pe_str}），"
+                        f"个股趋势 bear_core（价格分位{pe_str}），"
                         f"建议防御性减仓 1/3 至 1/2，保留子弹等待右侧确认。"
                     ),
                 }
@@ -1455,7 +1490,7 @@ class MultiStageExitProtocol:
                     "triggered": True,
                     "tag": "REDUCE_DEFENSIVE",
                     "detail": (
-                        f"[REDUCE_DEFENSIVE] 🟠 PE分位{pe_str} > 40%（并不便宜），"
+                        f"[REDUCE_DEFENSIVE] 🟠 价格分位{pe_str} > 40%（并不便宜），"
                         f"且趋势转向 bear_core。多头结构瓦解，建议减仓 1/3 至 1/2，"
                         f"而非机械清仓。等待估值跌入低价区后再行补仓。"
                     ),
@@ -1465,7 +1500,7 @@ class MultiStageExitProtocol:
                 return {
                     "triggered": False,
                     "detail": (
-                        f"趋势 bear_core 但 PE分位{pe_str} 在 20%-40% 中性区间，"
+                        f"趋势 bear_core 但 价格分位{pe_str} 在 20%-40% 中性区间，"
                         f"大盘未熔断，暂不强制减仓。保持现有仓位观望。"
                     ),
                 }
@@ -1488,7 +1523,7 @@ class MultiStageExitProtocol:
             return {
                 "triggered": False,
                 "detail": (
-                    f"趋势 bear_core 但 PE分位{pe_str} 已进入极低价区防御，"
+                    f"趋势 bear_core 但 价格分位{pe_str} 已进入极低价区防御，"
                     f"核心资产豁免生效中。"
                 ),
             }
@@ -1496,7 +1531,7 @@ class MultiStageExitProtocol:
             "triggered": False,
             "detail": (
                 f"价格 ${current_price:.2f}，趋势 '{trend_state}' 未破位，"
-                f"PE分位{pe_str}，无出场信号。"
+                f"价格分位{pe_str}，无出场信号。"
             ),
         }
 
@@ -1543,7 +1578,7 @@ class RadarReportGenerator:
 
     def _header(self) -> str:
         now = datetime.now(tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        status_emoji = "🟢" if self.gatekeeper.is_operational() else "🔴"
+        status_emoji = {"OPERATIONAL": "🟢", "CAUTION": "🟡"}.get(self.gatekeeper.system_status, "🔴")
         monitor_count = len(self.gatekeeper.monitored_tickers)
         return (
             f"# 🛡️ 量化监控哨所 · 策略雷达报告\n\n"
@@ -1555,9 +1590,16 @@ class RadarReportGenerator:
     def _module1_macro(self) -> str:
         ms = self.gatekeeper.macro_state
         spy_r = ms.get("spy_regime", "unknown")
+        qqq_r = ms.get("qqq_regime", "unknown")
         spy_ma20 = ms.get("spy_ma20")
         spy_ma50 = ms.get("spy_ma50")
         spy_ma200 = ms.get("spy_ma200")
+        qqq_ma20 = ms.get("qqq_ma20")
+        qqq_ma50 = ms.get("qqq_ma50")
+        qqq_ma200 = ms.get("qqq_ma200")
+
+        def _fmt(v: Any, spec: str = ".2f") -> str:
+            return format(v, spec) if isinstance(v, (int, float)) else "N/A"
 
         ma_lines = []
         if spy_ma20 and spy_ma50 and spy_ma200:
@@ -1566,6 +1608,21 @@ class RadarReportGenerator:
             )
             ma_lines.append(
                 f"- **SPY 均线排列**：MA20=${spy_ma20:.2f} / MA50=${spy_ma50:.2f} / MA200=${spy_ma200:.2f} → {alignment}"
+            )
+        if qqq_ma20 and qqq_ma50 and qqq_ma200:
+            q_alignment = "多头排列 🟢" if qqq_ma20 > qqq_ma50 > qqq_ma200 else (
+                "空头排列 🔴" if qqq_ma20 < qqq_ma50 < qqq_ma200 else "纠缠排列 🟡"
+            )
+            ma_lines.append(
+                f"- **QQQ 均线排列**：MA20=${qqq_ma20:.2f} / MA50=${qqq_ma50:.2f} / MA200=${qqq_ma200:.2f} → {q_alignment}"
+            )
+        if ms.get("regime_date"):
+            ma_lines.append(f"- **状态数据日期**：{ms.get('regime_date')}（来源：{ms.get('regime_source', 'unknown')}）")
+        if ms.get("vix_close") is not None:
+            ma_lines.append(
+                f"- **风险指标**：VIX={_fmt(ms.get('vix_close'))} / VIX3M={_fmt(ms.get('vix3m_close'))} / "
+                f"VIX期限比={_fmt(ms.get('vix_term_ratio'), '.3f')} / HY OAS={_fmt(ms.get('hy_oas'))} / "
+                f"BAA10Y={_fmt(ms.get('baa10y'))} / 10Y={_fmt(ms.get('dgs10'))}"
             )
 
         monitored_str = ", ".join(self.gatekeeper.monitored_tickers) if self.gatekeeper.monitored_tickers else "无"
@@ -1576,15 +1633,17 @@ class RadarReportGenerator:
         return f"""## 📡 模块一：宏观熔断器与标的筛选
 
 ### 大盘状态
-- **SPY State**：`{spy_r}` {'✅ 安全' if spy_r in MACRO_BULL_STATES else '⚠️ 异常'}
+- **SPY State**：`{spy_r}` {'✅ 安全' if spy_r in MACRO_BULL_STATES else '⚠️ 异常'}；**QQQ State**：`{qqq_r}` {'✅ 安全' if qqq_r in MACRO_BULL_STATES else '⚠️ 异常'}
 {chr(10).join(ma_lines)}
 
 ### 熔断判定
 ```
-if SPY in ['bull_core', 'neutral_bull', 'bull_partial'] or SPY > MA200:
+if SPY > MA200 and QQQ > MA200:
     system.status = "OPERATIONAL"  ✅ 安全
+elif SPY < MA200 and QQQ < MA200:
+    system.status = "MELTDOWN"     🔴 熔断
 else:
-    system.status = "MELTDOWN"     🔴 熔断左侧开仓
+    system.status = "CAUTION"      🟡 单边确认，仍禁止左侧新开仓
 ```
 → 当前状态：**{self.gatekeeper.system_status}**
 
@@ -1679,7 +1738,7 @@ else:
 
             rows.append(f"| {ticker} | {pe_str} | {rsi_str} | {crowd_str} | {wp_str} | {status} |")
 
-        header = "| Ticker | PE分位 | RSI(14) | Crowding | Win_Prob_10d | 估值/动能状态 |\n"
+        header = "| Ticker | 价格分位 | RSI(14) | Crowding | Win_Prob_10d | 估值/动能状态 |\n"
         header += "|--------|--------|---------|----------|-------------|--------------|\n"
         return header + "\n".join(rows)
 
@@ -1967,7 +2026,7 @@ else:
             )
 
         header = (
-            "| 日期 | Ticker | 价格 | 趋势 | RSI | ATR | PE分位 | IV | Win_Prob_10d | 建议 |\n"
+            "| 日期 | Ticker | 价格 | 趋势 | RSI | ATR | 价格分位 | IV | Win_Prob_10d | 建议 |\n"
             "|------|--------|------|------|-----|-----|--------|----|-------------|------|\n"
         )
         return "## 📊 监控标的快照\n\n" + header + "\n".join(rows)
@@ -1994,7 +2053,7 @@ def run_radar(repo: RadarDataRepo, watchlist: list[str] | None = None,
 
     # 读取持仓记录
     holdings_records = _read_holdings_csv()
-    active_holdings = _get_active_holdings(holdings_records)
+    active_holdings = load_active_holdings()
 
     # ---- 模块一：宏观熔断器 ----
     gatekeeper = MacroGatekeeper(repo)

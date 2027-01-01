@@ -8,8 +8,10 @@ Outputs:
 The audit uses FIFO lot matching and flags:
 - sells that exceed recorded buys
 - rows with invalid/missing fields or duplicates
-- CASH rows that are older than later trades / imply negative cash
 - differences between FIFO remaining quantity and simple net quantity
+
+CASH is treated as a manual current-cash snapshot; it is shown but not
+independently verified (deposits/withdrawals are not recorded in the CSV).
 """
 
 from __future__ import annotations
@@ -18,7 +20,6 @@ import argparse
 import json
 import sqlite3
 import sys
-from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,7 @@ from typing import Any
 import pandas as pd
 
 from init_db import ensure_data_foundation_tables
+from holdings_ledger import load_holdings, match_fifo
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 DB_PATH = BASE_DIR / "investment_lab.db"
@@ -36,21 +38,6 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
-
-
-def load_holdings(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    df.columns = [str(c).strip() for c in df.columns]
-    required = {"Date", "Ticker", "Buy_Price", "Buy_Qty", "Sell_Price", "Sell_Qty"}
-    missing = required - set(df.columns)
-    if missing:
-        raise ValueError(f"holdings.csv 缺少列: {sorted(missing)}")
-    df = df.copy()
-    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-    df["Ticker"] = df["Ticker"].astype(str).str.strip().str.upper()
-    for col in ("Buy_Price", "Buy_Qty", "Sell_Price", "Sell_Qty"):
-        df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
-    return df
 
 
 def validate_rows(df: pd.DataFrame) -> list[str]:
@@ -81,67 +68,6 @@ def validate_rows(df: pd.DataFrame) -> list[str]:
         for idx in df.index[duplicate_mask]:
             issues.append(f"第 {idx + 2} 行 {df.loc[idx, 'Ticker']}: 疑似重复记录")
     return issues
-
-
-def match_fifo(trades: pd.DataFrame) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], list[dict[str, Any]]]:
-    """Return realized lots, remaining FIFO lots and unmatched sells."""
-    closed: list[dict[str, Any]] = []
-    active: dict[str, dict[str, Any]] = {}
-    unmatched: list[dict[str, Any]] = []
-    for ticker, group in trades.groupby("Ticker", sort=True):
-        lots: deque[dict[str, Any]] = deque()
-        for _, row in group.sort_values("Date").iterrows():
-            date = row["Date"]
-            if row["Buy_Qty"] > 0:
-                lots.append(
-                    {
-                        "date": date,
-                        "qty": float(row["Buy_Qty"]),
-                        "price": float(row["Buy_Price"]),
-                    }
-                )
-            if row["Sell_Qty"] > 0:
-                remaining = float(row["Sell_Qty"])
-                sell_price = float(row["Sell_Price"])
-                while remaining > 1e-9 and lots:
-                    lot = lots[0]
-                    take = min(remaining, lot["qty"])
-                    if take <= 0:
-                        break
-                    closed.append(
-                        {
-                            "ticker": ticker,
-                            "buy_date": lot["date"].strftime("%Y-%m-%d") if hasattr(lot["date"], "strftime") else str(lot["date"])[:10],
-                            "sell_date": date.strftime("%Y-%m-%d") if hasattr(date, "strftime") else str(date)[:10],
-                            "qty": take,
-                            "buy_price": lot["price"],
-                            "sell_price": sell_price,
-                            "pnl": (sell_price - lot["price"]) * take,
-                            "ret": sell_price / lot["price"] - 1.0,
-                            "days": (date - lot["date"]).days if hasattr(date, "strftime") and hasattr(lot["date"], "strftime") else None,
-                        }
-                    )
-                    lot["qty"] -= take
-                    remaining -= take
-                    if lot["qty"] <= 1e-9:
-                        lots.popleft()
-                if remaining > 1e-6:
-                    unmatched.append(
-                        {
-                            "ticker": ticker,
-                            "date": date.strftime("%Y-%m-%d") if hasattr(date, "strftime") else str(date)[:10],
-                            "qty": remaining,
-                            "price": sell_price,
-                        }
-                    )
-        remaining_lots = [lot for lot in lots if lot["qty"] > 1e-9]
-        if remaining_lots:
-            active[ticker] = {
-                "qty": sum(lot["qty"] for lot in remaining_lots),
-                "cost": sum(lot["qty"] * lot["price"] for lot in remaining_lots),
-                "lots": remaining_lots,
-            }
-    return closed, active, unmatched
 
 
 def latest_prices(conn: sqlite3.Connection) -> dict[str, dict[str, Any]]:
@@ -202,25 +128,12 @@ def build_report(path: Path, db_path: Path = DB_PATH) -> dict[str, Any]:
         last_cash = cash_rows.iloc[-1]
         cash_date = last_cash["Date"]
         cash_value = float(last_cash["Buy_Qty"] or last_cash["Buy_Price"] or 0)
-        after = trades[trades["Date"] > cash_date]
-        net_after = float((after["Sell_Price"] * after["Sell_Qty"]).sum() - (after["Buy_Price"] * after["Buy_Qty"]).sum())
-        implied = cash_value + net_after
         cash_info = {
             "present": True,
             "date": cash_date.strftime("%Y-%m-%d") if pd.notna(cash_date) else "",
             "value": cash_value,
-            "trades_after": int(len(after)),
-            "net_trade_flow_after": net_after,
-            "implied_cash_without_external_flows": implied,
+            "note": "CASH 为手工维护的当前现金快照，脚本不独立验证出入金",
         }
-        if len(after) > 0:
-            issues.append(
-                f"CASH 行停留在 {cash_info['date']}，之后还有 {len(after)} 笔交易；按这些交易推算现金为 {implied:,.2f}"
-            )
-        if implied < 0:
-            issues.append(
-                "按 CASH 基准和 CSV 全部交易推算现金为负，说明有出入金、期初持仓或交易漏记"
-            )
     else:
         issues.append("holdings.csv 没有 CASH 行")
 
@@ -322,8 +235,7 @@ def build_markdown(summary: dict[str, Any], closed: list[dict[str, Any]]) -> str
     cash = summary.get("cash", {})
     if cash.get("present"):
         lines.append(
-            f"- CASH 行：{cash['date']} = {_fmt_money(cash['value'])}；之后交易 {cash['trades_after']} 笔；"
-            f"仅按 CSV 交易推算的现金为 {_fmt_money(cash.get('implied_cash_without_external_flows'))}"
+            f"- CASH 行：{cash['date']} = {_fmt_money(cash['value'])}（手工当前现金快照，未与券商独立核对）"
         )
     lines += ["", "## 当前剩余持仓（FIFO）", ""]
     if summary["active"]:

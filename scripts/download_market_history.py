@@ -250,7 +250,11 @@ def build_market_regime(conn: sqlite3.Connection) -> int:
     base_index = spy.index
     qqq_full = pd.to_numeric(close["QQQ"], errors="coerce").dropna()
     rsp = pd.to_numeric(close["RSP"], errors="coerce").dropna().reindex(base_index)
+    spy_ma20 = spy.rolling(20, min_periods=20).mean()
+    spy_ma50 = spy.rolling(50, min_periods=50).mean()
     spy_ma200 = spy.rolling(200, min_periods=200).mean()
+    qqq_ma20 = qqq_full.rolling(20, min_periods=20).mean().reindex(base_index)
+    qqq_ma50 = qqq_full.rolling(50, min_periods=50).mean().reindex(base_index)
     qqq_ma200 = qqq_full.rolling(200, min_periods=200).mean().reindex(base_index)
     qqq = qqq_full.reindex(base_index)
 
@@ -279,9 +283,13 @@ def build_market_regime(conn: sqlite3.Connection) -> int:
     ratio = rsp / spy
     out = pd.DataFrame(index=base_index)
     out["spy_close"] = spy
+    out["spy_ma20"] = spy_ma20
+    out["spy_ma50"] = spy_ma50
     out["spy_ma200"] = spy_ma200
     out["spy_above_ma200"] = (spy > spy_ma200).astype(float).where(spy_ma200.notna())
     out["qqq_close"] = qqq
+    out["qqq_ma20"] = qqq_ma20
+    out["qqq_ma50"] = qqq_ma50
     out["qqq_ma200"] = qqq_ma200
     out["qqq_above_ma200"] = (qqq > qqq_ma200).astype(float).where(qqq_ma200.notna())
     out["vix_close"] = vix
@@ -299,8 +307,8 @@ def build_market_regime(conn: sqlite3.Connection) -> int:
 
     now = utc_now()
     columns = [
-        "date", "spy_close", "spy_ma200", "spy_above_ma200",
-        "qqq_close", "qqq_ma200", "qqq_above_ma200",
+        "date", "spy_close", "spy_ma20", "spy_ma50", "spy_ma200", "spy_above_ma200",
+        "qqq_close", "qqq_ma20", "qqq_ma50", "qqq_ma200", "qqq_above_ma200",
         "vix_close", "vix3m_close", "vix_term_ratio",
         "hy_oas", "baa10y", "dgs10", "real_yield_10y", "yield_curve_10y2y",
         "rsp_spy_ratio", "rsp_spy_20d_change",
