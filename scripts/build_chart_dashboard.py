@@ -134,7 +134,7 @@ def build_stock(
                 "position": "belowBar" if is_buy else "aboveBar",
                 "color": "#26a69a" if is_buy else "#ef5350",
                 "shape": "arrowUp" if is_buy else "arrowDown",
-                "text": f"{'买入' if is_buy else '卖出'} {t['qty']:g}股 · ${t['amount']:,.0f}",
+                "text": f"{'买入' if is_buy else '卖出'} {t['qty']:g}股 @${t['price']:.2f}",
             }
         )
     last_trade = tx_raw[-1] if tx_raw else None

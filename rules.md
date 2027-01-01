@@ -134,7 +134,7 @@ python scripts/build_chart_dashboard.py
 ```
 
 一键更新/一键策略扫描/一键打开今日决策脚本会在报告后同时打开 `decision_latest.md` 与
-`chart_dashboard.html`。图表显示全部持仓+观察标的、日K、MA20/60/120、买卖点与金额、FIFO 成本线。
+`chart_dashboard.html`。图表显示全部持仓+观察标的、日K、MA20/60/120、买卖点与成交价、FIFO 平均成本线和持仓盈亏金额/比例。
 所有采集均可用 `--skip-prices` / `--skip-macro` / `--skip-regime` 等参数拆分执行。
 
 ### 触发词 2: "策略回测 YYYY-MM-DD"

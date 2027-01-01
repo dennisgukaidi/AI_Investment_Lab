@@ -46,6 +46,8 @@
   .big-price { font-size: 20px; font-weight: 700; color: var(--text); }
   .position-box { color: var(--muted); font-size: 12px; line-height: 1.65; text-align: right; }
   .position-box b { color: var(--text); font-weight: 600; }
+  .pnl-banner { margin-top: 8px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: rgba(42,46,57,.45); color: var(--muted); font-size: 12px; }
+  .pnl-banner b { font-weight: 700; }
   .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 12px; }
   .legend b { font-weight: 600; }
@@ -88,12 +90,13 @@
       </div>
       <div class="position-box" id="position-box"></div>
     </div>
+    <div class="pnl-banner" id="pnl-banner"></div>
     <div class="toolbar">
       <div class="legend">
         <span class="ma20">MA20</span>
         <span class="ma60">MA60</span>
         <span class="ma120">MA120</span>
-        <span class="cost">成本线</span>
+        <span class="cost">平均成本线</span>
       </div>
       <div class="ranges" id="ranges">
         <button data-range="126">6个月</button>
@@ -205,10 +208,14 @@ const DATA = __DASHBOARD_DATA__;
     if (stock.position) {
       const p = stock.position;
       $("position-box").innerHTML =
-        `持仓 <b>${fmt(p.qty, 0)} 股</b> · 成本 <b>${fmt(p.avg_cost)}</b><br>` +
-        `市值 <b>${fmtMoney(p.market_value)}</b> · 浮盈亏 <span class="${cls(p.pnl)}"><b>${fmtMoney(p.pnl)} (${fmtPct(p.pnl_pct)})</b></span>`;
+        `持仓 <b>${fmt(p.qty, 0)} 股</b> · 平均成本 <b>${fmt(p.avg_cost)}</b><br>` +
+        `市值 <b>${fmtMoney(p.market_value)}</b> · 持仓盈亏 <span class="${cls(p.pnl)}"><b>${fmtMoney(p.pnl)} (${fmtPct(p.pnl_pct)})</b></span>`;
+      $("pnl-banner").innerHTML =
+        `持仓盈亏：<span class="${cls(p.pnl)}"><b>${fmtMoney(p.pnl)}（${fmtPct(p.pnl_pct)}）</b></span>` +
+        ` · 平均成本 ${fmt(p.avg_cost)} · 持仓 ${fmt(p.qty, 0)} 股`;
     } else {
       $("position-box").innerHTML = "未持仓 · 观察";
+      $("pnl-banner").innerHTML = "未持仓 · 暂无持仓盈亏";
     }
   }
 
@@ -292,7 +299,7 @@ const DATA = __DASHBOARD_DATA__;
         lineWidth: 1,
         lineStyle: LightweightCharts.LineStyle.Dashed,
         axisLabelVisible: true,
-        title: "成本"
+        title: "平均成本"
       });
     }
     applyRange();
