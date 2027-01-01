@@ -1,4 +1,4 @@
-﻿# AI Investment Lab - 每日一键（PowerShell，适合计划任务）
+# AI Investment Lab - 每日一键（PowerShell，适合计划任务）
 # 用法: 右键「使用 PowerShell 运行」；或计划任务指向本脚本
 $ErrorActionPreference = "Continue"
 Set-Location $PSScriptRoot
@@ -35,6 +35,14 @@ if (Test-Path $decision) {
     Start-Process $decision
 } else {
     Write-Both "[WARN] 无 decision_latest.md"
+}
+
+$chart = Join-Path $PSScriptRoot "output\chart_dashboard.html"
+if (Test-Path $chart) {
+    Write-Both "打开图表页面: $chart"
+    Start-Process $chart
+} else {
+    Write-Both "[WARN] 无 chart_dashboard.html"
 }
 
 Write-Both "==== 完成。日志: $log ===="

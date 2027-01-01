@@ -26,9 +26,13 @@ set "EC=%ERRORLEVEL%"
 
 echo.
 ".venv\Scripts\python.exe" -u scripts\signal_ledger.py --fill-outcomes --review
+".venv\Scripts\python.exe" -u scripts\build_chart_dashboard.py
 
 if exist "output\decision_latest.md" (
     start "" "output\decision_latest.md"
+)
+if exist "output\chart_dashboard.html" (
+    start "" "output\chart_dashboard.html"
 )
 
 echo.
@@ -36,6 +40,7 @@ if "%EC%"=="0" (echo [OK] 完成) else (echo [WARN] 退出码 %EC%)
 echo 决策摘要: output\decision_latest.md
 echo 决策表:   output\decision_latest.csv
 echo 信号复盘: output\signal_review_latest.md
+echo 图表页面: output\chart_dashboard.html
 echo.
 pause
 endlocal

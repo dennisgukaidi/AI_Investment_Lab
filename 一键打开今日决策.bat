@@ -9,6 +9,7 @@ if exist "output\decision_latest.md" (
     exit /b 1
 )
 
+if exist "output\chart_dashboard.html" start "" "output\chart_dashboard.html"
 if exist "output\decision_latest.csv" start "" "output\decision_latest.csv"
 if exist "output\signal_review_latest.md" start "" "output\signal_review_latest.md"
 exit /b 0

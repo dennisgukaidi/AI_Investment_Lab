@@ -150,8 +150,13 @@ def main() -> int:
     if run_cmd([PY, "scripts/strategy_radar.py", "--verbose"]) != 0:
         print("[WARN] strategy_radar.py 运行失败")
 
+    # 9b) 本地日线图表页面（与报告同步生成）
+    if run_cmd([PY, "scripts/build_chart_dashboard.py"]) != 0:
+        print("[WARN] build_chart_dashboard.py 运行失败（不中止）")
+
     print("[OK] 全流程完成（含分析/入库/价格回填/精算回填/表格导出/策略报告/决策摘要/信号台账）")
     print("[TIP] 日常决策: output/decision_latest.md")
+    print("[TIP] 图表页面: output/chart_dashboard.html")
     print("[TIP] 信号复盘: output/signal_review_latest.md · 台账 data/signal_ledger.csv")
     print("[TIP] 也可双击根目录「一键更新并扫描.bat」免开 VS Code")
     return 0

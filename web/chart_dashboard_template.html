@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Investment Lab · 日线图表</title>
+<style>
+  :root {
+    --bg: #131722;
+    --panel: #1a1f2b;
+    --border: #2a2e39;
+    --text: #d1d4dc;
+    --muted: #868e9c;
+    --green: #26a69a;
+    --red: #ef5350;
+    --yellow: #f5c542;
+    --blue: #4f8cff;
+    --purple: #b06dff;
+    --orange: #ff9800;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif; }
+  #app { display: flex; height: 100vh; overflow: hidden; }
+  #sidebar { width: 272px; flex: none; display: flex; flex-direction: column; background: var(--panel); border-right: 1px solid var(--border); }
+  .brand { padding: 18px 16px 10px; font-size: 17px; font-weight: 700; letter-spacing: .2px; }
+  .brand small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; font-weight: 400; }
+  #search { margin: 6px 12px 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); outline: none; font-size: 13px; }
+  #search:focus { border-color: var(--blue); }
+  .stock-scroll { flex: 1; overflow-y: auto; padding: 0 8px 10px; }
+  .group-title { padding: 12px 8px 5px; color: var(--muted); font-size: 11px; letter-spacing: .4px; }
+  .stock-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px; margin: 2px 0; border: 0; border-radius: 6px; background: transparent; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+  .stock-item:hover { background: #242936; }
+  .stock-item.active { background: #2a2e39; box-shadow: inset 2px 0 0 var(--blue); }
+  .stock-symbol { font-size: 13px; font-weight: 600; }
+  .stock-meta { margin-top: 2px; color: var(--muted); font-size: 10px; }
+  .stock-price { text-align: right; font-size: 12px; line-height: 1.45; white-space: nowrap; }
+  .stock-change { font-size: 11px; }
+  .up { color: var(--green); }
+  .down { color: var(--red); }
+  .sidebar-foot { padding: 10px 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; line-height: 1.7; }
+  main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 14px 18px 10px; }
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+  .symbol-title { font-size: 23px; font-weight: 700; letter-spacing: .4px; }
+  .symbol-sub { margin-left: 10px; color: var(--muted); font-size: 12px; font-weight: 400; }
+  .price-line { margin-top: 3px; font-size: 12px; color: var(--muted); }
+  .big-price { font-size: 20px; font-weight: 700; color: var(--text); }
+  .position-box { color: var(--muted); font-size: 12px; line-height: 1.65; text-align: right; }
+  .position-box b { color: var(--text); font-weight: 600; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 12px; }
+  .legend b { font-weight: 600; }
+  .legend .ma20 { color: var(--yellow); }
+  .legend .ma60 { color: var(--blue); }
+  .legend .ma120 { color: var(--purple); }
+  .legend .cost { color: var(--orange); }
+  .ranges { display: flex; gap: 4px; }
+  .ranges button { border: 1px solid var(--border); background: transparent; color: var(--muted); padding: 4px 9px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+  .ranges button:hover { color: var(--text); border-color: #4a5163; }
+  .ranges button.active { color: var(--text); background: #2a2e39; border-color: #4a5163; }
+  #chart { flex: 1; min-height: 360px; margin-top: 8px; position: relative; }
+  #chart-legend { min-height: 20px; margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+  #chart-legend .trade { color: var(--yellow); }
+  .footnote { margin-top: 5px; color: #6f7787; font-size: 11px; line-height: 1.5; }
+  .empty { padding: 24px; color: var(--muted); }
+  @media (max-width: 900px) {
+    #app { flex-direction: column; }
+    #sidebar { width: 100%; max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 10px; }
+    #chart { min-height: 46vh; }
+    .position-box { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">AI Investment Lab<small>本地日线图表 · 买卖点与持仓成本</small></div>
+    <input id="search" type="search" placeholder="搜索代码，例如 GOOG" autocomplete="off">
+    <div class="stock-scroll" id="stock-list"></div>
+    <div class="sidebar-foot" id="sidebar-foot"></div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div>
+        <span class="symbol-title" id="symbol-title">—</span>
+        <span class="symbol-sub" id="symbol-sub"></span>
+        <div class="price-line" id="price-line"></div>
+      </div>
+      <div class="position-box" id="position-box"></div>
+    </div>
+    <div class="toolbar">
+      <div class="legend">
+        <span class="ma20">MA20</span>
+        <span class="ma60">MA60</span>
+        <span class="ma120">MA120</span>
+        <span class="cost">成本线</span>
+      </div>
+      <div class="ranges" id="ranges">
+        <button data-range="126">6个月</button>
+        <button data-range="252">1年</button>
+        <button data-range="504">2年</button>
+        <button data-range="756">3年</button>
+        <button data-range="1260">5年</button>
+        <button data-range="0">全部</button>
+      </div>
+    </div>
+    <div id="chart"></div>
+    <div id="chart-legend"></div>
+    <div class="footnote">金额 = 成交价 × 数量，未含手续费；K 线为拆股调整后的日线；成本线按 FIFO 剩余持仓计算。数据来自本地数据库与 holdings.csv。</div>
+  </main>
+</div>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script>
+const DATA = __DASHBOARD_DATA__;
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const fmt = (v, digits = 2) => {
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+    return Number(v).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  };
+  const fmtMoney = (v) => {
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+    return "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
+  };
+  const fmtPct = (v, signed = true) => {
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+    const s = (signed && v > 0 ? "+" : "") + (v * 100).toFixed(2) + "%";
+    return s;
+  };
+  const sideLabel = (side) => side === "buy" ? "买入" : "卖出";
+  const cls = (v) => (v === null || v === undefined) ? "" : (v >= 0 ? "up" : "down");
+
+  function timeKey(t) {
+    if (typeof t === "string") return t;
+    if (typeof t === "number") return new Date(t * 1000).toISOString().slice(0, 10);
+    if (t && t.year) return `${t.year}-${String(t.month).padStart(2, "0")}-${String(t.day).padStart(2, "0")}`;
+    return "";
+  }
+
+  let chart = null;
+  let candleSeries = null;
+  let rangeBars = 504;
+  let currentSymbol = null;
+  let stock = null;
+  let bars = [];
+  let barMap = new Map();
+  let maMaps = { 20: new Map(), 60: new Map(), 120: new Map() };
+  let txByDate = new Map();
+
+  function renderMenu() {
+    const q = ($("search").value || "").trim().toUpperCase();
+    const listEl = $("stock-list");
+    listEl.innerHTML = "";
+    const groups = [
+      ["持仓", DATA.groups.held || []],
+      ["观察", DATA.groups.watch || []]
+    ];
+    let shown = 0;
+    for (const [title, symbols] of groups) {
+      const filtered = symbols.filter((s) => !q || s.includes(q));
+      if (!filtered.length) continue;
+      const titleEl = document.createElement("div");
+      titleEl.className = "group-title";
+      titleEl.textContent = `${title} · ${filtered.length}`;
+      listEl.appendChild(titleEl);
+      for (const sym of filtered) {
+        const s = DATA.stocks[sym];
+        if (!s) continue;
+        const btn = document.createElement("button");
+        btn.className = "stock-item" + (sym === currentSymbol ? " active" : "");
+        btn.dataset.symbol = sym;
+        btn.innerHTML =
+          `<div><div class="stock-symbol">${sym}</div><div class="stock-meta">${s.position ? "持仓" : "观察"}</div></div>` +
+          `<div class="stock-price"><div>${fmt(s.last_price)}</div><div class="stock-change ${cls(s.change_pct)}">${fmtPct(s.change_pct)}</div></div>`;
+        btn.addEventListener("click", () => selectSymbol(sym));
+        listEl.appendChild(btn);
+        shown++;
+      }
+    }
+    if (!shown) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "没有匹配的股票";
+      listEl.appendChild(empty);
+    }
+    $("sidebar-foot").innerHTML =
+      `数据截至 ${DATA.data_latest || "—"}<br>页面生成 ${DATA.generated_at}<br>共 ${Object.keys(DATA.stocks).length} 只标的`;
+  }
+
+  function renderHeader() {
+    $("symbol-title").textContent = currentSymbol;
+    $("symbol-sub").textContent = `日线 · 最新 ${stock.last_date}`;
+    const changeCls = cls(stock.change_pct);
+    const change = stock.change_pct === null || stock.change_pct === undefined
+      ? "—"
+      : `${stock.change_pct >= 0 ? "+" : ""}${(stock.change_pct * 100).toFixed(2)}%`;
+    let html = `<span class="big-price">${fmt(stock.last_price)}</span> <span class="${changeCls}">${change}</span>`;
+    if (stock.last_trade) {
+      const t = stock.last_trade;
+      html += ` <span style="margin-left:14px">最近交易：${t.date} ${sideLabel(t.side)} ${fmt(t.qty, 0)} 股 @${fmt(t.price)} / ${fmtMoney(t.amount)}</span>`;
+    }
+    $("price-line").innerHTML = html;
+    if (stock.position) {
+      const p = stock.position;
+      $("position-box").innerHTML =
+        `持仓 <b>${fmt(p.qty, 0)} 股</b> · 成本 <b>${fmt(p.avg_cost)}</b><br>` +
+        `市值 <b>${fmtMoney(p.market_value)}</b> · 浮盈亏 <span class="${cls(p.pnl)}"><b>${fmtMoney(p.pnl)} (${fmtPct(p.pnl_pct)})</b></span>`;
+    } else {
+      $("position-box").innerHTML = "未持仓 · 观察";
+    }
+  }
+
+  function updateLegend(bar, key) {
+    if (!bar) { $("chart-legend").textContent = ""; return; }
+    const ma20 = maMaps[20].get(key);
+    const ma60 = maMaps[60].get(key);
+    const ma120 = maMaps[120].get(key);
+    let text =
+      `<b>${key}</b> 开 ${fmt(bar.open)} 高 ${fmt(bar.high)} 低 ${fmt(bar.low)} 收 ${fmt(bar.close)}` +
+      ` | MA20 ${fmt(ma20)} | MA60 ${fmt(ma60)} | MA120 ${fmt(ma120)}`;
+    const trades = txByDate.get(key) || [];
+    if (trades.length) {
+      text += ` | <span class="trade">` + trades.map((t) =>
+        `${t.date} ${sideLabel(t.side)} ${fmt(t.qty, 0)}股 @${fmt(t.price)} ≈${fmtMoney(t.amount)}`
+      ).join("；") + `</span>`;
+    }
+    $("chart-legend").innerHTML = text;
+  }
+
+  function applyRange() {
+    if (!chart || !bars.length) return;
+    if (rangeBars <= 0 || rangeBars >= bars.length) {
+      chart.timeScale().fitContent();
+    } else {
+      chart.timeScale().setVisibleLogicalRange({ from: bars.length - rangeBars, to: bars.length - 1 });
+    }
+  }
+
+  function drawChart() {
+    if (chart) {
+      chart.remove();
+      chart = null;
+    }
+    const el = $("chart");
+    el.innerHTML = "";
+    chart = LightweightCharts.createChart(el, {
+      autoSize: true,
+      layout: {
+        background: { type: "solid", color: "#131722" },
+        textColor: "#d1d4dc",
+        fontSize: 12,
+        fontFamily: '"Segoe UI", "Microsoft YaHei", Arial, sans-serif'
+      },
+      grid: {
+        vertLines: { color: "#1e222d" },
+        horzLines: { color: "#1e222d" }
+      },
+      crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+      rightPriceScale: { borderColor: "#2a2e39", scaleMargins: { top: 0.08, bottom: 0.08 } },
+      timeScale: { borderColor: "#2a2e39", rightOffset: 6, barSpacing: 6, minBarSpacing: 0.5 },
+      localization: { locale: "zh-CN" }
+    });
+    candleSeries = chart.addCandlestickSeries({
+      upColor: "#26a69a",
+      downColor: "#ef5350",
+      borderUpColor: "#26a69a",
+      borderDownColor: "#ef5350",
+      wickUpColor: "#26a69a",
+      wickDownColor: "#ef5350"
+    });
+    candleSeries.setData(bars);
+    const maColors = { 20: "#f5c542", 60: "#4f8cff", 120: "#b06dff" };
+    for (const n of [20, 60, 120]) {
+      const series = chart.addLineSeries({
+        color: maColors[n],
+        lineWidth: 1,
+        priceLineVisible: false,
+        lastValueVisible: false,
+        crosshairMarkerVisible: false
+      });
+      series.setData(stock[`ma${n}`].map((x) => ({ time: x[0], value: x[1] })));
+    }
+    if (stock.markers && stock.markers.length) {
+      candleSeries.setMarkers(stock.markers);
+    }
+    if (stock.cost !== null && stock.cost !== undefined) {
+      candleSeries.createPriceLine({
+        price: stock.cost,
+        color: "#ff9800",
+        lineWidth: 1,
+        lineStyle: LightweightCharts.LineStyle.Dashed,
+        axisLabelVisible: true,
+        title: "成本"
+      });
+    }
+    applyRange();
+    chart.subscribeCrosshairMove((param) => {
+      if (!param || !param.time) {
+        updateLegend(bars[bars.length - 1], bars[bars.length - 1].time);
+        return;
+      }
+      const key = timeKey(param.time);
+      const bar = barMap.get(key);
+      if (bar) updateLegend(bar, key);
+    });
+    updateLegend(bars[bars.length - 1], bars[bars.length - 1].time);
+  }
+
+  function selectSymbol(symbol) {
+    const s = DATA.stocks[symbol];
+    if (!s || !s.bars || !s.bars.length) return;
+    currentSymbol = symbol;
+    stock = s;
+    try { localStorage.setItem("ai_lab_chart_symbol", symbol); } catch (e) {}
+    bars = stock.bars.map((x) => ({ time: x[0], open: x[1], high: x[2], low: x[3], close: x[4] }));
+    barMap = new Map(bars.map((b) => [b.time, b]));
+    maMaps = { 20: new Map(), 60: new Map(), 120: new Map() };
+    for (const n of [20, 60, 120]) {
+      for (const x of (stock[`ma${n}`] || [])) maMaps[n].set(x[0], x[1]);
+    }
+    txByDate = new Map();
+    for (const t of (stock.trades || [])) {
+      if (!txByDate.has(t.chart_date)) txByDate.set(t.chart_date, []);
+      txByDate.get(t.chart_date).push(t);
+    }
+    document.querySelectorAll(".stock-item").forEach((el) => {
+      el.classList.toggle("active", el.dataset.symbol === symbol);
+    });
+    renderHeader();
+    drawChart();
+  }
+
+  function init() {
+    renderMenu();
+    $("search").addEventListener("input", renderMenu);
+    document.querySelectorAll("#ranges button").forEach((btn) => {
+      if (Number(btn.dataset.range) === rangeBars) btn.classList.add("active");
+      btn.addEventListener("click", () => {
+        rangeBars = Number(btn.dataset.range) || 0;
+        document.querySelectorAll("#ranges button").forEach((b) => b.classList.toggle("active", b === btn));
+        applyRange();
+      });
+    });
+    if (!DATA.default_symbol || !DATA.stocks[DATA.default_symbol]) {
+      const first = Object.keys(DATA.stocks)[0];
+      if (first) selectSymbol(first);
+      return;
+    }
+    let saved = null;
+    try { saved = localStorage.getItem("ai_lab_chart_symbol"); } catch (e) {}
+    selectSymbol(saved && DATA.stocks[saved] ? saved : DATA.default_symbol);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

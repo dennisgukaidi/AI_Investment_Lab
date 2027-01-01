@@ -122,6 +122,19 @@ python scripts/reconcile_holdings.py
 - 持仓：趋势 `bear_core` 时不再自动割肉，输出 `VALUE_HOLD`（真实估值 3 年分位低位）或 `HOLD_WAIT`（其余），持有等待并停止补仓。
 - 补仓：单票最多 3 个未平仓买入批次；组合从高水位回撤达到 30% 时停止全部补仓/加仓/回补。
 - 高水位存于 `portfolio_state`，首次 LIVE 扫描以当前权益初始化。
+
+### 本地图表页面
+
+```bash
+# 完整流程会自动生成；也可单独刷新
+python scripts/build_chart_dashboard.py
+
+# 输出: output/chart_dashboard.html
+# 数据: 本地 prices_daily + holdings.csv；图表库: web/vendor/lightweight-charts
+```
+
+一键更新/一键策略扫描/一键打开今日决策脚本会在报告后同时打开 `decision_latest.md` 与
+`chart_dashboard.html`。图表显示全部持仓+观察标的、日K、MA20/60/120、买卖点与金额、FIFO 成本线。
 所有采集均可用 `--skip-prices` / `--skip-macro` / `--skip-regime` 等参数拆分执行。
 
 ### 触发词 2: "策略回测 YYYY-MM-DD"

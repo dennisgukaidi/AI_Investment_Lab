@@ -42,11 +42,16 @@ echo [2/3] 台账回填与复盘（若雷达已写入信号）...
 ".venv\Scripts\python.exe" -u scripts\signal_ledger.py --fill-outcomes --review 2>&1 | %TEE_CMD% "$input | ForEach-Object { $_; $_ | Out-File -FilePath '%LOG%' -Encoding utf8 -Append }"
 
 echo.
-echo [3/3] 打开今日决策摘要...
+echo [3/3] 打开今日决策摘要和图表页面...
 if exist "output\decision_latest.md" (
     start "" "output\decision_latest.md"
 ) else (
     echo [WARN] 未找到 output\decision_latest.md
+)
+if exist "output\chart_dashboard.html" (
+    start "" "output\chart_dashboard.html"
+) else (
+    echo [WARN] 未找到 output\chart_dashboard.html
 )
 if exist "output\decision_latest.csv" (
     echo       CSV: output\decision_latest.csv
@@ -58,6 +63,7 @@ if exist "output\signal_review_latest.md" (
 echo.
 echo ============================================================
 echo   完成。优先阅读: output\decision_latest.md
+echo   图表页面: output\chart_dashboard.html
 echo   完整日志: %LOG%
 echo ============================================================
 echo.
