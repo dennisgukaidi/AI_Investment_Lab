@@ -138,6 +138,10 @@ def main() -> int:
     if run_cmd([PY, "scripts/strategy_advisor.py"]) != 0:
         print("[WARN] strategy_advisor.py 运行失败（不中止）")
 
+    # 7b) Rebuild point-in-time valuation history (SEC facts + daily prices).
+    if run_cmd([PY, "scripts/build_valuation_history.py"]) != 0:
+        print("[WARN] build_valuation_history.py 运行失败（不中止）")
+
     # 8) CSV 导出（直接从 ticker_metrics 表读取）
     if run_cmd([PY, "scripts/export_to_csv.py"]) != 0:
         print("[WARN] export_to_csv.py 运行失败（表格可能未更新）")
