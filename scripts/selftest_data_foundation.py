@@ -23,7 +23,9 @@ def main() -> int:
     conn = sqlite3.connect(":memory:")
     ensure_data_foundation_tables(conn)
     tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-    assert {"prices_daily", "macro_series", "sec_fundamentals", "market_regime_daily", "ingest_runs"} <= tables
+    assert {"prices_daily", "macro_series", "sec_fundamentals", "market_regime_daily", "ingest_runs", "valuation_daily", "company_snapshot"} <= tables
+    vcols = {r[1] for r in conn.execute("PRAGMA table_info(valuation_daily)")}
+    assert {"pe_percentile_2y", "pe_percentile_3y", "shares_source", "eps_source", "revenue_source"} <= vcols
     conn.close()
 
     # FIFO: batch buys followed by one sell should match fully.

@@ -153,8 +153,17 @@ def _create_data_foundation_tables(cur: sqlite3.Cursor) -> None:
             pe_ttm                  REAL,
             pb                      REAL,
             ps                      REAL,
+            shares_source           TEXT,
+            eps_source              TEXT,
+            revenue_source          TEXT,
+            pe_percentile_2y        REAL,
+            pe_percentile_3y        REAL,
             pe_percentile_5y        REAL,
+            pb_percentile_2y        REAL,
+            pb_percentile_3y        REAL,
             pb_percentile_5y        REAL,
+            ps_percentile_2y        REAL,
+            ps_percentile_3y        REAL,
             ps_percentile_5y        REAL,
             latest_filed            TEXT,
             computed_at             TEXT NOT NULL,
@@ -174,11 +183,40 @@ def _create_data_foundation_tables(cur: sqlite3.Cursor) -> None:
         )
         """
     )
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS company_snapshot (
+            ticker              TEXT PRIMARY KEY,
+            shares_outstanding  REAL,
+            market_cap          REAL,
+            price               REAL,
+            trailing_eps        REAL,
+            total_revenue       REAL,
+            book_value          REAL,
+            source              TEXT NOT NULL,
+            fetched_at          TEXT NOT NULL
+        )
+        """
+    )
     # Lightweight migrations for databases created before new regime columns.
     regime_cols = {row[1] for row in cur.execute("PRAGMA table_info(market_regime_daily)")}
     for name in ("baa10y", "spy_ma20", "spy_ma50", "qqq_ma20", "qqq_ma50"):
         if name not in regime_cols:
             cur.execute(f"ALTER TABLE market_regime_daily ADD COLUMN {name} REAL")
+    valuation_cols = {row[1] for row in cur.execute("PRAGMA table_info(valuation_daily)")}
+    for name in (
+        "pe_percentile_2y", "pe_percentile_3y",
+        "pb_percentile_2y", "pb_percentile_3y",
+        "ps_percentile_2y", "ps_percentile_3y",
+    ):
+        if name not in valuation_cols:
+            cur.execute(f"ALTER TABLE valuation_daily ADD COLUMN {name} REAL")
+    if "shares_source" not in valuation_cols:
+        cur.execute("ALTER TABLE valuation_daily ADD COLUMN shares_source TEXT")
+    if "eps_source" not in valuation_cols:
+        cur.execute("ALTER TABLE valuation_daily ADD COLUMN eps_source TEXT")
+    if "revenue_source" not in valuation_cols:
+        cur.execute("ALTER TABLE valuation_daily ADD COLUMN revenue_source TEXT")
 
 
 def ensure_data_foundation_tables(conn: sqlite3.Connection) -> None:

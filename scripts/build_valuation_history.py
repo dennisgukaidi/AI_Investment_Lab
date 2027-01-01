@@ -44,6 +44,7 @@ REVENUE_CONCEPTS = (
 )
 EQUITY_CONCEPTS = ("StockholdersEquity", "Equity")
 SHARE_CONCEPTS = ("CommonStockSharesOutstanding", "EntityCommonStockSharesOutstanding")
+PERCENTILE_WINDOWS = {"2y": 504, "3y": 756, "5y": 1260}
 
 
 def utc_now() -> str:
@@ -244,6 +245,46 @@ def _instant_value(
     return None
 
 
+def get_company_snapshot(conn: sqlite3.Connection, ticker: str) -> dict[str, Any] | None:
+    """Cached yfinance company snapshot used only when SEC share data is absent."""
+    conn.row_factory = sqlite3.Row
+    row = conn.execute("SELECT * FROM company_snapshot WHERE ticker=?", (ticker,)).fetchone()
+    if row is not None:
+        return dict(row)
+    try:
+        info = yf.Ticker(ticker).info
+    except Exception as exc:
+        print(f"[WARN] {ticker}: yfinance company snapshot failed: {str(exc)[:100]}")
+        return None
+    price = info.get("currentPrice") or info.get("regularMarketPrice")
+    if price is None:
+        px = conn.execute(
+            "SELECT close FROM prices_daily WHERE ticker=? ORDER BY date DESC LIMIT 1", (ticker,)
+        ).fetchone()
+        price = px[0] if px else None
+    record = {
+        "ticker": ticker,
+        "shares_outstanding": info.get("sharesOutstanding"),
+        "market_cap": info.get("marketCap"),
+        "price": price,
+        "trailing_eps": info.get("trailingEps"),
+        "total_revenue": info.get("totalRevenue"),
+        "book_value": info.get("bookValue"),
+        "source": "yfinance",
+        "fetched_at": utc_now(),
+    }
+    conn.execute(
+        """
+        INSERT OR REPLACE INTO company_snapshot
+            (ticker, shares_outstanding, market_cap, price, trailing_eps, total_revenue, book_value, source, fetched_at)
+        VALUES (:ticker, :shares_outstanding, :market_cap, :price, :trailing_eps, :total_revenue, :book_value, :source, :fetched_at)
+        """,
+        record,
+    )
+    conn.commit()
+    return record
+
+
 def build_snapshots(conn: sqlite3.Connection, ticker: str) -> pd.DataFrame:
     facts = pd.read_sql_query(
         """
@@ -274,6 +315,34 @@ def build_snapshots(conn: sqlite3.Connection, ticker: str) -> pd.DataFrame:
         for concept in REVENUE_CONCEPTS
     ]
 
+    has_sec_shares = not facts[
+        (facts["concept"].isin(SHARE_CONCEPTS))
+        & facts["unit"].map(share_unit)
+    ].empty
+    yf_shares: float | None = None
+    shares_source_fallback: str | None = None
+    company_snap: dict[str, Any] | None = None
+    if not has_sec_shares:
+        snapshot = get_company_snapshot(conn, ticker)
+        company_snap = snapshot
+        if snapshot:
+            raw_shares = snapshot.get("shares_outstanding")
+            market_cap = snapshot.get("market_cap")
+            snapshot_price = snapshot.get("price")
+            implied_shares = None
+            if market_cap and snapshot_price and float(snapshot_price) > 0:
+                implied_shares = float(market_cap) / float(snapshot_price)
+            if raw_shares and float(raw_shares) > 0:
+                yf_shares = float(raw_shares)
+                shares_source_fallback = "yfinance_shares"
+            # Market cap / price is more consistent with yfinance's bookValue when
+            # the raw sharesOutstanding field and marketCap disagree materially.
+            if implied_shares and (
+                yf_shares is None or abs(implied_shares / yf_shares - 1.0) > 0.20
+            ):
+                yf_shares = implied_shares
+                shares_source_fallback = "yfinance_market_cap"
+
     snapshots: list[dict[str, Any]] = []
     for asof in fact_dates:
         eps_best: tuple[float, str] | None = None
@@ -289,10 +358,30 @@ def build_snapshots(conn: sqlite3.Connection, ticker: str) -> pd.DataFrame:
                 rev_best = (value, str(end))
 
         equity = _instant_value(facts, EQUITY_CONCEPTS, lambda u: str(u) == "USD", asof)
-        shares = _instant_value(facts, SHARE_CONCEPTS, share_unit, asof, shares=True, splits=splits)
+        shares_sec = _instant_value(facts, SHARE_CONCEPTS, share_unit, asof, shares=True, splits=splits)
+        if shares_sec is not None:
+            shares = shares_sec
+            shares_source = "SEC"
+        elif yf_shares is not None:
+            shares = yf_shares
+            shares_source = shares_source_fallback or "yfinance_current"
+        else:
+            shares = None
+            shares_source = None
         factor = ADR_FACTORS.get(ticker, 1.0)
         eps_value = eps_best[0] * factor if eps_best else None
         revenue_value = rev_best[0] if rev_best else None
+        eps_source = "SEC" if eps_value is not None else None
+        revenue_source = "SEC" if revenue_value is not None else None
+        # For newly listed companies with incomplete SEC TTM history, use the
+        # cached current yfinance snapshot only for the latest filing date.
+        if asof == fact_dates[-1] and company_snap:
+            if eps_value is None and company_snap.get("trailing_eps") is not None:
+                eps_value = float(company_snap["trailing_eps"]) * factor
+                eps_source = "yfinance_current"
+            if revenue_value is None and company_snap.get("total_revenue") is not None:
+                revenue_value = float(company_snap["total_revenue"])
+                revenue_source = "yfinance_current"
         book_value = (equity / shares * factor) if equity is not None and shares and shares > 0 else None
         revenue_per_share = (revenue_value / shares * factor) if revenue_value is not None and shares and shares > 0 else None
         snapshots.append(
@@ -300,7 +389,10 @@ def build_snapshots(conn: sqlite3.Connection, ticker: str) -> pd.DataFrame:
                 "filed": asof,
                 "eps_ttm": eps_value,
                 "revenue_ttm": revenue_value,
+                "eps_source": eps_source,
+                "revenue_source": revenue_source,
                 "shares_outstanding": shares,
+                "shares_source": shares_source,
                 "book_value_per_share": book_value,
                 "revenue_per_share": revenue_per_share,
             }
@@ -308,7 +400,7 @@ def build_snapshots(conn: sqlite3.Connection, ticker: str) -> pd.DataFrame:
     return pd.DataFrame(snapshots)
 
 
-def build_ticker_valuation(conn: sqlite3.Connection, ticker: str) -> pd.DataFrame:
+def build_ticker_valuation(conn: sqlite3.Connection, ticker: str, min_periods: int = 252) -> pd.DataFrame:
     prices = pd.read_sql_query(
         "SELECT date, close AS price FROM prices_daily WHERE ticker=? ORDER BY date",
         conn,
@@ -322,7 +414,7 @@ def build_ticker_valuation(conn: sqlite3.Connection, ticker: str) -> pd.DataFram
     snapshots = snapshots.sort_values("filed_dt")
     merged = pd.merge_asof(
         prices.sort_values("date_dt"),
-        snapshots[["filed_dt", "eps_ttm", "revenue_ttm", "shares_outstanding", "book_value_per_share", "revenue_per_share"]],
+        snapshots[["filed_dt", "eps_ttm", "revenue_ttm", "eps_source", "revenue_source", "shares_outstanding", "shares_source", "book_value_per_share", "revenue_per_share"]],
         left_on="date_dt",
         right_on="filed_dt",
         direction="backward",
@@ -332,8 +424,10 @@ def build_ticker_valuation(conn: sqlite3.Connection, ticker: str) -> pd.DataFram
     merged["pe_ttm"] = (merged["price"] / merged["eps_ttm"]).where(merged["eps_ttm"] > 0)
     merged["pb"] = (merged["price"] / merged["book_value_per_share"]).where(merged["book_value_per_share"] > 0)
     merged["ps"] = (merged["price"] / merged["revenue_per_share"]).where(merged["revenue_per_share"] > 0)
-    for ratio_col, out_col in (("pe_ttm", "pe_percentile_5y"), ("pb", "pb_percentile_5y"), ("ps", "ps_percentile_5y")):
-        merged[out_col] = merged[ratio_col].rolling(1260, min_periods=252).rank(pct=True) * 100.0
+    for label, window in PERCENTILE_WINDOWS.items():
+        for ratio_col, ratio_label in (("pe_ttm", "pe"), ("pb", "pb"), ("ps", "ps")):
+            out_col = f"{ratio_label}_percentile_{label}"
+            merged[out_col] = merged[ratio_col].rolling(window, min_periods=min_periods).rank(pct=True) * 100.0
     merged["latest_filed"] = merged["filed_dt"].dt.strftime("%Y-%m-%d")
     return merged
 
@@ -360,7 +454,6 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="用 SEC 历史财务和行情构建真实估值分位表")
     parser.add_argument("--tickers", help="逗号分隔；默认 watchlist")
     parser.add_argument("--refresh-splits", action="store_true")
-    parser.add_argument("--window-days", type=int, default=1260)
     parser.add_argument("--min-periods", type=int, default=252)
     args = parser.parse_args(argv)
 
@@ -380,20 +473,16 @@ def main(argv: list[str] | None = None) -> int:
     try:
         for ticker in tickers:
             try:
-                df = build_ticker_valuation(conn, ticker)
+                df = build_ticker_valuation(conn, ticker, min_periods=args.min_periods)
                 if df.empty:
                     print(f"[SKIP] {ticker}: 无足够的 SEC/价格数据")
                     continue
                 frames.append(df)
-                # Override percentile parameters if requested.
-                if args.window_days != 1260 or args.min_periods != 252:
-                    for ratio_col, out_col in (("pe_ttm", "pe_percentile_5y"), ("pb", "pb_percentile_5y"), ("ps", "ps_percentile_5y")):
-                        df[out_col] = df[ratio_col].rolling(args.window_days, min_periods=args.min_periods).rank(pct=True) * 100.0
                 latest = df.iloc[-1]
                 print(
                     f"[OK] {ticker}: rows={len(df)} last={latest['date']} "
                     f"PE={latest['pe_ttm'] if pd.notna(latest['pe_ttm']) else 'NA'} "
-                    f"PE_pct={latest['pe_percentile_5y'] if pd.notna(latest['pe_percentile_5y']) else 'NA'}"
+                    f"PE_pct_3y={latest['pe_percentile_3y'] if pd.notna(latest['pe_percentile_3y']) else 'NA'}"
                 )
             except Exception as exc:
                 failures.append(f"{ticker}: {str(exc)[:120]}")
@@ -417,8 +506,17 @@ def main(argv: list[str] | None = None) -> int:
                         None if pd.isna(r.pe_ttm) else float(r.pe_ttm),
                         None if pd.isna(r.pb) else float(r.pb),
                         None if pd.isna(r.ps) else float(r.ps),
+                        r.shares_source if not pd.isna(r.shares_source) else None,
+                        r.eps_source if not pd.isna(r.eps_source) else None,
+                        r.revenue_source if not pd.isna(r.revenue_source) else None,
+                        None if pd.isna(r.pe_percentile_2y) else float(r.pe_percentile_2y),
+                        None if pd.isna(r.pe_percentile_3y) else float(r.pe_percentile_3y),
                         None if pd.isna(r.pe_percentile_5y) else float(r.pe_percentile_5y),
+                        None if pd.isna(r.pb_percentile_2y) else float(r.pb_percentile_2y),
+                        None if pd.isna(r.pb_percentile_3y) else float(r.pb_percentile_3y),
                         None if pd.isna(r.pb_percentile_5y) else float(r.pb_percentile_5y),
+                        None if pd.isna(r.ps_percentile_2y) else float(r.ps_percentile_2y),
+                        None if pd.isna(r.ps_percentile_3y) else float(r.ps_percentile_3y),
                         None if pd.isna(r.ps_percentile_5y) else float(r.ps_percentile_5y),
                         r.latest_filed,
                         now,
@@ -428,9 +526,12 @@ def main(argv: list[str] | None = None) -> int:
                 """
                 INSERT OR REPLACE INTO valuation_daily
                     (date, ticker, price, eps_ttm, revenue_ttm, shares_outstanding,
-                     book_value_per_share, pe_ttm, pb, ps, pe_percentile_5y,
-                     pb_percentile_5y, ps_percentile_5y, latest_filed, computed_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                     book_value_per_share, pe_ttm, pb, ps, shares_source, eps_source, revenue_source,
+                     pe_percentile_2y, pe_percentile_3y, pe_percentile_5y,
+                     pb_percentile_2y, pb_percentile_3y, pb_percentile_5y,
+                     ps_percentile_2y, ps_percentile_3y, ps_percentile_5y,
+                     latest_filed, computed_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 rows,
             )

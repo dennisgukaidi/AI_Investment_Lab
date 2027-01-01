@@ -804,15 +804,15 @@ class ReverseCoreBuyProtocol:
         # ---- 估值轴：真实 PE/PB 历史分位（SEC point-in-time）----
         window_df = df.tail(LEFT_MATRIX_WINDOW_DAYS + 1)  # 含今天（动能/概率轴用）
         valuation = self.repo.get_latest_valuation(ticker)
-        pe_pct = valuation.get("pe_percentile_5y") if valuation else None
-        pb_pct = valuation.get("pb_percentile_5y") if valuation else None
+        pe_pct = valuation.get("pe_percentile_3y") if valuation else None
+        pb_pct = valuation.get("pb_percentile_3y") if valuation else None
         valuation_parts: list[str] = []
         if pe_pct is not None:
-            valuation_parts.append(f"真实PE分位 {float(pe_pct):.1f}%")
+            valuation_parts.append(f"真实PE 3年分位 {float(pe_pct):.1f}%")
             if float(pe_pct) <= PE_PERCENTILE_THRESHOLD:
                 result["valuation_ok"] = True
         elif pb_pct is not None:
-            valuation_parts.append(f"PE不适用，真实PB分位 {float(pb_pct):.1f}%")
+            valuation_parts.append(f"PE不适用，真实PB 3年分位 {float(pb_pct):.1f}%")
             if float(pb_pct) <= PE_PERCENTILE_THRESHOLD:
                 result["valuation_ok"] = True
         else:
@@ -1514,7 +1514,7 @@ class MultiStageExitProtocol:
                 "tag": "VALUE_HOLD",
                 "detail": (
                     f"[VALUE_HOLD] 🟡 趋势处于 bear_core，但真实估值处于低位"
-                    f"（PE分位 {pe_str} ≤ 20%）。按不割肉规则持有等待；"
+                    f"（PE 3年分位 {pe_str} ≤ 20%）。按不割肉规则持有等待；"
                     f"不补仓，等价格企稳和基本面确认后再评估。"
                 ),
             }
@@ -2161,7 +2161,7 @@ def run_radar(repo: RadarDataRepo, watchlist: list[str] | None = None,
         if not enriched or not row:
             continue
         valuation_row = repo.get_latest_valuation(ticker)
-        pe_percentile = valuation_row.get("pe_percentile_5y") if valuation_row else None
+        pe_percentile = valuation_row.get("pe_percentile_3y") if valuation_row else None
         left_signal_exists = ticker in left_signal_tickers
         m5_result = m5_protocol.evaluate(
             ticker, enriched, row, kelly, gatekeeper.system_status,

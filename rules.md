@@ -103,7 +103,7 @@ python scripts/download_market_history.py --period 3mo
 # 可用环境变量 SEC_USER_AGENT="你的名字 邮箱" 覆盖默认请求头
 python scripts/download_sec_fundamentals.py --since 2015-01-01
 
-# 用 SEC 历史财务 + 日线构建真实估值历史（PE/PB/PS 及滚动5年分位）
+# 用 SEC 历史财务 + 日线构建真实估值历史（PE/PB/PS 及滚动2/3/5年分位）
 python scripts/build_valuation_history.py
 
 # 手动 holdings.csv 只读对账：输出 output/holdings_reconciliation.md
@@ -113,13 +113,13 @@ python scripts/reconcile_holdings.py
 新增数据表：`prices_daily`（含 SPY/QQQ/RSP/^VIX/^VIX3M 与 watchlist 长历史）、
 `macro_series`（FRED）、`market_regime_daily`（由价格+宏观派生）、
 `sec_fundamentals`（SEC XBRL 事实，含 filed 日期）、`ingest_runs`（采集日志）。
-`valuation_daily`（真实估值历史，按 filing 日期 point-in-time）、
-`corporate_actions`（拆股调整）。
+`valuation_daily`（真实估值历史，按 filing 日期 point-in-time，含 2/3/5 年分位）、
+`corporate_actions`（拆股调整）、`company_snapshot`（新上市/缺 SEC 股本时的 yfinance 当前快照兜底，来源已在估值表中标记）。
 
 ### 当前风控口径
 
 - 大盘：SPY 和 QQQ 同时站上 MA200 才 `OPERATIONAL`；非 OPERATIONAL 禁止新开/加仓/回补。
-- 持仓：趋势 `bear_core` 时不再自动割肉，输出 `VALUE_HOLD`（真实估值低位）或 `HOLD_WAIT`（其余），持有等待并停止补仓。
+- 持仓：趋势 `bear_core` 时不再自动割肉，输出 `VALUE_HOLD`（真实估值 3 年分位低位）或 `HOLD_WAIT`（其余），持有等待并停止补仓。
 - 补仓：单票最多 3 个未平仓买入批次；组合从高水位回撤达到 30% 时停止全部补仓/加仓/回补。
 - 高水位存于 `portfolio_state`，首次 LIVE 扫描以当前权益初始化。
 所有采集均可用 `--skip-prices` / `--skip-macro` / `--skip-regime` 等参数拆分执行。

@@ -264,7 +264,7 @@ def import_all() -> None:
             if watchlist and ticker not in watchlist:
                 continue
             cur.execute(
-                "INSERT INTO quantitative (ticker, date, metrics) VALUES (?, ?, ?)",
+                "INSERT OR REPLACE INTO quantitative (ticker, date, metrics) VALUES (?, ?, ?)",
                 (ticker, date, json.dumps(data, ensure_ascii=False)),
             )
             imported_quant += 1
