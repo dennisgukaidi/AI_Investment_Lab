@@ -1,25 +1,25 @@
 {
   "ticker": "AVGO",
-  "collected_at": "2026-08-04T02:50:10.316385+00:00",
+  "collected_at": "2026-12-31T05:48:07.517285+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 65.480804,
-      "forward_pe": 20.122656,
-      "pb_ratio": 21.282148,
-      "ps_ratio": 24.727566
+      "pe_ratio": 42.286785,
+      "forward_pe": 12.778596,
+      "pb_ratio": 16.743504,
+      "ps_ratio": 17.679396
     },
     "financial_health": {
-      "debt_to_equity": 74.018,
-      "current_ratio": 2.238,
-      "roe": 0.37280998,
-      "roa": 0.121190004
+      "debt_to_equity": 51.901,
+      "current_ratio": 2.937,
+      "roe": 0.46925,
+      "roa": 0.18409
     },
     "growth_indicators": {
-      "eps_growth": 0.875,
+      "eps_growth": 0.845,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 1866065772544,
+      "market_cap": 1883403714560,
       "industry": "Semiconductors",
       "sector": "Technology"
     }

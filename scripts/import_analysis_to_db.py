@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import argparse
 import json
@@ -176,32 +176,68 @@ def _sync_ticker_metrics(conn: sqlite3.Connection) -> int:
             advisor = EnhancedStrategyAdvisor(snapshot, repo=repo)
             metrics_row = advisor.build_metrics_row()
 
-            cur.execute(
-                """
-                INSERT OR REPLACE INTO ticker_metrics (
-                    Date, Ticker, Status, Entry_Ref, RR_Ratio, Kelly_Pct,
-                    Close_Price, Trend_State, RSI, IV_Rank, Crowding_Index,
-                    Crowding_Label, Max_Corr_R2, Breakeven_Days,
-                    Win_Prob_10d, Risk_Loss_10d, Target_Prob_10d, Target_Median_10d,
-                    Win_Prob_20d, Risk_Loss_20d, Target_Prob_20d, Target_Median_20d,
-                    Win_Prob_60d, Risk_Loss_60d, Target_Prob_60d, Target_Median_60d,
-                    ATR_14, Hard_Stop_Loss, Target_Aggressive, RR_Score,
-                    PE_Percentile, IV_Status, SPY_State, Alpha_vs_SPY, Corr_vs_SPY,
-                    Action
-                ) VALUES (
-                    :Date, :Ticker, :Status, :Entry_Ref, :RR_Ratio, :Kelly_Pct,
-                    :Close_Price, :Trend_State, :RSI, :IV_Rank, :Crowding_Index,
-                    :Crowding_Label, :Max_Corr_R2, :Breakeven_Days,
-                    :Win_Prob_10d, :Risk_Loss_10d, :Target_Prob_10d, :Target_Median_10d,
-                    :Win_Prob_20d, :Risk_Loss_20d, :Target_Prob_20d, :Target_Median_20d,
-                    :Win_Prob_60d, :Risk_Loss_60d, :Target_Prob_60d, :Target_Median_60d,
-                    :ATR_14, :Hard_Stop_Loss, :Target_Aggressive, :RR_Score,
-                    :PE_Percentile, :IV_Status, :SPY_State, :Alpha_vs_SPY, :Corr_vs_SPY,
-                    :Action
+            close_price = metrics_row.get("Close_Price") or 0.0
+
+            if close_price > 0:
+                # 价格有效：全量 INSERT OR REPLACE
+                cur.execute(
+                    """
+                    INSERT OR REPLACE INTO ticker_metrics (
+                        Date, Ticker, Status, Entry_Ref, RR_Ratio, Kelly_Pct,
+                        Close_Price, Trend_State, RSI, IV_Rank, Crowding_Index,
+                        Crowding_Label, Max_Corr_R2, Breakeven_Days,
+                        Win_Prob_10d, Risk_Loss_10d, Target_Prob_10d, Target_Median_10d,
+                        Win_Prob_20d, Risk_Loss_20d, Target_Prob_20d, Target_Median_20d,
+                        Win_Prob_60d, Risk_Loss_60d, Target_Prob_60d, Target_Median_60d,
+                        ATR_14, Hard_Stop_Loss, Target_Aggressive, RR_Score,
+                        PE_Percentile, IV_Status, SPY_State, Alpha_vs_SPY, Corr_vs_SPY,
+                        Action
+                    ) VALUES (
+                        :Date, :Ticker, :Status, :Entry_Ref, :RR_Ratio, :Kelly_Pct,
+                        :Close_Price, :Trend_State, :RSI, :IV_Rank, :Crowding_Index,
+                        :Crowding_Label, :Max_Corr_R2, :Breakeven_Days,
+                        :Win_Prob_10d, :Risk_Loss_10d, :Target_Prob_10d, :Target_Median_10d,
+                        :Win_Prob_20d, :Risk_Loss_20d, :Target_Prob_20d, :Target_Median_20d,
+                        :Win_Prob_60d, :Risk_Loss_60d, :Target_Prob_60d, :Target_Median_60d,
+                        :ATR_14, :Hard_Stop_Loss, :Target_Aggressive, :RR_Score,
+                        :PE_Percentile, :IV_Status, :SPY_State, :Alpha_vs_SPY, :Corr_vs_SPY,
+                        :Action
+                    )
+                    """,
+                    metrics_row,
                 )
-                """,
-                metrics_row,
-            )
+            else:
+                # Close_Price 缺失（null/0）：先 INSERT OR IGNORE 占位，再只更新非价格字段
+                # 这样不会覆盖已有的正确 Close_Price，防止历史行被 0 污染
+                cur.execute(
+                    """
+                    INSERT OR IGNORE INTO ticker_metrics (Date, Ticker)
+                    VALUES (:Date, :Ticker)
+                    """,
+                    metrics_row,
+                )
+                cur.execute(
+                    """
+                    UPDATE ticker_metrics SET
+                        Status=:Status, Entry_Ref=:Entry_Ref, RR_Ratio=:RR_Ratio,
+                        Trend_State=:Trend_State, RSI=:RSI, IV_Rank=:IV_Rank,
+                        Crowding_Index=:Crowding_Index, Crowding_Label=:Crowding_Label,
+                        Max_Corr_R2=:Max_Corr_R2, Breakeven_Days=:Breakeven_Days,
+                        Win_Prob_10d=:Win_Prob_10d, Risk_Loss_10d=:Risk_Loss_10d,
+                        Target_Prob_10d=:Target_Prob_10d, Target_Median_10d=:Target_Median_10d,
+                        Win_Prob_20d=:Win_Prob_20d, Risk_Loss_20d=:Risk_Loss_20d,
+                        Target_Prob_20d=:Target_Prob_20d, Target_Median_20d=:Target_Median_20d,
+                        Win_Prob_60d=:Win_Prob_60d, Risk_Loss_60d=:Risk_Loss_60d,
+                        Target_Prob_60d=:Target_Prob_60d, Target_Median_60d=:Target_Median_60d,
+                        ATR_14=:ATR_14, RR_Score=:RR_Score,
+                        PE_Percentile=:PE_Percentile, IV_Status=:IV_Status,
+                        SPY_State=:SPY_State, Alpha_vs_SPY=:Alpha_vs_SPY,
+                        Corr_vs_SPY=:Corr_vs_SPY, Action=:Action
+                    WHERE Date=:Date AND Ticker=:Ticker
+                      AND (Close_Price IS NULL OR Close_Price = 0)
+                    """,
+                    metrics_row,
+                )
             written += 1
         except Exception as exc:
             print(f"[WARN] ticker_metrics write failed for {ticker} {date}: {exc}")

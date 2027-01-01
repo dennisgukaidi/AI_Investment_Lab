@@ -332,6 +332,9 @@ def enrich_data():
         for cand in ['Close', 'close', 'CLOSE']:
             if cand in df.columns:
                 close_col = cand
+                # 过滤未完成或无效收盘价行
+                df = df.dropna(subset=[close_col])
+                df = df[df[close_col] > 0].reset_index(drop=True)
                 break
         if close_col is None:
             print(f"[WARN] {sym} 的原始文件缺少收盘价列，跳过 HV 计算。")

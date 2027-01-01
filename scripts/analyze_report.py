@@ -76,6 +76,9 @@ def load_price_data(ticker: str) -> pd.DataFrame:
 
     # 统一小写列名
     df.columns = df.columns.str.lower()
+    # 过滤未完成或无效的行情行（如盘中/未收盘仅成交量的空价格行）
+    df = df.dropna(subset=["close", "high", "low"])
+    df = df[df["close"] > 0].reset_index(drop=True)
     return df
 
 # ---------------------------------------------------------------------------
@@ -577,6 +580,16 @@ def trend_regime(df: pd.DataFrame) -> dict[str, Any]:
     )
     bear_core = ma200_ok and pd.notna(m20) and pd.notna(m60) and c < float(m200) and float(m20) < float(m60)
     bull_partial = (not bull_core) and pd.notna(m60) and c > float(m60) and pd.notna(m20) and float(m20) > float(m60)
+    # 震荡偏多/修复态: 站稳年线MA200之上(长线偏多洗盘)，或突破MA20且MA20拐头向上(短线修复企稳)
+    neutral_bull = (
+        (not bull_core)
+        and (not bull_partial)
+        and (not bear_core)
+        and (
+            (ma200_ok and c > float(m200))
+            or (pd.notna(m20) and c > float(m20) and slope_ma20 is not None and slope_ma20 > 0)
+        )
+    )
 
     if bull_core:
         regime = "bull_core"
@@ -587,6 +600,9 @@ def trend_regime(df: pd.DataFrame) -> dict[str, Any]:
     elif bull_partial:
         regime = "bull_partial"
         hint = "中期仍强但未确认年线多头；可等待突破/回踩 MA200 再加大仓位。"
+    elif neutral_bull:
+        regime = "neutral_bull"
+        hint = "年线上方正常震荡或短期企稳修复；大盘处于安全运行区间，可逢低布局。"
     else:
         regime = "neutral"
         hint = "趋势不明或震荡；宜控制仓位，以结构止损与情景概率为主。"
@@ -614,6 +630,8 @@ def load_benchmark_data() -> pd.DataFrame | None:
         if req - set(df.columns.str.lower()):
             return None
         df.columns = df.columns.str.lower()
+        df = df.dropna(subset=["close", "high", "low"])
+        df = df[df["close"] > 0].reset_index(drop=True)
         return df
     except (OSError, ValueError, pd.errors.EmptyDataError):
         return None

@@ -1,25 +1,25 @@
 {
   "ticker": "NVDA",
-  "collected_at": "2026-08-04T02:50:50.268504+00:00",
+  "collected_at": "2026-12-31T05:49:11.184895+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 31.69325,
-      "forward_pe": 16.030497,
-      "pb_ratio": 25.60595,
-      "ps_ratio": 19.744398
+      "pe_ratio": 14.6799135,
+      "forward_pe": 8.21303,
+      "pb_ratio": 12.332611,
+      "ps_ratio": 9.065803
     },
     "financial_health": {
-      "debt_to_equity": 6.555,
-      "current_ratio": 3.441,
-      "roe": 1.14288,
-      "roa": 0.52727
+      "debt_to_equity": 14.517,
+      "current_ratio": 4.084,
+      "roe": 1.17364,
+      "roa": 0.56036
     },
     "growth_indicators": {
-      "eps_growth": 2.106,
+      "eps_growth": 1.046,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 5005027311616,
+      "market_cap": 3280079945728,
       "industry": "Semiconductors",
       "sector": "Technology"
     }

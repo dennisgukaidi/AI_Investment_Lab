@@ -1,25 +1,25 @@
 {
   "ticker": "TSM",
-  "collected_at": "2026-08-04T02:50:14.165225+00:00",
+  "collected_at": "2026-12-31T05:48:13.951509+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 35.74912,
-      "forward_pe": 18.79435,
-      "pb_ratio": 84.69412,
-      "ps_ratio": 0.47433454
+      "pe_ratio": 22.124434,
+      "forward_pe": 14.573611,
+      "pb_ratio": 65.57283,
+      "ps_ratio": 0.3580634
     },
     "financial_health": {
-      "debt_to_equity": 15.174,
-      "current_ratio": 2.458,
-      "roe": 0.39969003,
-      "roa": 0.19014
+      "debt_to_equity": 15.188,
+      "current_ratio": 2.584,
+      "roe": 0.4186,
+      "roa": 0.20581
     },
     "growth_indicators": {
-      "eps_growth": 0.774,
+      "eps_growth": 0.687,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 2106278936576,
+      "market_cap": 1770558193664,
       "industry": "Semiconductors",
       "sector": "Technology"
     }

@@ -500,6 +500,65 @@ def build_cards(ctx: dict[str, Any]) -> list[DecisionCard]:
         )
         acted.add(ticker)
 
+    # ---- 其余 watchlist 观察标的：默认 WATCH（确保输出表单完整覆盖观察列表） ----
+    # 之前卡片只覆盖持仓 + 已触发信号的标的；未触发非持仓的 watchlist 标的
+    # （如 AAPL / COST / TSM 等）没有任何卡片，导致输出表单缺少"未开仓/观望"信息。
+    # 使用完整 watchlist（而非仅 monitored_tickers）：保证观察列表全量可见，
+    # 即使暂无行情数据也以 WATCH + 缺数据标注占位。
+    watchlist = ctx.get("watchlist") or []
+    for ticker in watchlist:
+        t = ticker.upper()
+        if t in acted or t in active_holdings:
+            continue
+        row = metrics_by_ticker.get(t) or {}
+        dq = check_data_quality(t)
+        conf = _base_confidence(macro_ok, dq, axes_ok=1, axes_total=3, extra=0)
+
+        # 汇总当前关键指标作为观察理由
+        why_parts: list[str] = []
+        if row:
+            pe = row.get("PE_Percentile")
+            if pe is not None:
+                _pe = _safe_float(pe)
+                if not math.isnan(_pe):
+                    why_parts.append(f"PE分位 {_pe:.1f}%")
+            rsi = row.get("RSI")
+            if rsi is not None:
+                _rsi = _safe_float(rsi)
+                if not math.isnan(_rsi):
+                    why_parts.append(f"RSI {_rsi:.1f}")
+            wp = row.get("Win_Prob_10d")
+            if wp is not None:
+                _wp = _safe_float(wp)
+                if not math.isnan(_wp):
+                    why_parts.append(f"Win_Prob_10d {_wp:.1%}")
+        else:
+            why_parts.append("ticker_metrics 无数据")
+        why = "watchlist 观察标的，暂无强制信号"
+        if why_parts:
+            why += f"（{' / '.join(why_parts)}）"
+
+        cards.append(
+            DecisionCard(
+                date=date_str,
+                priority="P2",
+                action="WATCH",
+                ticker=t,
+                size_pct="观察仓",
+                price=_fmt_price(row.get("Close_Price")),
+                stop="",
+                target="",
+                confidence=conf,
+                urgency_note="watchlist 观察",
+                why=why,
+                module="WATCHLIST",
+                data_quality=dq["label"],
+                conflict="",
+                mode=mode,
+            )
+        )
+        acted.add(t)
+
     cards = _merge_cards_by_ticker(cards)
     cards.sort(key=lambda c: c.sort_key())
     return cards

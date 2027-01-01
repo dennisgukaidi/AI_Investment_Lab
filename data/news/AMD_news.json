@@ -1,452 +1,452 @@
 [
   {
-    "title": "For Micron Stock, The Growth That Justifies The Price Has To Arrive",
-    "published": "2026-08-03T23:00:38Z",
-    "publisher": "Trefis",
-    "summary": "The memory chip maker looks pricey today, but a steep discount appears on future earnings if you believe the AI-driven demand story.",
-    "link": "https://www.trefis.com/articles/609827/for-micron-stock-the-growth-that-justifies-the-price-has-to-arrive/2026-08-03",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.125
-  },
-  {
-    "title": "Own The AI Boom? NVIDIA's Story vs. Micron's Contracts",
-    "published": "2026-08-03T22:06:11Z",
-    "publisher": "Trefis",
-    "summary": "NVIDIA offers a bet on relentless innovation to justify its price, but Micron locked in its future with long-term contracts, creating a starkly different, and arguably safer, way to own the same demand.",
-    "link": "https://www.trefis.com/articles/609824/own-the-ai-boom-nvidias-story-vs-microns-contracts/2026-08-03",
-    "sentiment_polarity": 0.217,
-    "sentiment_subjectivity": 0.475
-  },
-  {
-    "title": "S&P500, Nasdaq End Higher, Dow Hits Record High On Strong Mag 7 Performance And Falling Oil Prices — BA, XOM, CVX, HOOD, AMD In Focus",
-    "published": "2026-08-03T21:33:10Z",
-    "publisher": "Stocktwits",
-    "summary": "International Brent crude futures fell 4.73% to end at $83.77 a barrel after Trump canceled plans to attack Iran.",
-    "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p500-nasdaq-end-higher-dow-hits-record-high-on-strong-mag-7-performance/cZoTYo1RJ3K",
-    "sentiment_polarity": 0.029,
-    "sentiment_subjectivity": 0.555
-  },
-  {
-    "title": "Tech stocks rally to kick off August. Can chipmakers keep up with demand?",
-    "published": "2026-08-03T21:30:00Z",
-    "publisher": "Yahoo Finance Video",
-    "summary": "US stocks (^DJI, ^IXIC, ^GSPC) surge ahead to close out the first trading day of August with daily gains, the Nasdaq Composite rising by 2.13%. Cboe senior vice president JJ Kinahan joins Josh Lipton to assess the day's rise in the tech sector as key chipmakers like AMD (AMD) prepare to release earnings this week. Kinahan is also Cboe's head of retail expansion and alternative investment products.",
-    "link": "https://finance.yahoo.com/video/tech-stocks-rally-kick-off-213000641.html",
-    "sentiment_polarity": 0.083,
-    "sentiment_subjectivity": 0.444
-  },
-  {
-    "title": "Citi Has a Bullish Message for AMD Stock Investors",
-    "published": "2026-08-03T20:39:24Z",
-    "publisher": "GuruFocus.com",
-    "summary": "AMD stock gets a Wall Street vote of confidence",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/citi-bullish-message-amd-stock-203924815.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "Update: Dow Hits Record High as Oil Prices Slide on Iran Deal Hopes",
-    "published": "2026-08-03T20:37:27Z",
-    "publisher": "MT Newswires",
-    "summary": "(Updates with market moves at the end of the day, and other changes, if any.) The Dow Jones Indus",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/dow-hits-record-high-oil-203727254.html",
-    "sentiment_polarity": 0.018,
-    "sentiment_subjectivity": 0.458
-  },
-  {
-    "title": "Cathie Wood's Ark Invest Sold $11.8 Million of AMD Stock on a Single Day Last Month. Should Other Investors Also Sell?",
-    "published": "2026-08-03T20:27:00Z",
-    "publisher": "Motley Fool",
-    "summary": "The sale was part of the $68.1 million in AMD share sales it reported in July.",
-    "link": "https://www.fool.com/investing/2026/08/03/cathie-woods-ark-sold-12-million-of-amd-stock/",
-    "sentiment_polarity": -0.065,
-    "sentiment_subjectivity": 0.219
-  },
-  {
-    "title": "Cerebras Systems: A Leading AI Semiconductor Company",
-    "published": "2026-08-03T19:54:00Z",
-    "publisher": "Zacks",
-    "summary": "As artificial intelligence shifts from training toward inference, Cerebras Systems is uniquely positioned to capture significant market share.",
-    "link": "https://finance.yahoo.com/technology/ai/articles/cerebras-systems-leading-ai-semiconductor-195400355.html",
-    "sentiment_polarity": 0.05,
-    "sentiment_subjectivity": 0.958
-  },
-  {
-    "title": "AMD results put AI spending boom under the microscope",
-    "published": "2026-08-03T19:46:00Z",
-    "publisher": "Proactive",
-    "summary": "Results land on Tuesday after-hours with data centre revenue expected to double and the sector in retreat Advanced Micro Devices Inc's (NASDAQ:AMD, XETRA:AMD) second-quarter print is the official set-piece since a sharp reversal in sentiment towards semiconductor stocks. The Philadelphia...",
-    "link": "https://www.proactiveinvestors.com/companies/news/1096448/amd-results-put-ai-spending-boom-under-the-microscope-1096448.html",
-    "sentiment_polarity": 0.044,
-    "sentiment_subjectivity": 0.438
-  },
-  {
-    "title": "Semiconductor stocks pare losses amid fears of increased competition from China",
-    "published": "2026-08-03T13:39:38Z",
-    "publisher": "Yahoo Finance",
-    "summary": "Worries over increased competition from China sent semiconductor stocks lower on Monday.",
-    "link": "https://finance.yahoo.com/markets/article/semiconductor-stocks-pare-losses-amid-fears-of-increased-competition-from-china-133938642.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "TSMC is quietly borrowing a page from Intel's playbook",
-    "published": "2026-08-01T02:33:00Z",
-    "publisher": "TheStreet",
-    "summary": "Companies rarely name a secret internal project after a rival’s product. Doing so hands over the story before it even becomes public: that the smaller competitor built something worth copying. That is essentially what just happened inside Taiwan Semiconductor Manufacturing. TSMC engineers are ...",
-    "link": "https://www.thestreet.com/technology/tsmc-intel-emib-chip-packaging-rivalry",
-    "sentiment_polarity": 0.025,
-    "sentiment_subjectivity": 0.362
-  },
-  {
-    "title": "Corsair Gaming (CRSR) Could Be 20% Overvalued After Its AMD AI Conference Showcase",
-    "published": "2026-08-01T01:06:58Z",
-    "publisher": "Simply Wall St.",
-    "summary": "Corsair Gaming (CRSR) stepped into the spotlight at the AMD Advancing AI 2026 conference in San Francisco on July 22, 2026, showcasing its role in AI focused gaming and creator hardware. See our latest analysis for Corsair Gaming. Against this backdrop, Corsair Gaming’s share price has gathered pace with a 52.44% 3 month share price return and a 76.25% year to date share price return, while the 3 year total shareholder return has declined 35.66%. This indicates recent momentum after a tougher...",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/corsair-gaming-crsr-could-20-010658665.html",
-    "sentiment_polarity": 0.167,
-    "sentiment_subjectivity": 0.633
-  },
-  {
-    "title": "Weekly Wrap: Crypto Stays Rangebound Amid Market Volatility",
-    "published": "2026-07-31T21:33:00Z",
-    "publisher": "CryptoProwl",
-    "summary": "Bitcoin (CRYPTO: $BTC) is pacing for a roughly 5% gain in July, although the largest cryptocurrency remains largely...",
-    "link": "https://www.cryptoprowl.com/releases/weekly-wrap-crypto-stays-rangebound-amid-market-volatility-6311",
-    "sentiment_polarity": 0.057,
-    "sentiment_subjectivity": 0.414
-  },
-  {
-    "title": "Amazon, Apple, Microsoft, Micron, Roblox, Reddit, SK Hynix, and More Stocks That Explain Today’s Market",
-    "published": "2026-07-31T21:06:00Z",
+    "title": "In AI Race, Software Is Now Winning Alongside Chips",
+    "published": "2026-09-30T22:05:00Z",
     "publisher": "Barrons.com",
-    "summary": "FEATURE  It shaped up to be a positive end to a bad month for stocks. The tech rebound continued, even as a big decline from Apple weighed on the major indexes.  Amazon gained 15% after second-quarter earnings and revenue comfortably beat expectations.",
-    "link": "https://www.barrons.com/articles/stock-movers-e7d1ed18?siteid=yhoof2&yptr=yahoo",
-    "sentiment_polarity": 0.082,
-    "sentiment_subjectivity": 0.519
+    "summary": "Services like Meta’s Muse AI just increase demand for chips. But they’re also a big win for software",
+    "link": "https://www.barrons.com/articles/ai-agents-meta-muse-stocks-chips-cb06386a?siteid=yhoof2&yptr=yahoo",
+    "sentiment_polarity": 0.433,
+    "sentiment_subjectivity": 0.417
   },
   {
-    "title": "Dow Jones Futures: Market Rebounds, Now Watch For This; SpaceX, AMD, Sandisk, Eli Lilly Earnings Loom",
-    "published": "2026-07-31T20:53:08Z",
+    "title": "What Changed In Marvell's Story?",
+    "published": "2026-09-30T20:52:26Z",
+    "publisher": "Trefis",
+    "summary": "Marvell Technology (MRVL) stock returned 201% in the past year, against 17.7% for the S&P 500. Investors value it as an AI data center chip company at 85.6 times earnings, versus 22.1 for the S&P 500. Investors paying that multiple are counting on data center growth staying fast. Management used to tell a second growth story too, and it no longer leads with that story. So what did Marvell's management stop leading with.",
+    "link": "https://www.trefis.com/articles/616923/what-changed-in-marvells-story/2026-09-30",
+    "sentiment_polarity": -0.042,
+    "sentiment_subjectivity": 0.175
+  },
+  {
+    "title": "HPE, IBD Stock Of The Day, Breaks Out On Hiked Guidance, AI Momentum",
+    "published": "2026-09-30T20:48:55Z",
     "publisher": "Investor's Business Daily",
-    "summary": "The stock market bounced but hasn't taken this step while a key risk is growing. SpaceX, AMD, Sandisk, Eli Lilly earnings loom.",
-    "link": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-market-rebounds-now-watch-for-this-spacex-amd-sandisk-eli-lilly-earnings-loom/?src=A00220&yptr=yahoo",
+    "summary": "HPE stock has surged 165% in 2026 amid merger synergies with Juniper as well as AI data center opportunities involving AMD and Oracle.",
+    "link": "https://www.investors.com/research/ibd-stock-of-the-day/hpe-stock-juniper-amd-oracle-investor-day/?src=A00220&yptr=yahoo",
+    "sentiment_polarity": -0.1,
+    "sentiment_subjectivity": 0.1
+  },
+  {
+    "title": "S&P 500 dips, Nasdaq higher after data shows moderate inflation rise",
+    "published": "2026-09-30T20:35:11Z",
+    "publisher": "Reuters",
+    "summary": "By Chuck Mikolajczak and Shashwat Chauhan NEW YORK, Sept 30 (Reuters) - Nasdaq climbed on Wednesday and the S&P 500 dipped, but both indexes notched their second straight quarterly gains, as a softer-",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-slip-ahead-113432814.html",
+    "sentiment_polarity": 0.117,
+    "sentiment_subjectivity": 0.411
+  },
+  {
+    "title": "Nvidia, AMD Collaborator Teases Breakout To Record High. These Clues Bode Well.",
+    "published": "2026-09-30T20:19:14Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "Helping to bridge and connect the AI and IoT worlds, Semtech flirts with a breakout to a record high as Nvidia, AMD also shine.",
+    "link": "https://www.investors.com/research/breakout-stocks-technical-analysis/semtech-stock-teases-record-high-nvidia-amd-enter-buy-range/?src=A00220&yptr=yahoo",
+    "sentiment_polarity": 0.16,
+    "sentiment_subjectivity": 0.54
+  },
+  {
+    "title": "Is Cerebras' Next Big Thing Already Here?",
+    "published": "2026-09-30T19:15:32Z",
+    "publisher": "Trefis",
+    "summary": "Cerebras Systems (CBRS) sells AI hardware and rents out computing power through its own cloud. The shares trade 37.3% below their 52-week high, even though management raised its 2026 revenue forecast in August. Cerebras still reports a loss. Anyone buying the shares today is paying for growth still to come. So how much of that growth has Cerebras already signed.",
+    "link": "https://finance.yahoo.com/technology/ai/articles/cerebras-next-big-thing-already-191532128.html",
+    "sentiment_polarity": 0.192,
+    "sentiment_subjectivity": 0.368
+  },
+  {
+    "title": "What Is The Case For Waiting On Qualcomm Stock?",
+    "published": "2026-09-30T18:51:54Z",
+    "publisher": "Trefis",
+    "summary": "Qualcomm (QCOM) stock is up 46% over six months. It still trades about 26% below its high of the past year. At 21 times earnings, about the market's level, the price appears to assume Qualcomm keeps growing as Apple sales shrink. Qualcomm plans to fill that gap with car and data center chips, and is raising prices as memory costs climb. Both plans are under way. So is there a case for waiting before you buy Qualcomm.",
+    "link": "https://www.trefis.com/articles/617167/what-is-the-case-for-waiting-on-qualcomm-stock/2026-09-30",
+    "sentiment_polarity": -0.063,
+    "sentiment_subjectivity": 0.297
+  },
+  {
+    "title": "AMD Stock Slides as New AI Agent Launch Fails to Lift Shares",
+    "published": "2026-09-30T17:56:57Z",
+    "publisher": "GuruFocus.com",
+    "summary": "AMD Unveils New AI Agent as Fresh Wall Street Targets Put Stock in Focus",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-stock-slides-ai-agent-175657103.html",
+    "sentiment_polarity": 0.018,
+    "sentiment_subjectivity": 0.427
+  },
+  {
+    "title": "AMD Just Got a $1,000 Price Target as AI Demand Accelerates",
+    "published": "2026-09-30T17:52:10Z",
+    "publisher": "GuruFocus.com",
+    "summary": "The Asian Investor upgraded AMD to Buy and set a $1,000 target for the next 18 months.",
+    "link": "https://finance.yahoo.com/technology/ai/articles/amd-just-got-1-000-175210428.html",
     "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 1.0
+    "sentiment_subjectivity": 0.0
   },
   {
-    "title": "S&P 500 Posts Weekly Gain Amid AI Monetization Optimism",
-    "published": "2026-07-31T20:45:14Z",
-    "publisher": "MT Newswires",
-    "summary": "The Standard & Poor's 500 index rose 1.1% this week as hyperscalers showed the mega spend on the art",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/p-500-posts-weekly-gain-204514158.html",
-    "sentiment_polarity": 0.067,
-    "sentiment_subjectivity": 0.517
+    "title": "Why HPE Stock Is on Pace for a Closing High Today",
+    "published": "2026-09-30T17:23:00Z",
+    "publisher": "Barrons.com",
+    "summary": "HPE stock advances after the company outlines long-term revenue growth projections for its networking business.",
+    "link": "https://www.barrons.com/articles/hpe-stock-hewlett-packard-enterprise-ai-demand-b42d0a2b?siteid=yhoof2&yptr=yahoo",
+    "sentiment_polarity": 0.16,
+    "sentiment_subjectivity": 0.54
   },
   {
-    "title": "Here’s How Much Traders See AMD Stock Moving After Earnings",
-    "published": "2026-07-31T20:23:31Z",
-    "publisher": "Investopedia",
-    "summary": "AMD’s latest quarterly results are set to be released Tuesday afternoon, with traders anticipating a big move from the chipmaker’s stock.",
-    "link": "https://www.investopedia.com/here-is-how-much-traders-see-amd-stock-moving-after-earnings-q2-fy2026-12031703",
-    "sentiment_polarity": 0.233,
+    "title": "Microsoft, Meta, Akamai, Zscaler, Comcast, and More Stocks That Explain Today’s Market",
+    "published": "2026-09-25T20:39:00Z",
+    "publisher": "Barrons.com",
+    "summary": "FEATURE  Stocks rose Friday as investors grew more optimistic on reported progress on U.S.-Iran talks and as oil prices fell back below $100 a barrel.  Advanced Micro Devices rose 0.2% to $630.59. Bank of America raised the semiconductor’s price target Friday to $720 from $620.",
+    "link": "https://www.barrons.com/articles/stock-movers-4d9aad60?siteid=yhoof2&yptr=yahoo",
+    "sentiment_polarity": 0.433,
+    "sentiment_subjectivity": 0.583
+  },
+  {
+    "title": "How Much Track Is Left For MRVL Stock?",
+    "published": "2026-09-25T20:34:33Z",
+    "publisher": "Trefis",
+    "summary": "A semiconductor star has posted a large run, but a pullback from its June peak forces every investor to ask if the high-octane growth is already baked into the price.",
+    "link": "https://www.trefis.com/articles/616581/how-much-track-is-left-for-mrvl-stock/2026-09-25",
+    "sentiment_polarity": 0.138,
+    "sentiment_subjectivity": 0.21
+  },
+  {
+    "title": "Chip Stocks Rise After Two-Day Skid. Tower Semiconductor Among Leaders.",
+    "published": "2026-09-25T20:27:22Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "Chip stocks rebounded on Friday after declining for two straight days. Tower Semiconductor was among the leaders.",
+    "link": "https://www.investors.com/news/technology/chip-stocks-rise-after-two-day-skid-tower-semiconductor-among-leaders/?src=A00220&yptr=yahoo",
+    "sentiment_polarity": 0.2,
     "sentiment_subjectivity": 0.4
   },
   {
-    "title": "AMD Stock Gains as Amazon Expands AI Spending to $220 Billion",
-    "published": "2026-07-31T19:24:46Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Amazon's additional data-center investment supported AI-chip demand, although AMD surrendered most of its earlier advance.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-stock-gains-amazon-expands-192446637.html",
-    "sentiment_polarity": 0.25,
+    "title": "US Equity Indexes Rose This Week as Mega-Cap Tech Jumps While Iran Proposes Conditional Reopening of Hormuz Chokepoint",
+    "published": "2026-09-25T20:25:53Z",
+    "publisher": "MT Newswires",
+    "summary": "US equity indexes rose this week amid gains in big tech and as Iran floated a conditional proposal t",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-rose-week-202553968.html",
+    "sentiment_polarity": 0.4,
+    "sentiment_subjectivity": 0.667
+  },
+  {
+    "title": "Nvidia, AMD Love This High-Tech Facilitator. So Does Wall Street.",
+    "published": "2026-09-25T20:00:08Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "After Nvidia, AMD and Apple design the AI chips and TSMC makes them, ASE Technology steps in to complete the process.",
+    "link": "https://www.investors.com/research/ibd-stock-analysis/ase-technology-rides-ai-boom-alongside-amd-apple-nvidia-tsmc/?src=A00220&yptr=yahoo",
+    "sentiment_polarity": 0.3,
     "sentiment_subjectivity": 0.5
   },
   {
-    "title": "Marvell Technology Is Betting More Of Its Revenue On One End Market",
-    "published": "2026-07-31T17:09:29Z",
+    "title": "Trump says China's Xi 'seemed to like' renaming AI as super intelligence",
+    "published": "2026-09-25T19:38:05Z",
+    "publisher": "Yahoo Finance",
+    "summary": "President Trump said Chinese leader Xi Jinping appeared to like the term \"super intelligence,\" days after Trump said the US would officially use it in place of \"artificial intelligence.\"",
+    "link": "https://finance.yahoo.com/markets/article/trump-says-chinas-xi-seemed-to-like-renaming-ai-as-super-intelligence-193805901.html",
+    "sentiment_polarity": 0.017,
+    "sentiment_subjectivity": 0.583
+  },
+  {
+    "title": "Is AMD Stock Priced Right Against Its Chip Peers?",
+    "published": "2026-09-25T18:34:30Z",
     "publisher": "Trefis",
-    "summary": "Three-quarters of its sales already come from data centers, and the company's own guidance widens that share even as it plans for cloud spending growth to cool.",
-    "link": "https://www.trefis.com/articles/609667/marvell-technology-is-betting-more-of-its-revenue-on-one-end-market/2026-07-31",
-    "sentiment_polarity": 0.483,
-    "sentiment_subjectivity": 0.717
+    "summary": "Advanced Micro Devices (AMD) stock returned 291% over the past year, the best of five big chipmakers. It is also the priciest on earnings of the four with a comparable multiple, yet it keeps the lowest operating margin. Is AMD growing fast enough and getting more profitable fast enough to earn that price.",
+    "link": "https://www.trefis.com/articles/616631/is-amd-stock-priced-right-against-its-chip-peers/2026-09-25",
+    "sentiment_polarity": 0.212,
+    "sentiment_subjectivity": 0.408
   },
   {
-    "title": "Nvidia’s Valuation Gap With AMD Just Got Bigger",
-    "published": "2026-07-31T16:51:27Z",
-    "publisher": "Insider Monkey",
-    "summary": "Nvidia (NASDAQ:NVDA) dropped nearly 4% on July 29, its third sharp pullback in a week, and now trades well off its 52 week high. That sounds bad, but the sell off has pushed Nvidia’s valuation to its lowest since 2019, even as the company posted a record quarter. The gap between a cheaper stock and […]",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-valuation-gap-amd-just-165127905.html",
-    "sentiment_polarity": -0.094,
-    "sentiment_subjectivity": 0.476
+    "title": "Investing.com’s stocks of the week",
+    "published": "2026-09-25T18:30:46Z",
+    "publisher": "Investing.com",
+    "summary": "Investing.com -- AI news once again drove significant moves this week, with one name under pressure over its data center plans.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/investing-com-stocks-week-183046002.html",
+    "sentiment_polarity": 0.138,
+    "sentiment_subjectivity": 0.487
   },
   {
-    "title": "Chip Stocks Are Falling: Here Are 2 to Buy on the Dip",
-    "published": "2026-07-31T06:05:00Z",
-    "publisher": "Motley Fool",
-    "summary": "Focus on the long game.",
-    "link": "https://www.fool.com/investing/2026/07/31/chip-stocks-are-falling-here-are-2-to-buy-on-the-d/",
-    "sentiment_polarity": -0.225,
+    "title": "These are stocks getting lifted up by Meta's Muse",
+    "published": "2026-09-25T13:55:20Z",
+    "publisher": "Yahoo Finance Video",
+    "summary": "The 8:30 Hosts Julie Hyman, Jake Conley, and Pras Subramanian discuss the stocks that have seen gains amid the buzz around Meta's (META) Muse and whether investors should expect that to continue in the long term.",
+    "link": "https://finance.yahoo.com/video/stocks-getting-lifted-metas-muse-135520851.html",
+    "sentiment_polarity": -0.05,
     "sentiment_subjectivity": 0.4
   },
   {
-    "title": "Is AMD Stock Heading to $600 per Share?",
-    "published": "2026-07-30T23:50:00Z",
-    "publisher": "Motley Fool",
-    "summary": "AMD nearly breached this level a few weeks ago, but has sold off.",
-    "link": "https://www.fool.com/investing/2026/07/30/is-amd-stock-heading-to-600-per-share/",
-    "sentiment_polarity": -0.05,
-    "sentiment_subjectivity": 0.25
+    "title": "Tech stocks gain after tech titan dinner with Trump and China's Xi Jinping: AlphaCheck",
+    "published": "2026-09-25T13:51:07Z",
+    "publisher": "Yahoo Finance",
+    "summary": "Here's a check of the markets in the first few minutes of trading.",
+    "link": "https://finance.yahoo.com/markets/article/tech-stocks-gain-after-tech-titan-dinner-with-trump-and-chinas-xi-jinping-alphacheck-135107178.html",
+    "sentiment_polarity": 0.025,
+    "sentiment_subjectivity": 0.217
   },
   {
-    "title": "The Growth That Has To Land For Advanced Micro Devices Stock to Make Sense",
-    "published": "2026-07-30T20:47:13Z",
-    "publisher": "Trefis",
-    "summary": "The sticker shock on AMD’s valuation fades once you look two years out, but the discount hinges on an aggressive growth story that deserves a closer look.",
-    "link": "https://www.trefis.com/articles/609483/the-growth-that-has-to-land-for-advanced-micro-devices-stock-to-make-sense/2026-07-30",
-    "sentiment_polarity": 0.4,
-    "sentiment_subjectivity": 0.6
+    "title": "AMD vs. Nvidia: Which AI Stock Is the Better Buy?",
+    "published": "2026-09-25T03:59:09Z",
+    "publisher": "Insider Monkey",
+    "summary": "Advanced Micro Devices, Inc. (NASDAQ:AMD) crossed $1 trillion in market value on September 21 after closing roughly 187% higher for 2026. NVIDIA Corporation (NASDAQ:NVDA) was worth about $5.45 trillion as of September 23. The more important difference is valuation. On a common S&P Global basis updated September 24, AMD traded at about 55.6 times forward […]",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-vs-nvidia-ai-stock-035909345.html",
+    "sentiment_polarity": 0.217,
+    "sentiment_subjectivity": 0.456
   },
   {
-    "title": "Update: Nasdaq Composite Snaps 6-Day Slump as Microsoft Soars",
-    "published": "2026-07-30T20:44:16Z",
-    "publisher": "MT Newswires",
-    "summary": "(Updates with market moves at the end of the day.) The Nasdaq Composite surged Thursday, reboundi",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-composite-snaps-6-day-204416812.html",
+    "title": "AMD, INTC Stocks Extend Rally As Meta's Muse Fuels Bets On An AI-Agent CPU Boom",
+    "published": "2026-09-25T03:30:05Z",
+    "publisher": "Stocktwits",
+    "summary": "Agentic AI is reshaping expectations for chip infrastructure and CPU demand.",
+    "link": "https://stocktwits.com/news-articles/markets/equity/amd-intc-stocks-extend-rally-as-meta-s-muse-fuels-bets-on-an-ai-agent-cpu-boom/cZMaHl9RBaJ",
     "sentiment_polarity": 0.0,
     "sentiment_subjectivity": 0.0
   },
   {
-    "title": "AMD Stock Gets Powerful Vote of Confidence",
-    "published": "2026-07-30T20:28:32Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Server chips could become an overlooked growth engine",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-stock-gets-powerful-vote-202832603.html",
+    "title": "Options Say Marvell Stock Could Halve Or Nearly Double In A Year",
+    "published": "2026-09-24T23:50:26Z",
+    "publisher": "Trefis",
+    "summary": "Marvell Technology (MRVL) shares trade near $261, and its options price a one-year range of about $133 to about $514. In plain terms, a rough but ordinary year from here could leave the stock at roughly half today's price or nearly double it. Yet that range is still calmer than the ride holders had over the past twelve months.",
+    "link": "https://www.trefis.com/articles/616417/options-say-marvell-stock-could-halve-or-nearly-double-in-a-year/2026-09-24",
+    "sentiment_polarity": -0.11,
+    "sentiment_subjectivity": 0.259
+  },
+  {
+    "title": "Elon Musk Touts Grok in Tesla Vehicles: Here’s What It Can Do",
+    "published": "2026-09-24T20:30:18Z",
+    "publisher": "Benzinga",
+    "summary": "Tesla Inc. CEO Elon Musk has said that Space Exploration Technologies Corp.‘s AI model Grok will be available in Tesla vehicles. Grok on Tesla Vehicles Can Clear Inboxes and More In a post on X on Tuesday, Tesla’s official handle...",
+    "link": "https://autos.yahoo.com/ev-and-future-tech/articles/elon-musk-touts-grok-tesla-203018465.html",
+    "sentiment_polarity": 0.333,
+    "sentiment_subjectivity": 0.428
+  },
+  {
+    "title": "Amazon Blocks Meta's Muse. It Could Be a Gift for Walmart and Shopify",
+    "published": "2026-09-24T20:05:01Z",
+    "publisher": "Motley Fool",
+    "summary": "Who will win in the latest AI power struggle?",
+    "link": "https://www.fool.com/investing/2026/09/24/amazon-blocks-meta-s-muse-it-could-be-a-gift-for-walmart-and-shopify/",
+    "sentiment_polarity": 0.65,
+    "sentiment_subjectivity": 0.65
+  },
+  {
+    "title": "AMD Investors Must Pay Attention to This Huge Warning Sign",
+    "published": "2026-09-24T20:03:00Z",
+    "publisher": "Motley Fool",
+    "summary": "AMD's stock has gotten very expensive.",
+    "link": "https://www.fool.com/investing/2026/09/24/amd-investors-must-pay-attention-to-this-warning/",
+    "sentiment_polarity": -0.125,
+    "sentiment_subjectivity": 0.905
+  },
+  {
+    "title": "AMD and Micron Get New Price Targets as Taiwan Chip Exports Hit Record $30.8B",
+    "published": "2026-09-24T20:01:38Z",
+    "publisher": "BeInCrypto",
+    "summary": "Taiwan chip exports hit a record $30.8 billion as AMD and Micron break out of the triangles that capped them since July.",
+    "link": "https://beincrypto.com/taiwan-chip-exports-amd-micron-stock-price-impact/",
+    "sentiment_polarity": 0.136,
+    "sentiment_subjectivity": 0.455
+  },
+  {
+    "title": "Nvidia, AMD Love This High-Tech Facilitator. So Does Wall Street.",
+    "published": "2026-09-24T20:00:08Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "After Nvidia, AMD and Apple design the AI chips and TSMC makes them, TSE Technology steps in to complete the process.",
+    "link": "https://www.investors.com/research/ibd-stock-analysis/tse-technology-rides-ai-boom-alongside-amd-apple-nvidia-tsmc/?src=A00220&yptr=yahoo",
     "sentiment_polarity": 0.3,
+    "sentiment_subjectivity": 0.5
+  },
+  {
+    "title": "Nebius Stock Soars 8% as BNP Paribas Delivers Massive Price Target Hike",
+    "published": "2026-09-24T18:05:50Z",
+    "publisher": "GuruFocus.com",
+    "summary": "Nebius Stock Jumps After Wall Street Bank Upgrades AI Infrastructure Play",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nebius-stock-soars-8-bnp-180550903.html",
+    "sentiment_polarity": 0.0,
     "sentiment_subjectivity": 1.0
   },
   {
-    "title": "Nvidia Stock Is Showing Signs of Life. What’s Driving the Rebound.",
-    "published": "2026-07-30T20:28:00Z",
+    "title": "Arm Drops 3.3% as More AI Cores Test Royalty Economics",
+    "published": "2026-09-24T17:36:04Z",
+    "publisher": "GuruFocus.com",
+    "summary": "Agent workloads could multiply CPU demand, but revenue still depends on architecture share and chip mix.",
+    "link": "https://finance.yahoo.com/technology/ai/articles/arm-drops-3-3-more-173604154.html",
+    "sentiment_polarity": 0.25,
+    "sentiment_subjectivity": 0.25
+  },
+  {
+    "title": "Chip Stocks Drop After Six-Day Climb For SOX Index",
+    "published": "2026-09-23T20:25:45Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "The Philadelphia semiconductor index, known as SOX, slid Wednesday as chip stocks took a breather after a six-day climb.",
+    "link": "https://www.investors.com/news/technology/chip-stocks-drop-after-six-day-climb-for-sox-index/?src=A00220&yptr=yahoo",
+    "sentiment_polarity": 0.0,
+    "sentiment_subjectivity": 0.0
+  },
+  {
+    "title": "Marvell and 2 More Stocks to Play the AI Data-Center Boom",
+    "published": "2026-09-23T20:16:00Z",
     "publisher": "Barrons.com",
-    "summary": "Nvidia investors were probably hoping for more AI spending from Meta and Microsoft but the shares were still rising Thursday.",
-    "link": "https://www.barrons.com/articles/nvidia-stock-price-today-capex-aa091d3d?siteid=yhoof2&yptr=yahoo",
+    "summary": "Nvidia CEO Jensen Huang was wrong when he predicted Marvell would be the next trillion-dollar chip company.",
+    "link": "https://www.barrons.com/articles/buy-marvell-stock-on-semi-semtech-ai-data-center-935843a8?siteid=yhoof2&yptr=yahoo",
+    "sentiment_polarity": 0.0,
+    "sentiment_subjectivity": 0.467
+  },
+  {
+    "title": "How Qualcomm is targeting agentic AI with its 2 new smartphone chips",
+    "published": "2026-09-23T19:50:58Z",
+    "publisher": "Yahoo Finance Video",
+    "summary": "Yahoo Finance Technology Editor Dan Howley breaks down what investors need to know about Qualcomm's (QCOM) two new Snapdragon AI chips.",
+    "link": "https://finance.yahoo.com/video/qualcomm-targeting-agentic-ai-2-195058732.html",
+    "sentiment_polarity": 0.039,
+    "sentiment_subjectivity": 0.399
+  },
+  {
+    "title": "AMD Is Up 187% This Year: Take Profits, or Buy More?",
+    "published": "2026-09-23T19:10:07Z",
+    "publisher": "24/7 Wall St.",
+    "summary": "AMD has nearly tripled while the semiconductor sector's biggest name barely kept pace with the broader market, and that gap alone rewrites the conventional wisdom about who is winning the AI chip race. What happens to AMD holders when the rotation that fueled this rally finds a new favorite?",
+    "link": "https://247wallst.com/investing/2026/09/23/amd-is-up-187-this-year-take-profits-or-buy-more/",
+    "sentiment_polarity": 0.235,
+    "sentiment_subjectivity": 0.509
+  },
+  {
+    "title": "Marvell Stock Ran, But Did It Tell You When?",
+    "published": "2026-09-23T19:05:16Z",
+    "publisher": "Trefis",
+    "summary": "Marvell Technology (MRVL) stock has returned 248% since September 22, 2025, against about 18% for the S&P 500 over the same window. The products that drove that run were named in public months before the share price moved. None came with a date.",
+    "link": "https://www.trefis.com/articles/616283/marvell-stock-ran-but-did-it-tell-you-when/2026-09-23",
+    "sentiment_polarity": 0.0,
+    "sentiment_subjectivity": 0.096
+  },
+  {
+    "title": "AMD Just Hit $1 Trillion. Can Oracle’s 50,000-GPU Deployment Help Justify It?",
+    "published": "2026-09-23T18:47:27Z",
+    "publisher": "Insider Monkey",
+    "summary": "Advanced Micro Devices crossed a $1 trillion market value for the first time on September 21 after the shares jumped roughly 10%, a milestone that forces investors to ask what kind of AI business is already embedded in the price. One answer is sitting inside Oracle Corporation (NYSE:ORCL): Oracle and Advanced Micro Devices, Inc. (NASDAQ:AMD) […]",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-just-hit-1-trillion-184727280.html",
+    "sentiment_polarity": 0.31,
+    "sentiment_subjectivity": 0.567
+  },
+  {
+    "title": "AMD Falls 2% After AI Carries It Past $1 Trillion",
+    "published": "2026-09-23T17:28:27Z",
+    "publisher": "GuruFocus.com",
+    "summary": "The valuation milestone raises the return required from AMD's transition toward complete computing systems.",
+    "link": "https://finance.yahoo.com/technology/ai/articles/amd-falls-2-ai-carries-172827401.html",
+    "sentiment_polarity": -0.075,
+    "sentiment_subjectivity": 0.325
+  },
+  {
+    "title": "HPE or AMD: Which Is the Better Value Stock Right Now?",
+    "published": "2026-09-23T15:40:03Z",
+    "publisher": "Zacks",
+    "summary": "HPE vs. AMD: Which Stock Is the Better Value Option?",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/hpe-amd-better-value-stock-154003697.html",
+    "sentiment_polarity": 0.429,
+    "sentiment_subjectivity": 0.512
+  },
+  {
+    "title": "Nasdaq rally hasn't stopped these tech stocks from flashing warning signs",
+    "published": "2026-09-23T14:17:10Z",
+    "publisher": "Yahoo Finance",
+    "summary": "No stock rally is perfect, as is the case with the one seen this week in the tech-heavy Nasdaq Composite.",
+    "link": "https://finance.yahoo.com/markets/article/nasdaq-rally-hasnt-stopped-these-tech-stocks-from-flashing-warning-signs-141710781.html",
+    "sentiment_polarity": 1.0,
+    "sentiment_subjectivity": 1.0
+  },
+  {
+    "title": "The AI panic, tech concentration, and Nvidia windfalls",
+    "published": "2026-09-23T10:00:00Z",
+    "publisher": "Yahoo Finance Video",
+    "summary": "Gabelli Funds' John Belton and Wells Fargo Advisors' James Taylor break down the viral \"doomer\" warnings rippling through the AI industry, and why slowing down development might actually prevent a massive tech bubble.",
+    "link": "https://finance.yahoo.com/video/ai-panic-tech-concentration-nvidia-100000476.html",
+    "sentiment_polarity": -0.078,
+    "sentiment_subjectivity": 0.419
+  },
+  {
+    "title": "Shopify Stock Jumps on Meta Muse Deal: Time to Buy?",
+    "published": "2026-09-22T23:27:00Z",
+    "publisher": "Zacks",
+    "summary": "Shopify (SHOP) shares jumped 7% on Tuesday after announcing a partnership with Meta Platforms (META) that will bring Shop Pay checkout capabilities to Meta's fast-growing Muse AI agent.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/shopify-stock-jumps-meta-muse-232700314.html",
+    "sentiment_polarity": 0.0,
+    "sentiment_subjectivity": 0.0
+  },
+  {
+    "title": "Advanced Micro Devices (AMD) Stock Moves 1.34%: What You Should Know",
+    "published": "2026-09-22T21:45:02Z",
+    "publisher": "Zacks",
+    "summary": "In the closing of the recent trading day, Advanced Micro Devices (AMD) stood at $623.77, denoting a +1.34% move from the preceding trading day.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/advanced-micro-devices-amd-stock-214502827.html",
+    "sentiment_polarity": 0.267,
+    "sentiment_subjectivity": 0.483
+  },
+  {
+    "title": "AI Stocks Can’t Carry the Entire Market Forever",
+    "published": "2026-09-22T20:44:00Z",
+    "publisher": "Barrons.com",
+    "summary": "The artificial-intelligence trade is ripping once again, with tech stocks cresting fresh all-time highs, Wall Street bosses touting the scale of the investment race, and key players in the ecosystem downplaying existential risks from the world’s most important technology.  Comments from JPMorgan’s Jamie Dimon on AI spending, pushback from Nvidia CEO Jensen Huang on AI risks, and surge in popularity of  Meta Platform  new AI agent Muse have all played a role in the tech resurgence.",
+    "link": "https://www.barrons.com/articles/ai-stock-rally-narrow-market-breadth-warning-5766c3cb?siteid=yhoof2&yptr=yahoo",
+    "sentiment_polarity": 0.223,
+    "sentiment_subjectivity": 0.68
+  },
+  {
+    "title": "Sandisk, Lennar, Viking Therapeutics, Shopify, GameStop, and More Stocks That Explain Today’s Market",
+    "published": "2026-09-22T20:34:00Z",
+    "publisher": "Barrons.com",
+    "summary": "Sandisk rises. Rosenblatt initiates coverage of the stock with a Buy rating and a price target of $2,400.",
+    "link": "https://www.barrons.com/articles/stock-movers-328a306e?siteid=yhoof2&yptr=yahoo",
     "sentiment_polarity": 0.5,
     "sentiment_subjectivity": 0.5
   },
   {
-    "title": "US Equity Markets End Higher on Microsoft's Cloud Gains, Semiconductor Rebound",
-    "published": "2026-07-30T20:17:04Z",
-    "publisher": "MT Newswires",
-    "summary": "US equity indexes ended higher Thursday after Microsoft (MSFT) posted AI-backed gains and semiconduc",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-markets-end-higher-201704981.html",
-    "sentiment_polarity": 0.25,
-    "sentiment_subjectivity": 0.5
+    "title": "AMD Stock Has Blown Past Nvidia This Year. Is It Still the Better Buy?",
+    "published": "2026-09-22T20:20:01Z",
+    "publisher": "Motley Fool",
+    "summary": "Chip stocks have been doing well in recent years due to artificial intelligence (AI), and while Nvidia has typically outperformed AMD, the tide has turned over the past year.",
+    "link": "https://www.fool.com/investing/2026/09/22/amd-stock-has-blown-past-nvidia-this-year-is-it-still-the-better-buy/",
+    "sentiment_polarity": -0.127,
+    "sentiment_subjectivity": 0.446
   },
   {
-    "title": "AMD Gets a Fresh Boost From Wall Street",
-    "published": "2026-07-30T20:04:07Z",
+    "title": "AMD Stock Just Sent a Huge AI Signal",
+    "published": "2026-09-22T19:07:55Z",
     "publisher": "GuruFocus.com",
-    "summary": "Susquehanna raised its price target on AMD.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-gets-fresh-boost-wall-200407338.html",
-    "sentiment_polarity": 0.3,
-    "sentiment_subjectivity": 0.5
+    "summary": "AI agents are changing where chip spending is flowing.",
+    "link": "https://finance.yahoo.com/technology/ai/articles/amd-stock-just-sent-huge-190755384.html",
+    "sentiment_polarity": 0.4,
+    "sentiment_subjectivity": 0.9
   },
   {
-    "title": "NVDA Stock: Where Compounding Could Take The Price",
-    "published": "2026-07-30T20:03:55Z",
-    "publisher": "Trefis",
-    "summary": "While the world sees a GPU company, management is building a major business in a market it has never addressed before. The company now has visibility to nearly $20 billion in total CPU revenue this year. This shift reframes the growth story from components to full systems.",
-    "link": "https://www.trefis.com/articles/609450/nvda-stock-where-compounding-could-take-the-price/2026-07-30",
-    "sentiment_polarity": 0.128,
-    "sentiment_subjectivity": 0.55
-  },
-  {
-    "title": "TSMC's next AI chip move sends Intel stock soaring",
-    "published": "2026-07-30T19:53:43Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Intel shares soar as TSMC takes on its AI chip packaging technology",
-    "link": "https://finance.yahoo.com/technology/ai/articles/tsmcs-next-ai-chip-move-195343067.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "The SOXX Dip Has A Painful History",
-    "published": "2026-07-29T22:05:13Z",
-    "publisher": "Trefis",
-    "summary": "Before you add to your position, understand what the fund's own past says about the extra downside that often comes first.",
-    "link": "https://www.trefis.com/articles/609289/the-soxx-dip-has-a-painful-history/2026-07-29",
-    "sentiment_polarity": -0.02,
+    "title": "Intel Is Up 25% in 5 Days. The $145 Price Target Just Moved Too",
+    "published": "2026-09-22T19:05:33Z",
+    "publisher": "24/7 Wall St.",
+    "summary": "Intel just staged one of its fastest rallies in years, but the analyst who called the price target before the surge thinks the move is still missing its most important catalyst.",
+    "link": "https://247wallst.com/investing/2026/09/22/intel-is-up-25-in-5-days-the-145-price-target-just-moved-too/",
+    "sentiment_polarity": 0.233,
     "sentiment_subjectivity": 0.517
   },
   {
-    "title": "Dear AMD Stock Fans, Mark Your Calendars for August 4",
-    "published": "2026-07-29T20:24:04Z",
-    "publisher": "Barchart",
-    "summary": "With investors growing more selective about AI stocks, AMD's August 4 earnings could be a big catalyst for the chip stock.",
-    "link": "https://www.barchart.com/story/news/3534580/dear-amd-stock-fans-mark-your-calendars-for-august-4",
-    "sentiment_polarity": 0.25,
-    "sentiment_subjectivity": 0.3
+    "title": "Bitcoin Breaks Out as Nasdaq Hits Records and Oil Slides on Iran Hopes",
+    "published": "2026-09-22T18:46:03Z",
+    "publisher": "decrypt",
+    "summary": "A stretched but firmly bullish Bitcoin chart is riding the same tailwind lifting stocks: falling oil, a record Nasdaq, and a Fed that hiked rates while quietly pumping liquidity into the system.",
+    "link": "https://decrypt.co/378972/bitcoin-breaks-out-nasdaq-hits-records-oil-slides",
+    "sentiment_polarity": -0.062,
+    "sentiment_subjectivity": 0.215
   },
   {
-    "title": "AMD's Core Scientific deal is bigger than the headline number",
-    "published": "2026-07-29T19:13:00Z",
-    "publisher": "TheStreet",
-    "summary": "Nine months ago, Core Scientific shareholders turned down real money. They rejected a $9 billion buyout offer from CoreWeave, according to CNBC. Shareholders bet the company was worth more standing alone. On Tuesday, that bet started to look prescient. AMD agreed to lease more than 500 megawatts of ...",
-    "link": "https://www.thestreet.com/investing/stocks/amd-core-scientific-ai-data-center-deal",
-    "sentiment_polarity": 0.224,
-    "sentiment_subjectivity": 0.365
-  },
-  {
-    "title": "Synopsys Doubles Down on AI Chip Design With Microsoft and AMD. How to Play SNPS Stock Here.",
-    "published": "2026-07-29T18:36:37Z",
-    "publisher": "Barchart",
-    "summary": "Synopsys unveiled autonomous AI chip design workflows with Microsoft and AMD while analysts continue to see substantial upside despite the stock's recent decline.",
-    "link": "https://www.barchart.com/story/news/3532429/synopsys-doubles-down-on-ai-chip-design-with-microsoft-and-amd-how-to-play-snps-stock-here",
-    "sentiment_polarity": 0.081,
-    "sentiment_subjectivity": 0.413
-  },
-  {
-    "title": "AMD Stock Drops 5.7% as AI Rout Overwhelms 2.5-Gigawatt Deal",
-    "published": "2026-07-29T18:36:08Z",
-    "publisher": "GuruFocus.com",
-    "summary": "AMD secured substantial data-center capacity, but the agreement failed to insulate its shares from the global semiconductor selloff.",
-    "link": "https://finance.yahoo.com/technology/articles/amd-stock-drops-5-7-183608429.html",
-    "sentiment_polarity": -0.25,
-    "sentiment_subjectivity": 0.15
-  },
-  {
-    "title": "Nasdaq, S&P 500 Fall 1%, Dow Sinks 900 Points Ahead of Fed Decision",
-    "published": "2026-07-29T18:31:29Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Wall Street Selloff Deepens as Oil Soars and Fed Decision Looms",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-p-500-fall-1-183129628.html",
-    "sentiment_polarity": -0.1,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "Why AMD and Core Scientific's $14 billion AI partnership is a turning point",
-    "published": "2026-07-29T18:30:00Z",
-    "publisher": "Yahoo Finance",
-    "summary": "Scott Melker breaks down Core Scientific's (CORZ) 15-year, $14 billion infrastructure partnership with AMD (AMD), arguing the deal underscores a major shift: AI infrastructure is proving to be a more lucrative business than bitcoin (BTC-USD) mining. \"The Daily Wolf with Scott Melker\" airs every day at 12:00 p.m. Tune in for your daily dose of all things crypto. Make sure to also check out Yahoo Finance's new crypto hub to find the latest crypto-related news.",
-    "link": "https://finance.yahoo.com/video/why-amd-core-scientifics-14-183000053.html",
-    "sentiment_polarity": 0.193,
-    "sentiment_subjectivity": 0.442
-  },
-  {
-    "title": "Nvidia, AMD, Micron Lead Chip Stocks Selloff as SK hynix Earnings Disappoint",
-    "published": "2026-07-29T18:22:55Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Chip Stocks Tumble as SK hynix Miss Overshadows AI Demand Strength",
-    "link": "https://finance.yahoo.com/technology/articles/nvidia-amd-micron-lead-chip-182255155.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "The CLARITY Act divides finance giants ahead of congressional recess",
-    "published": "2026-07-29T16:41:57Z",
+    "title": "Should investors play AI bottlenecks over social media stocks?",
+    "published": "2026-09-22T17:39:22Z",
     "publisher": "Yahoo Finance Video",
-    "summary": "Scott Melker breaks down the growing divide on Wall Street over the CLARITY Act, as BlackRock (BLK), Fidelity (FIS), Goldman Sachs (GS), and SoFi (SOFI) publicly back the crypto market structure bill just one week before Congress heads into recess. Melker also discusses Morgan Stanley (MS) offering new ethereum (ETH-USD), Solana (SOL-USD) ETFs aunds, and what the latest developments mean for investors. \"The Daily Wolf with Scott Melker\" airs every day at 12:00 p.m. Tune in for your daily dose of all things crypto. Make sure to also check out Yahoo Finance's new crypto hub to find the latest crypto-related news.",
-    "link": "https://finance.yahoo.com/video/the-clarity-act-divides-finance-giants-ahead-of-congressional-recess-164157901.html",
-    "sentiment_polarity": 0.13,
-    "sentiment_subjectivity": 0.457
+    "summary": "Should investors bet more on the AI infrastructure bottlenecks than on other tech trends, such as social media? Today's Market Hang panel consists of Host Turney Duff, Yahoo Finance Executive Editor Brian Sozzi, Defiance ETFs CIO Sylvia Jablonski, Interactive Brokers chief strategist Steve Sosnick, and Gerber Kawasaki Wealth & Investment Management CEO Ross Gerber.",
+    "link": "https://finance.yahoo.com/video/investors-play-ai-bottlenecks-over-173922161.html",
+    "sentiment_polarity": 0.088,
+    "sentiment_subjectivity": 0.302
   },
   {
-    "title": "Nvidia, Micron, AMD sink after SK Hynix results fail to impress, AI trade unwinds",
-    "published": "2026-07-29T13:03:52Z",
-    "publisher": "Yahoo Finance",
-    "summary": "The semiconductor sector plummeted on Wednesday as SK Hynix reported a record second quarter operating profit, which fell short of lofty expectations.",
-    "link": "https://finance.yahoo.com/markets/article/nvidia-micron-amd-sink-after-sk-hynix-results-fail-to-impress-ai-trade-unwinds-130352334.html",
-    "sentiment_polarity": -0.167,
-    "sentiment_subjectivity": 0.2
-  },
-  {
-    "title": "Dow Jones Futures: Oil Jumps On Iran News; Seagate, SK Hynix, KLA, Bloom Energy Earnings Late",
-    "published": "2026-07-29T02:38:14Z",
-    "publisher": "Investor's Business Daily",
-    "summary": "Futures fell as oil prices jumped on an Iran news. Seagate, SK Hynix, KLA, Bloom Energy are key earnings late. Will the Fed surprise?",
-    "link": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-market-seagate-sk-hynix-kla-bloom-energy-earnings-fed-meeting/?src=A00220&yptr=yahoo",
-    "sentiment_polarity": -0.2,
-    "sentiment_subjectivity": 0.733
-  },
-  {
-    "title": "Advanced Micro Devices vs. BigBear.ai: Which Technology Stock Is a Better Buy in 2026?",
-    "published": "2026-07-29T02:20:01Z",
-    "publisher": "Motley Fool",
-    "summary": "One trades at a 23x revenue multiple with $6.7B in free cash flow; the other is burning cash and facing litigation.",
-    "link": "https://www.fool.com/coverage/better-buy/2026/07/28/advanced-micro-devices-vs-bigbearai-which-technology-stock-is-a-better-buy-in-2026/",
-    "sentiment_polarity": 0.235,
-    "sentiment_subjectivity": 0.455
-  },
-  {
-    "title": "Advanced Micro Devices vs. Arista Networks: Which Tech Stock Is a Better Buy in 2026?",
-    "published": "2026-07-28T22:18:01Z",
-    "publisher": "Motley Fool",
-    "summary": "AMD trades at a steeper valuation despite slower profit margins, while Arista's high customer concentration adds risk to its premium profitability.",
-    "link": "https://www.fool.com/coverage/better-buy/2026/07/28/advanced-micro-devices-vs-arista-networks-which-tech-stock-is-a-better-buy-in-2026/",
-    "sentiment_polarity": 0.353,
-    "sentiment_subjectivity": 0.547
-  },
-  {
-    "title": "How Far Could Marvell Technology Stock Actually Fall From Here?",
-    "published": "2026-07-28T21:32:05Z",
-    "publisher": "Trefis",
-    "summary": "A stock that historically falls harder than the market during market-wide shocks is trading well below its own high, and its own shock record says how deep and how long a real drawdown could run.",
-    "link": "https://www.trefis.com/articles/609203/how-far-could-marvell-technology-stock-actually-fall-from-here/2026-07-28",
-    "sentiment_polarity": 0.151,
-    "sentiment_subjectivity": 0.474
-  },
-  {
-    "title": "Core Scientific Inc (CORZ) Q2 2026 Earnings Call Highlights: Strategic Partnerships and Robust ...",
-    "published": "2026-07-28T21:01:46Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Core Scientific Inc (CORZ) reports strong financial stability and strategic advancements with a major AMD partnership, despite challenges in transitioning from Bitcoin mining.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/core-scientific-inc-corz-q2-210146604.html",
-    "sentiment_polarity": 0.165,
-    "sentiment_subjectivity": 0.411
-  },
-  {
-    "title": "Corning, ASML, SK Hynix, PayPal, UPS, Dell, and More Stocks That Explain Today’s Market",
-    "published": "2026-07-28T20:37:00Z",
-    "publisher": "Barrons.com",
-    "summary": "ASML, Sandisk, and other AI stocks struggle as investors fret over rising costs and competition from China.",
-    "link": "https://www.barrons.com/articles/stock-movers-c1b8b940?siteid=yhoof2&yptr=yahoo",
-    "sentiment_polarity": 0.188,
-    "sentiment_subjectivity": 0.438
-  },
-  {
-    "title": "Stocks Settle Mostly Higher on Positive Earnings Results",
-    "published": "2026-07-28T20:33:51Z",
-    "publisher": "Barchart",
-    "summary": "The S&P 500 Index ($SPX ) (SPY ) on Tuesday closed up +0.21%, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed up +1.03%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -0.98%. September E-mini S&P futures (ESU26 ) rose +0.24%, and September E-mini Nasdaq futures...",
-    "link": "https://www.barchart.com/story/news/3510239/stocks-settle-mostly-higher-on-positive-earnings-results",
-    "sentiment_polarity": 0.059,
-    "sentiment_subjectivity": 0.373
-  },
-  {
-    "title": "Update: Dow Extends Advance Following Strong Earnings Reports",
-    "published": "2026-07-28T20:32:02Z",
-    "publisher": "MT Newswires",
-    "summary": "(Updates with market moves at the end of the day.) The Dow Jones Industrial Average rose for a th",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/dow-extends-advance-following-strong-203202788.html",
-    "sentiment_polarity": 0.221,
-    "sentiment_subjectivity": 0.546
-  },
-  {
-    "title": "Micron Stock Is Leading a Brutal New Chip Slump",
-    "published": "2026-07-28T20:31:00Z",
-    "publisher": "Barrons.com",
-    "summary": "FEATURE   Micron stock was among the sharpest fallers Tuesday after being spared the worst of the selling in the previous session. That’s not a great sign. Shares of the memory chip maker closed down 8.",
-    "link": "https://www.barrons.com/articles/micron-stock-price-chip-selloff-e64a807e?siteid=yhoof2&yptr=yahoo",
-    "sentiment_polarity": -0.366,
-    "sentiment_subjectivity": 0.537
-  },
-  {
-    "title": "Micron, SK Hynix stocks sink as AI chip sell-off deepens",
-    "published": "2026-07-28T12:56:22Z",
-    "publisher": "Yahoo Finance",
-    "summary": "A sell-off in semiconductor stocks deepened on Tuesday.",
-    "link": "https://finance.yahoo.com/markets/article/micron-sk-hynix-stocks-sink-as-ai-chip-sell-off-deepens-125622548.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
+    "title": "The return of the AI rally: What's fueling the latest push into tech?",
+    "published": "2026-09-22T12:52:06Z",
+    "publisher": "Yahoo Finance Video",
+    "summary": "Leading AI stocks ripped higher to kick off this trading week as investors pile back into Big Tech. The 8:30 Hosts Julie Hyman, Pras Subramanian, and Jake Conley weigh in on the market breadth of the equities participating in this latest rally.",
+    "link": "https://finance.yahoo.com/video/return-ai-rally-whats-fueling-125206390.html",
+    "sentiment_polarity": 0.25,
+    "sentiment_subjectivity": 0.48
   }
 ]

@@ -1,25 +1,25 @@
 {
   "ticker": "AMD",
-  "collected_at": "2026-08-04T02:50:53.960011+00:00",
+  "collected_at": "2026-12-31T05:49:18.103368+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 161.54668,
-      "forward_pe": 34.822247,
-      "pb_ratio": 12.254786,
-      "ps_ratio": 21.099329
+      "pe_ratio": 101.95043,
+      "forward_pe": 26.797327,
+      "pb_ratio": 11.343852,
+      "ps_ratio": 17.231464
     },
     "financial_health": {
-      "debt_to_equity": 6.005,
+      "debt_to_equity": 13.469,
       "current_ratio": 2.725,
-      "roe": 0.08063,
-      "roa": 0.03647
+      "roe": 0.1196,
+      "roa": 0.05895
     },
     "growth_indicators": {
-      "eps_growth": 0.951,
+      "eps_growth": 0.953,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 790254256128,
+      "market_cap": 782928773120,
       "industry": "Semiconductors",
       "sector": "Technology"
     }

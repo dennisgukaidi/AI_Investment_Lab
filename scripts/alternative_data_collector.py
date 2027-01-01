@@ -35,10 +35,21 @@ ALTERNATIVE_DIR = BASE_DIR / "data" / "alternative"
 ALTERNATIVE_DIR.mkdir(parents=True, exist_ok=True)
 
 
+# Google Trends 请求超时（秒）：
+#   connect_timeout: 连接超时；read_timeout: 读取超时。
+#   pytrends 底层使用 requests，若网络不通/被拦截，没有超时会无限期挂起，
+#   导致整个"一键更新并扫描.bat"卡死在这一步。此处强制设置超时，失败立即降级。
+TRENDS_CONNECT_TIMEOUT = 10
+TRENDS_READ_TIMEOUT = 20
+
+
 def get_google_trends_data(keyword: str, months: int = 12) -> Dict[str, Any]:
     """获取Google Trends搜索热度数据"""
     try:
-        pytrends = TrendReq(hl='en-US', tz=360)
+        pytrends = TrendReq(
+            hl='en-US', tz=360,
+            timeout=(TRENDS_CONNECT_TIMEOUT, TRENDS_READ_TIMEOUT),
+        )
         
         # 设置时间范围
         timeframe = f'today {months}-m'

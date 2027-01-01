@@ -118,6 +118,13 @@ def main() -> int:
     if run_cmd([PY, "scripts/import_analysis_to_db.py"]) != 0:
         print("[WARN] import_analysis_to_db.py 运行失败（不中止）")
 
+    # 6b) 价格回填：修复 ticker_metrics 中 Close_Price=0/NULL 的占位行
+    # import_analysis_to_db 在缺价时会 INSERT OR IGNORE 占位（Close_Price=0），
+    # 这些行会污染下游 strategy_radar/decision_brief/export 的价格分位与决策，
+    # 故在精算/导出/扫描之前按 raw CSV/JSON/插值三路回填。脚本幂等。
+    if run_cmd([PY, "scripts/backfill_close_price.py"]) != 0:
+        print("[WARN] backfill_close_price.py 运行失败（不中止）")
+
     # 7) 精算回填（默认遍历全部 ticker，静默 UPDATE DB）
     if run_cmd([PY, "scripts/strategy_advisor.py"]) != 0:
         print("[WARN] strategy_advisor.py 运行失败（不中止）")
@@ -130,7 +137,7 @@ def main() -> int:
     if run_cmd([PY, "scripts/strategy_radar.py", "--verbose"]) != 0:
         print("[WARN] strategy_radar.py 运行失败")
 
-    print("[OK] 全流程完成（含分析/入库/精算回填/表格导出/策略报告/决策摘要/信号台账）")
+    print("[OK] 全流程完成（含分析/入库/价格回填/精算回填/表格导出/策略报告/决策摘要/信号台账）")
     print("[TIP] 日常决策: output/decision_latest.md")
     print("[TIP] 信号复盘: output/signal_review_latest.md · 台账 data/signal_ledger.csv")
     print("[TIP] 也可双击根目录「一键更新并扫描.bat」免开 VS Code")

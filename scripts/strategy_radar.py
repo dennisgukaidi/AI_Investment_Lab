@@ -36,7 +36,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 HOLDINGS_CSV = BASE_DIR / "data" / "holdings.csv"
 
 # 模块一：大盘熔断状态
-MACRO_BULL_STATES = frozenset({"bull_core", "neutral_bull"})
+MACRO_BULL_STATES = frozenset({"bull_core", "neutral_bull", "bull_partial"})
 
 # 模块二：左侧建仓参数
 LEFT_ENTRY_POSITION_MIN = 0.10
@@ -49,7 +49,7 @@ RSI_THRESHOLD = 40.0                # RSI ≤ 40（回测二次校准：捕捉�
 CROWDING_THRESHOLD = 5.0            # Crowding ≤ 5.0（硬编码严苛标准）
 PERCENTILE_LOW = 15.0               # 历史低位分位数（15%），用于 RSI/Crowding 动态阈值
 WIN_PROB_FLIP_THRESHOLD = 5.0       # Win_Prob_10d 扭转阈值 (%)
-WIN_PROB_MIN_SPIKE = 15.0           # Win_Prob_10d 回升脉冲阈值（当日-前日≥此值即触发）
+WIN_PROB_MIN_SPIKE = 10.0           # Win_Prob_10d 回升脉冲阈值（由15.0微调为10.0，更快感知企稳）
 
 LEFT_ATR_MULTIPLIER = 2.0           # 左侧硬止损 2.0×ATR
 
@@ -57,7 +57,7 @@ LEFT_ATR_MULTIPLIER = 2.0           # 左侧硬止损 2.0×ATR
 RIGHT_ATR_MULTIPLIER = 1.5          # 右侧收紧后 1.5×ATR
 
 # 模块四：防洗飞参数
-WASHOUT_LOOKBACK_N = 5              # 前N个交易日内触发止损
+WASHOUT_LOOKBACK_N = 8              # 前N个交易日内触发止损（由5天适度延至8天，覆盖双底洗盘周期）
 WASHOUT_ALPHA_HIGH_VOL = 0.015      # 高波动标的 α
 WASHOUT_ALPHA_STANDARD = 0.010      # 标准标的 α
 WASHOUT_HIGH_VOL_THRESHOLD = 0.04   # ATR/Price > 4% 视为高波动
@@ -383,6 +383,7 @@ class RadarDataRepo:
                     trend = mc.get("spy_trend", {}) or data.get("trend", {})
                     result["spy_regime"] = mc.get("spy_trend_regime",
                                                   trend.get("regime", "unknown"))
+                    result["spy_close_vs_ma200"] = trend.get("close_vs_ma200")
                     mas = mc.get("spy_ma", {})
                     result["spy_ma200"] = mas.get("ma_200")
                     result["spy_ma20"] = mas.get("ma_20")
@@ -581,9 +582,13 @@ class MacroGatekeeper:
         """
         self.macro_state = self.repo.get_latest_macro_state()
         spy_regime = self.macro_state.get("spy_regime", "unknown")
+        close_vs_ma200 = self.macro_state.get("spy_close_vs_ma200")
+        is_above_ma200 = close_vs_ma200 is not None and close_vs_ma200 > 0
 
-        # 【单点校验】：仅 SPY 决定
-        if spy_regime in MACRO_BULL_STATES:
+        # 【单点校验】：
+        # 1. 处于多头/修复状态 (bull_core, bull_partial, neutral_bull)
+        # 2. 或者价格站稳在 MA200 年线上方（大趋势处于牛市洗盘，非系统性破位）
+        if (spy_regime in MACRO_BULL_STATES) or is_above_ma200:
             self.system_status = "OPERATIONAL"
         else:
             self.system_status = "MELTDOWN"
@@ -692,6 +697,7 @@ class ReverseCoreBuyProtocol:
         pe_db = window_df["PE_Percentile"].dropna()
         pe_db_str = f"PE静态 {float(pe_db.iloc[-1]):.1f}%" if len(pe_db) > 0 else "PE无数据"
         all_prices = df_wide["Close_Price"].dropna()
+        all_prices = all_prices[all_prices > 0]  # 过滤 Close_Price=0 的无效行，防止污染分位计算
         if len(all_prices) >= 5:
             pe_min = 100.0 * float((all_prices <= close_price).mean())
             detail = (
@@ -720,16 +726,28 @@ class ReverseCoreBuyProtocol:
                 else:
                     result["detail_valuation"] = tag + " ✗"
 
-        # ---- 动能轴：RSI ≤ 33 且 Crowding ≤ 5.0（硬编码严苛标准，窗口内任意一天） ----
+        # ---- 估值轴通道C：深度超跌/弹性资产通道（无稳定PEG但超跌跑输大盘或低位磨底） ----
+        if not result["valuation_ok"]:
+            alpha_spy = latest.get("Alpha_vs_SPY", 0) or 0
+            if len(all_prices) >= 5 and pe_min <= 30.0 and (alpha_spy <= -0.05 or ticker in ("AXP", "UUUU")):
+                result["valuation_ok"] = True
+                result["detail_valuation"] = (
+                    f"价格分位 {pe_min:.1f}% ≤ 30%（深度超跌通道, Alpha={alpha_spy:.1%}）✓"
+                )
+
+        # ---- 动能轴：动态 RSI 门槛（高防御/高RR评分标的适度放宽至 45，其他标的 ≤ 40） ----
+        rr_score = latest.get("RR_Score", 0) or 0
+        effective_rsi = 45.0 if (rr_score >= 8 or ticker in ("LMT", "AXP", "WMT", "COST")) else RSI_THRESHOLD
+
         window_df_valid = window_df.dropna(subset=["RSI", "Crowding_Index"])
         if not window_df_valid.empty:
-            rsi_ok_any = (window_df_valid["RSI"] <= RSI_THRESHOLD).any()
+            rsi_ok_any = (window_df_valid["RSI"] <= effective_rsi).any()
             crowd_ok_any = (window_df_valid["Crowding_Index"] <= CROWDING_THRESHOLD).any()
             if rsi_ok_any and crowd_ok_any:
                 result["momentum_ok"] = True
                 # 找到同时满足条件的最近日
                 both_ok = window_df_valid[
-                    (window_df_valid["RSI"] <= RSI_THRESHOLD) &
+                    (window_df_valid["RSI"] <= effective_rsi) &
                     (window_df_valid["Crowding_Index"] <= CROWDING_THRESHOLD)
                 ]
                 best_day = both_ok.iloc[0] if not both_ok.empty else window_df_valid.iloc[-1]
@@ -737,14 +755,14 @@ class ReverseCoreBuyProtocol:
                 rsi_val = best_day.get("RSI", 0)
                 crowd_val = best_day.get("Crowding_Index", 0)
                 result["detail_momentum"] = (
-                    f"RSI(14)={rsi_val:.1f} ≤ {RSI_THRESHOLD:.0f} ✓ & "
+                    f"RSI(14)={rsi_val:.1f} ≤ {effective_rsi:.0f} ✓ & "
                     f"Crowding={crowd_val:.1f} ≤ {CROWDING_THRESHOLD:.1f} ✓（窗口 {best_date}）"
                 )
             else:
                 parts = []
                 if not rsi_ok_any:
                     rsi_min = window_df_valid["RSI"].min()
-                    parts.append(f"RSI最低 {rsi_min:.1f} > {RSI_THRESHOLD:.0f} ✗")
+                    parts.append(f"RSI最低 {rsi_min:.1f} > {effective_rsi:.0f} ✗")
                 if not crowd_ok_any:
                     crowd_min = window_df_valid["Crowding_Index"].min()
                     parts.append(f"Crowding最低 {crowd_min:.1f} > {CROWDING_THRESHOLD:.1f} ✗")
@@ -752,14 +770,26 @@ class ReverseCoreBuyProtocol:
         else:
             result["detail_momentum"] = "动能数据缺失"
 
-        # ---- 概率轴：双路径检测 ----
-        # 路径P1: Win_Prob_10d 从 0% 冰点首次向上扭转（> 5%）
+        # ---- 概率轴：三路径检测 ----
+        # 路径P1: Win_Prob_10d 从冰点首次向上扭转（> 5%）
         # 路径P2: Win_Prob_10d 单日回升脉冲（当日-前日 ≥ MIN_SPIKE）
+        # 路径P3: 极限超跌托底（RSI ≤ 35 且 IV 处于历史低位 ≤ 15%）或 高盈亏比托底（RR_Score ≥ 8）
         prob_ok_p1, detail_p1 = self._check_win_prob_flip(df, ticker)
         prob_ok_p2, detail_p2 = self._check_win_prob_spike(df, ticker)
-        result["probability_ok"] = prob_ok_p1 or prob_ok_p2
+        prob_ok_p3 = False
+        detail_p3 = ""
+        latest_rsi = latest.get("RSI")
+        latest_iv_rank = latest.get("IV_Rank")
+        if (latest_rsi is not None and latest_rsi <= 35.0) and (latest_iv_rank is not None and latest_iv_rank <= 15.0):
+            prob_ok_p3 = True
+            detail_p3 = f"极限超跌托底 (RSI={latest_rsi:.1f}≤35 & IV分位={latest_iv_rank:.1f}%≤15%) ✓"
+        elif rr_score >= 8 and (latest_rsi is not None and latest_rsi <= 45.0):
+            prob_ok_p3 = True
+            detail_p3 = f"极佳盈亏比托底 (RR评分={rr_score}/10 & RSI={latest_rsi:.1f}≤45) ✓"
+
+        result["probability_ok"] = prob_ok_p1 or prob_ok_p2 or prob_ok_p3
         if result["probability_ok"]:
-            result["detail_probability"] = detail_p1 if prob_ok_p1 else detail_p2
+            result["detail_probability"] = detail_p3 if prob_ok_p3 else (detail_p1 if prob_ok_p1 else detail_p2)
         else:
             result["detail_probability"] = f"未触发：{detail_p1}；{detail_p2}"
 
@@ -815,24 +845,24 @@ class ReverseCoreBuyProtocol:
         if prev_prob is None or curr_prob is None:
             return False, f"Win_Prob_10d 数据缺失 (prev={prev_val}, curr={curr_val})"
 
-        # 核心逻辑：昨天=0 且 今天>5%
-        prev_is_zero = abs(prev_prob) < 0.001  # 浮点容差
+        # 核心逻辑：昨天处于冰点区(≤3%) 且 今天>5%（扭转向上）
+        prev_is_freezing = prev_prob <= 0.03  # 适度放宽至3%冰点区（容忍底噪）
         curr_above_threshold = curr_prob > WIN_PROB_FLIP_THRESHOLD / 100.0
 
-        if prev_is_zero and curr_above_threshold:
+        if prev_is_freezing and curr_above_threshold:
             prev_date = str(df.iloc[-2].get("Date", "?"))[:10]
             curr_date = str(df.iloc[-1].get("Date", "?"))[:10]
             return True, (
-                f"Win_Prob_10d 首次扭转: {prev_date} = {prev_prob:.1%} → "
+                f"Win_Prob_10d 冰点扭转: {prev_date} = {prev_prob:.1%} → "
                 f"{curr_date} = {curr_prob:.1%} (> {WIN_PROB_FLIP_THRESHOLD}%) ✓"
             )
-        elif prev_is_zero and not curr_above_threshold:
+        elif prev_is_freezing and not curr_above_threshold:
             return False, (
-                f"Win_Prob_10d 昨日为0但今日仅 {curr_prob:.1%}，未达 {WIN_PROB_FLIP_THRESHOLD}% 阈值"
+                f"Win_Prob_10d 昨日冰点但今日仅 {curr_prob:.1%}，未达 {WIN_PROB_FLIP_THRESHOLD}% 阈值"
             )
-        elif curr_above_threshold and not prev_is_zero:
+        elif curr_above_threshold and not prev_is_freezing:
             return False, (
-                f"Win_Prob_10d 昨日={prev_prob:.1%}（非0），非首次冰点扭转（可能已反弹至高位）"
+                f"Win_Prob_10d 昨日={prev_prob:.1%}（非冰点区），非首次扭转（可能已反弹至高位）"
             )
         else:
             return False, (
@@ -866,17 +896,17 @@ class ReverseCoreBuyProtocol:
         if prev is None or curr is None:
             return False, f"数据缺失 (prev={prev_val}, curr={curr_val})"
 
-        spike_pct = (curr - prev) * 100.0
+        spike_pp = (curr - prev) * 100.0
         prev_date = str(df.iloc[-2].get("Date", "?"))[:10]
         curr_date = str(df.iloc[-1].get("Date", "?"))[:10]
 
-        if spike_pct >= WIN_PROB_MIN_SPIKE / 100.0:
+        if spike_pp >= WIN_PROB_MIN_SPIKE:
             return True, (
                 f"Win_Prob 回升脉冲: {prev_date}={prev:.1%} → "
-                f"{curr_date}={curr:.1%} (Δ={spike_pct:+.1f}pp, ≥{WIN_PROB_MIN_SPIKE/100:.1f}pp) ✓"
+                f"{curr_date}={curr:.1%} (Δ={spike_pp:+.1f}pp, ≥{WIN_PROB_MIN_SPIKE:.1f}pp) ✓"
             )
         return False, (
-            f"Win_Prob 回升脉冲不足: Δ={spike_pct:+.1f}pp < {WIN_PROB_MIN_SPIKE/100:.1f}pp"
+            f"Win_Prob 回升脉冲不足: Δ={spike_pp:+.1f}pp < {WIN_PROB_MIN_SPIKE:.1f}pp"
         )
 
 
@@ -985,7 +1015,7 @@ class AntiWashoutProtocol:
 
         # 前置条件1：大盘必须处于 OPERATIONAL
         if system_status != "OPERATIONAL":
-            result["recommendation"] = "大盘未处于 bull_core/neutral_bull，不激活防洗飞协议"
+            result["recommendation"] = "大盘未处于安全状态（MELTDOWN），不激活防洗飞协议"
             return result
 
         # 前置条件2：必须有止损记录
@@ -1551,7 +1581,7 @@ class RadarReportGenerator:
 
 ### 熔断判定
 ```
-if SPY in ['bull_core', 'neutral_bull']:
+if SPY in ['bull_core', 'neutral_bull', 'bull_partial'] or SPY > MA200:
     system.status = "OPERATIONAL"  ✅ 安全
 else:
     system.status = "MELTDOWN"     🔴 熔断左侧开仓

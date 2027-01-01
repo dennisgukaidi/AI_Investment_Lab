@@ -1,25 +1,25 @@
 {
   "ticker": "WMT",
-  "collected_at": "2026-08-04T02:50:41.679206+00:00",
+  "collected_at": "2026-12-31T05:48:59.340591+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 38.982395,
-      "forward_pe": 33.755005,
-      "pb_ratio": 9.344193,
-      "ps_ratio": 1.2147151
+      "pe_ratio": 47.061073,
+      "forward_pe": 38.20709,
+      "pb_ratio": 9.746265,
+      "ps_ratio": 1.3102187
     },
     "financial_health": {
-      "debt_to_equity": 74.816,
-      "current_ratio": 0.771,
-      "roe": 0.24132,
-      "roa": 0.06835
+      "debt_to_equity": 77.307,
+      "current_ratio": 0.814,
+      "roe": 0.20552999,
+      "roa": 0.06321
     },
     "growth_indicators": {
-      "eps_growth": 0.188,
+      "eps_growth": -0.195,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 881038917632,
+      "market_cap": 976347398144,
       "industry": "Discount Stores",
       "sector": "Consumer Defensive"
     }

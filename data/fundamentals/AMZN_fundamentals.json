@@ -1,25 +1,25 @@
 {
   "ticker": "AMZN",
-  "collected_at": "2026-08-04T02:49:59.084937+00:00",
+  "collected_at": "2026-12-31T05:47:47.117212+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 22.83119,
-      "forward_pe": 27.55135,
-      "pb_ratio": 5.552037,
-      "ps_ratio": 3.9387817
+      "pe_ratio": 21.975748,
+      "forward_pe": 24.867926,
+      "pb_ratio": 4.7895412,
+      "ps_ratio": 3.6860304
     },
     "financial_health": {
-      "debt_to_equity": 45.617,
-      "current_ratio": 1.033,
-      "roe": 0.30558002,
-      "roa": 0.06589
+      "debt_to_equity": 49.681,
+      "current_ratio": 0.989,
+      "roe": 0.27416,
+      "roa": 0.06618
     },
     "growth_indicators": {
-      "eps_growth": 2.449,
+      "eps_growth": -0.024,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 3055234318336,
+      "market_cap": 2939443478528,
       "industry": "Internet Retail",
       "sector": "Consumer Cyclical"
     }

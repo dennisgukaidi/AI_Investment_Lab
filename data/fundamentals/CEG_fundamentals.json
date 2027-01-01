@@ -1,25 +1,25 @@
 {
   "ticker": "CEG",
-  "collected_at": "2026-08-04T02:50:37.901479+00:00",
+  "collected_at": "2026-12-31T05:48:53.030878+00:00",
   "current_ratios": {
     "valuation_ratios": {
-      "pe_ratio": 23.78019,
-      "forward_pe": 20.538404,
-      "pb_ratio": 2.9621332,
-      "ps_ratio": 3.2725883
+      "pe_ratio": 21.783762,
+      "forward_pe": 20.249851,
+      "pb_ratio": 2.9127433,
+      "ps_ratio": 2.7819676
     },
     "financial_health": {
-      "debt_to_equity": 66.428,
-      "current_ratio": 1.363,
-      "roe": 0.16104999,
-      "roa": 0.04196
+      "debt_to_equity": 70.786,
+      "current_ratio": 1.486,
+      "roe": 0.18344,
+      "roa": 0.049450003
     },
     "growth_indicators": {
-      "eps_growth": 12.475,
+      "eps_growth": 0.973,
       "revenue_growth": null
     },
     "company_info": {
-      "market_cap": 97742389248,
+      "market_cap": 95282388992,
       "industry": "Utilities - Independent Power Producers",
       "sector": "Utilities"
     }

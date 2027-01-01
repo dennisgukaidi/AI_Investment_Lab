@@ -40,7 +40,7 @@ python scripts/init_db.py --init
 ### 方式 B：命令行
 
 ```bash
-# 完整流水线：行情 → 新闻 → 基本面 → 宏观 → 分析 → 入库 → 精算 → CSV导出 → 雷达/决策/台账
+# 完整流水线：行情 → 新闻 → 基本面 → 宏观 → 分析 → 入库 → 价格回填 → 精算 → CSV导出 → 雷达/决策/台账
 python scripts/run_full_pipeline.py
 ```
 
@@ -52,6 +52,7 @@ python scripts/run_full_pipeline.py
 | 宏观 | `macroeconomic_data_collector.py` | 利率、CPI、非农等 FRED 数据 |
 | 分析 | `analyze_report.py --all` | 全部标的量化分析（MC/Bootstrap/趋势） |
 | 入库 | `import_analysis_to_db.py` | → `ticker_metrics` 表（36 列） |
+| 价格回填 | `backfill_close_price.py` | 修复 `Close_Price=0/NULL` 占位行（CSV/JSON/插值三路） |
 | 精算 | `strategy_advisor.py` | 回填拥挤度/凯利/相关性 |
 | 导出 | `export_to_csv.py` | → `data/ticker_data.csv` |
 
@@ -143,6 +144,7 @@ AI_Investment_Lab/
 │   ├── analyze_report.py              # ⭐核心 量化分析引擎（MC/Bootstrap/技术面）
 │   ├── _db_ingest_helper.py           # ⭐核心 数据库入库助手
 │   ├── import_analysis_to_db.py       # ⭐核心 批量导入 + 同步写入 ticker_metrics
+│   ├── backfill_close_price.py        # 修复 ticker_metrics 中 Close_Price=0/NULL 脏数据
 │   ├── strategy_advisor.py            # ⭐核心 精算回填（UPDATE ticker_metrics）
 │   ├── export_to_csv.py               # ⭐核心 从 ticker_metrics 表直接导出 CSV（36列）
 │   ├── run_full_pipeline.py           # 一键流数据收集
@@ -203,19 +205,26 @@ python scripts/signal_ledger.py --fill-outcomes --review
 | 宏观 | SPY_State, Alpha_vs_SPY, Corr_vs_SPY | 大盘趋势/超额收益/相关性 |
 | 建议 | Action | 综合操作建议 |
 
-### 数据流（两阶段）
+### 数据流（三阶段）
 
 ```
 阶段 A — import_analysis_to_db.py:
   metrics.json → quantitative 表 + ticker_metrics 表 (INSERT OR REPLACE, 36列)
 
-阶段 B — strategy_advisor.py:
+阶段 B — backfill_close_price.py:
+  修复 ticker_metrics 中 Close_Price=0/NULL 的占位行
+  （优先级：quantitative JSON → data/raw/*_180d.csv → 相邻行插值；幂等）
+  说明：阶段 A 缺价时会 INSERT OR IGNORE 占位（Close_Price=0），若不回填会污染
+        strategy_radar/decision_brief/export 的价格分位与决策。
+
+阶段 C — strategy_advisor.py:
   quantitative 表 → 精算计算 → ticker_metrics 表 (UPDATE 4 精算列)
 ```
 
 ### 重要说明
 - `analyze_report.py --all` 模式**不会自动触发入库**，需手动运行 `import_analysis_to_db.py`
 - `import_analysis_to_db.py` 在执行基础表导入的同时，会自动同步写入 `ticker_metrics`
+- `backfill_close_price.py` 需在入库后、精算/导出/扫描前运行（`run_full_pipeline.py` 已内置）；`--dry-run` 可先预览不写入
 - `strategy_advisor.py` 默认静默模式（仅 UPDATE DB），加 `--verbose` 查看完整报告
 - DB 文件 `.gitignore` 已忽略，不会提交到仓库
 

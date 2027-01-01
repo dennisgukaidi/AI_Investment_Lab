@@ -22,23 +22,24 @@ if not exist ".venv\Scripts\python.exe" (
     exit /b 1
 )
 
-echo [1/3] 激活虚拟环境并运行完整流水线...
-echo       日志: %LOG%
+SET "TEE_CMD=powershell -NoProfile -ExecutionPolicy Bypass -Command"
+
+echo [1/3] 运行完整流水线（实时输出 + 写入日志 %LOG%）...
 echo.
 
-".venv\Scripts\python.exe" -u scripts\run_full_pipeline.py 1> "%LOG%" 2>&1
+".venv\Scripts\python.exe" -u scripts\run_full_pipeline.py 2>&1 | %TEE_CMD% "$input | ForEach-Object { $_; $_ | Out-File -FilePath '%LOG%' -Encoding utf8 -Append }"
 set "EC=%ERRORLEVEL%"
 
 echo.
 if "%EC%"=="0" (
     echo [OK] 流水线结束，退出码 0
 ) else (
-    echo [WARN] 流水线退出码 %EC% — 请查看日志
+    echo [WARN] 流水线退出码 %EC% - 请查看上方日志
 )
 
 echo.
 echo [2/3] 台账回填与复盘（若雷达已写入信号）...
-".venv\Scripts\python.exe" -u scripts\signal_ledger.py --fill-outcomes --review 1>> "%LOG%" 2>&1
+".venv\Scripts\python.exe" -u scripts\signal_ledger.py --fill-outcomes --review 2>&1 | %TEE_CMD% "$input | ForEach-Object { $_; $_ | Out-File -FilePath '%LOG%' -Encoding utf8 -Append }"
 
 echo.
 echo [3/3] 打开今日决策摘要...

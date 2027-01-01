@@ -1,452 +1,452 @@
 [
   {
-    "title": "Intel (INTC) Faces New AI And Packaging Pressure From China And TSMC",
-    "published": "2026-08-04T00:15:14Z",
-    "publisher": "Simply Wall St.",
-    "summary": "Chinese tech groups are accelerating work on open-weight AI models, with Alibaba releasing a powerful new system that could increase competition with Intel in AI infrastructure. TSMC is reportedly developing advanced chip packaging technology that resembles Intel's EMIB approach, which could narrow Intel's edge in high performance chip designs. These developments add fresh competitive risks for Intel's AI and packaging plans that have not been the focus of recent coverage. Intel, trading on...",
-    "link": "https://finance.yahoo.com/technology/ai/articles/intel-intc-faces-ai-packaging-001514674.html",
-    "sentiment_polarity": 0.137,
-    "sentiment_subjectivity": 0.467
-  },
-  {
-    "title": "After Comparing Every AI ETF, These 3 Beat the Nasdaq Without Betting on a Single Stock",
-    "published": "2026-08-03T17:06:39Z",
-    "publisher": "24/7 Wall St.",
-    "summary": "Most AI ETFs quietly repackage the same Nasdaq heavyweights and charge you extra for the privilege. A closer look at the full field reveals three funds that actually go somewhere the index cannot follow.",
-    "link": "https://247wallst.com/investing/2026/08/03/after-comparing-every-ai-etf-these-3-beat-the-nasdaq-without-betting-on-a-single-stock/",
-    "sentiment_polarity": 0.111,
-    "sentiment_subjectivity": 0.275
-  },
-  {
-    "title": "Cathie Wood Just Bet $26 Million on SpaceX Days Before Earnings",
-    "published": "2026-08-03T16:56:44Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Cathie Wood Bets Big on SpaceX as She Adds Millions to Tesla and CoreWeave",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-just-bet-26-165644982.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.1
-  },
-  {
-    "title": "Cathie Wood Is Leaning Harder Into Her Highest-Conviction Themes",
-    "published": "2026-08-03T16:23:45Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Ark bought about $26 million of SpaceX shares across several funds.",
-    "link": "https://finance.yahoo.com/technology/ai/articles/cathie-wood-leaning-harder-her-162345430.html",
-    "sentiment_polarity": -0.05,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "Buying Intel Over TSMC Isn’t as Crazy as It Might Seem",
-    "published": "2026-08-03T16:06:51Z",
-    "publisher": "24/7 Wall St.",
-    "summary": "TSMC dominates on every traditional metric, yet one overlooked structural factor is quietly making its scrappier rival a more compelling bet for the next 24 months.",
-    "link": "https://247wallst.com/investing/2026/08/03/buying-intel-over-tsmc-isnt-as-crazy-as-it-might-seem/",
-    "sentiment_polarity": 0.033,
-    "sentiment_subjectivity": 0.514
-  },
-  {
-    "title": "Taiwan Semiconductor Just Reclaimed a $2 Trillion Market Cap. It Still Trades at About 20 Times Forward Earnings.",
-    "published": "2026-08-03T13:46:00Z",
-    "publisher": "Motley Fool",
-    "summary": "The chip foundry giant is back at a milestone valuation with a market-average multiple attached. That combination deserves a closer look.",
-    "link": "https://www.fool.com/investing/2026/08/03/taiwan-semiconductor-just-reclaimed-a-2-trillion-m/",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.333
-  },
-  {
-    "title": "Taiwan Semiconductor Manufacturing Company Limited (TSM):  An Unmatched Technological Lead in Semiconductors",
-    "published": "2026-08-03T11:52:24Z",
-    "publisher": "Insider Monkey",
-    "summary": "Fundsmith, an investment management firm based in London, has released its second-quarter 2026 investor letter for its “Fundsmith Equity Fund.” A copy of the letter can be downloaded here. The Fund returned -2.9% in the first half of 2026, underperforming the MSCI World Index by 14.1 percentage points, driven by challenges from a momentum-driven market […]",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/taiwan-semiconductor-manufacturing-company-limited-115224595.html",
-    "sentiment_polarity": -0.047,
-    "sentiment_subjectivity": 0.261
-  },
-  {
-    "title": "Got $1,000? Taiwan Semiconductor Manufacturing's $100 Billion Arizona Investment Makes It a Must-Own Stock",
-    "published": "2026-08-02T18:05:00Z",
-    "publisher": "Motley Fool",
-    "summary": "Taiwan Semiconductor is checking a lot of boxes with its Arizona investment.",
-    "link": "https://www.fool.com/investing/2026/08/02/got-1000-taiwan-semiconductors-100-billion-arizona/",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "ASML vs. TSMC: Which Semiconductor Supply Chain Stock Is the Better AI Play?",
-    "published": "2026-08-02T16:24:00Z",
-    "publisher": "Motley Fool",
-    "summary": "Both companies play important roles in the building boom from artificial intelligence.",
-    "link": "https://www.fool.com/investing/2026/08/02/asml-vs-tsmc-which-semiconductor-supply-chain-stoc/",
-    "sentiment_polarity": 0.1,
-    "sentiment_subjectivity": 0.833
-  },
-  {
-    "title": "Billionaire Steve Cohen Is Buying This Overlooked Stock While Dumping Big Tech",
-    "published": "2026-08-02T09:04:00Z",
-    "publisher": "Motley Fool",
-    "summary": "This successful hedge fund manager seems to have had a snack craving in Q1.",
-    "link": "https://www.fool.com/investing/2026/08/02/billionaire-steve-cohen-is-buying-this-overlooked/",
-    "sentiment_polarity": 0.375,
-    "sentiment_subjectivity": 0.525
-  },
-  {
-    "title": "TSMC is quietly borrowing a page from Intel's playbook",
-    "published": "2026-08-01T02:33:00Z",
-    "publisher": "TheStreet",
-    "summary": "Companies rarely name a secret internal project after a rival’s product. Doing so hands over the story before it even becomes public: that the smaller competitor built something worth copying. That is essentially what just happened inside Taiwan Semiconductor Manufacturing. TSMC engineers are ...",
-    "link": "https://www.thestreet.com/technology/tsmc-intel-emib-chip-packaging-rivalry",
-    "sentiment_polarity": 0.025,
-    "sentiment_subjectivity": 0.362
-  },
-  {
-    "title": "Reshoring, Robots Will Boost Growth",
-    "published": "2026-07-31T22:25:00Z",
+    "title": "In AI Race, Software Is Now Winning Alongside Chips",
+    "published": "2026-09-30T22:05:00Z",
     "publisher": "Barrons.com",
-    "summary": "Readers weigh in on the nascent construction boom, the Taylor rule, and the case for APA as a takeover target.",
-    "link": "https://www.barrons.com/articles/reshoring-robots-will-boost-growth-185e4743?siteid=yhoof2&yptr=yahoo",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "Taiwan Semiconductor Manufacturing (NYSE:TSM) Stock Looks Reasonable Despite Its 335% Run",
-    "published": "2026-07-31T22:09:59Z",
-    "publisher": "Simply Wall St.",
-    "summary": "Taiwan Semiconductor Manufacturing stock has surged over the past three years, yet the latest valuation checks suggest it now sits close to its estimated intrinsic value rather than being clearly cheap or clearly expensive. Over the last three years, Taiwan Semiconductor Manufacturing has returned about 335%, which puts extra focus on whether that past performance is already fully reflected in the current share price. Investor expectations around long term demand for advanced chips can...",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/taiwan-semiconductor-manufacturing-nyse-tsm-220959432.html",
-    "sentiment_polarity": 0.041,
-    "sentiment_subjectivity": 0.452
-  },
-  {
-    "title": "1 AI Stock I’d Buy Before It Hits Another All-Time High",
-    "published": "2026-07-31T18:00:13Z",
-    "publisher": "24/7 Wall St.",
-    "summary": "Taiwan Semiconductor just posted one of the strongest earnings reports in chip-stock history, yet the stock sits 15% below its all-time high. Three specific catalysts could send it to a price Wall Street has not fully priced in yet.",
-    "link": "https://247wallst.com/investing/2026/07/31/1-ai-stock-id-buy-before-it-hits-another-all-time-high/",
-    "sentiment_polarity": 0.107,
-    "sentiment_subjectivity": 0.402
-  },
-  {
-    "title": "AI’s Biggest Winners Today Will Share the Spotlight as Technology Spreads Across the Entire Market",
-    "published": "2026-07-31T13:43:33Z",
-    "publisher": "24/7 Wall St.",
-    "summary": "NVIDIA and Microsoft dominate AI headlines, but the real money may flow to a quieter group of power producers and metal miners building the infrastructure underneath. Here is why the next wave of AI winners might look nothing like the first.",
-    "link": "https://247wallst.com/investing/2026/07/31/ais-biggest-winners-today-will-share-the-spotlight-as-technology-spreads-across-the-entire-market/",
-    "sentiment_polarity": 0.113,
-    "sentiment_subjectivity": 0.315
-  },
-  {
-    "title": "Why Apple Needs Intel to Overcome Supply Worries",
-    "published": "2026-07-31T11:42:00Z",
-    "publisher": "Barrons.com",
-    "summary": "Apple stock was falling Friday as limited supply of chips held back its outlook.  The solution could lie with Intel, according to Melius Research.  Apple shares were down 8% in the premarket as shortages of memory chips and other processors limited the iPhone market's guidance for the September quarter.",
-    "link": "https://www.barrons.com/livecoverage/apple-earnings-stock-price-ai-iphones-tim-cook/card/why-apple-needs-intel-to-overcome-supply-worries-tG3P2ZnqqxErgZ4vM28I?siteid=yhoof2&yptr=yahoo",
-    "sentiment_polarity": -0.085,
-    "sentiment_subjectivity": 0.19
-  },
-  {
-    "title": "Astera Labs vs. CoreWeave: Which Technology Stock Is a Better Buy in 2026?",
-    "published": "2026-07-30T21:50:01Z",
-    "publisher": "Motley Fool",
-    "summary": "One profitable but concentrated, the other scaling fast but burning cash.",
-    "link": "https://www.fool.com/coverage/better-buy/2026/07/30/astera-labs-vs-coreweave-which-technology-stock-is-a-better-buy-in-2026/",
-    "sentiment_polarity": 0.192,
-    "sentiment_subjectivity": 0.492
-  },
-  {
-    "title": "What is the Current U.S. Macro Set-Up?",
-    "published": "2026-07-30T20:51:00Z",
-    "publisher": "Zacks",
-    "summary": "How can traders and investors position themselves?",
-    "link": "https://finance.yahoo.com/economy/articles/current-u-macro-set-205100393.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.4
-  },
-  {
-    "title": "Intel Scores Needed Win, But Bigger Test Remains",
-    "published": "2026-07-30T20:05:23Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Government backing on its Foundry business helps, but customers must now commit",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/intel-scores-needed-win-bigger-200523007.html",
-    "sentiment_polarity": 0.4,
-    "sentiment_subjectivity": 0.45
-  },
-  {
-    "title": "Lam Research Stock Soars 18.9% on $8.1 Billion AI Forecast",
-    "published": "2026-07-30T20:00:18Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Lam Research forecast quarterly revenue and earnings substantially above expectations as AI investment increased chip-equipment demand.",
-    "link": "https://finance.yahoo.com/technology/ai/articles/lam-research-stock-soars-18-200018071.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.1
-  },
-  {
-    "title": "TSMC's next AI chip move sends Intel stock soaring",
-    "published": "2026-07-30T19:53:43Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Intel shares soar as TSMC takes on its AI chip packaging technology",
-    "link": "https://finance.yahoo.com/technology/ai/articles/tsmcs-next-ai-chip-move-195343067.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "TSMC Stock Jumps 7% as Microsoft Revives AI-Chip Trade",
-    "published": "2026-07-30T19:51:00Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Microsoft's cloud growth and continued infrastructure expansion helped semiconductor stocks rebound from a five-session decline.",
-    "link": "https://finance.yahoo.com/technology/ai/articles/tsmc-stock-jumps-7-microsoft-195100756.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "Intel's Rare AI Advantage Faces a New Threat",
-    "published": "2026-07-30T19:22:42Z",
-    "publisher": "GuruFocus.com",
-    "summary": "One manufacturing bottleneck is becoming a crucial battleground",
-    "link": "https://finance.yahoo.com/technology/ai/articles/intels-rare-ai-advantage-faces-192242776.html",
-    "sentiment_polarity": 0.222,
-    "sentiment_subjectivity": 0.801
-  },
-  {
-    "title": "Cathie Wood Invests $28.7 Million in Two High-Stakes Tech Stocks",
-    "published": "2026-07-30T19:14:01Z",
-    "publisher": "GuruFocus.com",
-    "summary": "Proven chip demand meets a far riskier space wager",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-invests-28-7-191401816.html",
-    "sentiment_polarity": 0.1,
-    "sentiment_subjectivity": 1.0
-  },
-  {
-    "title": "Samsung’s $200 Billion Broadcom Deal Is a Bid to Break TSMC’s AI Foundry Lock",
-    "published": "2026-07-30T16:46:03Z",
-    "publisher": "Forkast News",
-    "summary": "Samsung Electronics is targeting a structural realignment in the AI semiconductor supply chain, positioning its foundry business as a vertically integrated alternative to TSMC’s dominance. The memorandum of understanding signed with Broadcom on July 25, 2026, at the AI Summit in San Francisco, carries an estimated value of more than $200 billion across memory and […]",
-    "link": "https://finance.yahoo.com/technology/ai/articles/samsung-200-billion-broadcom-deal-164603552.html",
-    "sentiment_polarity": 0.5,
-    "sentiment_subjectivity": 0.5
-  },
-  {
-    "title": "ASML vs. TSM: Which AI Chip Stock Is the Better Buy Now?",
-    "published": "2026-07-30T16:26:00Z",
-    "publisher": "Zacks",
-    "summary": "Taiwan Semiconductor has an edge over ASML on valuation, price gains and analyst sentiment even as both benefit from rising AI-chip demand.",
-    "link": "https://finance.yahoo.com/technology/ai/articles/asml-vs-tsm-ai-chip-162600067.html",
-    "sentiment_polarity": 0.5,
-    "sentiment_subjectivity": 0.5
-  },
-  {
-    "title": "Which Company Will Win the Race to $3 Trillion -- Amazon, Broadcom, or Taiwan Semiconductor?",
-    "published": "2026-07-29T22:20:00Z",
-    "publisher": "Motley Fool",
-    "summary": "The $3 trillion market cap club will be crowded in 2027.",
-    "link": "https://www.fool.com/investing/2026/07/29/which-company-will-win-the-race-to-3-trillion-amaz/",
-    "sentiment_polarity": 0.8,
-    "sentiment_subjectivity": 0.4
-  },
-  {
-    "title": "Qualcomm Gives Tepid Profit Forecast in Sign of Phone Woes",
-    "published": "2026-07-29T20:23:10Z",
-    "publisher": "Bloomberg",
-    "summary": "(Bloomberg) -- Qualcomm Inc., the largest maker of smartphone processors, gave a weak profit forecast for the current quarter, signaling that component shortages and rising costs are taking a toll on its main market. Most Read from BloombergUS Intercepts Iran Attack on Bases, Puncturing Days of CalmWarner Bros. Deal Collapse Would Cost the Ellisons $9.8 BillionTrump Says US Will Strike Iran Hard as War Escalates AgainApple Set to Make Big Smart Home Push With Siri AI at CenterSK Hynix Profit Dis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-gives-tepid-profit-forecast-202310071.html",
-    "sentiment_polarity": 0.031,
-    "sentiment_subjectivity": 0.449
-  },
-  {
-    "title": "TSMC Stock Drops 4.1% as $2 Trillion AI Rout Spreads",
-    "published": "2026-07-29T18:38:58Z",
-    "publisher": "GuruFocus.com",
-    "summary": "TSMC's U.S. shares declined as leveraged selling spread beyond Korea despite the chipmaker's record quarterly profit.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/tsmc-stock-drops-4-1-183858715.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "Sector Update: Tech Stocks Fall Wednesday Afternoon",
-    "published": "2026-07-29T17:38:20Z",
-    "publisher": "MT Newswires",
-    "summary": "Tech stocks were lower Wednesday afternoon, with the State Street Technology Select Sector SPDR ETF",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-fall-wednesday-173820046.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "Update: Market Chatter: Taiwan Semiconductor Manufacturing, Toyota Operations Hit by Japan Earthquake",
-    "published": "2026-07-29T14:25:10Z",
-    "publisher": "MT Newswires",
-    "summary": "(Updates to include a statement from Taiwan Semiconductor Manufacturing in the fourth paragraph.)",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-taiwan-semiconductor-manufacturing-142510528.html",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "Amkor (AMKR) Lands 10 Year TSMC Arizona Deal After Record Q2 Revenue",
-    "published": "2026-07-29T11:09:34Z",
-    "publisher": "Simply Wall St.",
-    "summary": "Amkor Technology (NasdaqGS:AMKR) reported record Q2 revenue in 2026. The company announced a 10 year manufacturing partnership with TSMC for an advanced packaging facility in Arizona. Amkor expanded customer programs in AI and high performance computing, focusing on advanced packaging solutions. The company is migrating System in Package production from Korea to Vietnam to support supply chain efficiency and cost management. Amkor Technology shareholders have seen mixed recent trading, with...",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/amkor-amkr-lands-10-tsmc-110934163.html",
-    "sentiment_polarity": 0.192,
-    "sentiment_subjectivity": 0.448
-  },
-  {
-    "title": "Nvidia Partner Quanta Seeks Up to $2.2 Billion From Offering",
-    "published": "2026-07-29T10:00:50Z",
-    "publisher": "Bloomberg",
-    "summary": "(Bloomberg) -- Artificial-intelligence server maker Quanta Computer Inc. is seeking to raise as much as $2.19 billion from a sale of global depositary shares, in an offering that may be the biggest Taiwanese stock sale in 19 years. Most Read from BloombergUS Intercepts Iran Attack on Bases, Puncturing Days of CalmSK Hynix Profit Disappoints, Spending Soars to $31 BillionNvidia’s $750 Billion in Deals Reignite Circular AI FearsApple Set to Make Big Smart Home Push With Siri AI at CenterChip Rout",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-partner-quanta-seeks-2-100050526.html",
-    "sentiment_polarity": 0.183,
-    "sentiment_subjectivity": 0.289
-  },
-  {
-    "title": "Taiwan's UMC raises 2026 capex, expands Singapore and Taiwan fabs for AI demand",
-    "published": "2026-07-29T09:37:07Z",
-    "publisher": "Reuters",
-    "summary": "Taiwanese chipmaker United Microelectronics Corp (UMC) said on Wednesday its board approved an expansion plan, including additional cleanroom capacity at its ‌Singapore facility and a new fab building at its flagship Tainan campus in ‌Taiwan, to meet growing AI-driven demand.  • “The plan will be executed in phases, enabling UMC to remain focused on ​capital discipline while flexibly deploying capacity to fulfil customer demand,\" said CEO Jason Wang in an earnings statement.  • \"As a result, 2026 capital expenditure budget will be revised upward to US$2 billion.”",
-    "link": "https://finance.yahoo.com/technology/ai/articles/taiwans-umc-raises-2026-capex-093707401.html",
-    "sentiment_polarity": 0.136,
-    "sentiment_subjectivity": 0.455
-  },
-  {
-    "title": "3 Stocks I'm Buying Over SpaceX Right Now",
-    "published": "2026-07-29T07:20:00Z",
-    "publisher": "Motley Fool",
-    "summary": "Space Exploration Technologies, commonly known as SpaceX, doesn't have any profits to speak of.",
-    "link": "https://www.fool.com/investing/2026/07/29/3-stocks-im-buying-over-spacex-right-now/",
-    "sentiment_polarity": -0.007,
-    "sentiment_subjectivity": 0.518
-  },
-  {
-    "title": "Taiwan Semiconductor Manufacturing (NYSE:TSM) Stock Faces Fresh Questions Over China Tools And AI Spending",
-    "published": "2026-07-29T04:27:58Z",
-    "publisher": "Simply Wall St.",
-    "summary": "Investors are watching Taiwan Semiconductor Manufacturing (NYSE:TSM) as concern grows over rising Chinese competition in advanced chipmaking tools, including ultraviolet etching technology. At the same time, questions around how long the current artificial intelligence spending boom can continue are affecting sentiment toward TSMC and major chip suppliers. These developments are drawing fresh attention to long term industry positioning and potential shifts in semiconductor manufacturing...",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/taiwan-semiconductor-manufacturing-nyse-tsm-042758663.html",
-    "sentiment_polarity": 0.033,
-    "sentiment_subjectivity": 0.493
-  },
-  {
-    "title": "What Will SK Hynix’s Share Conversion Mean for Its US Premium?",
-    "published": "2026-07-29T00:56:05Z",
-    "publisher": "Bloomberg",
-    "summary": "(Bloomberg) -- The lofty premium on SK Hynix Inc.’s US-listed shares, following its $26.5 billion mega listing, will come under scrutiny as the memory chip giant’s stock becomes convertible.Most Read from BloombergChip Rout Deepens on Circular Funding, China Competition FearsNvidia’s $750 Billion in Deals Reignite Circular AI FearsApple Set to Make Big Smart Home Push With Siri AI at CenterCitadel Securities Sees Warsh Delivering Surprise Fed HikeSpaceX Rebounds After Briefly Plunging 20% Below",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-share-conversion-mean-005605511.html",
-    "sentiment_polarity": -0.016,
-    "sentiment_subjectivity": 0.477
-  },
-  {
-    "title": "Japan Quake Leads to Mall Collapse, Trapping People Inside",
-    "published": "2026-07-29T00:31:00Z",
-    "publisher": "The Wall Street Journal",
-    "summary": "Rescue operations were under way at a shopping mall and over 200,000 people in the region were issued with evacuation orders.",
-    "link": "https://www.wsj.com/world/asia/japan-quake-causes-explosion-at-mall-traps-shoppers-7a1d5591?siteid=yhoof2&yptr=yahoo",
-    "sentiment_polarity": 0.0,
-    "sentiment_subjectivity": 0.0
-  },
-  {
-    "title": "EXCLUSIVE: After Nvidia And SK Hynix, These 3 AI Stocks Could Be The Next Winners, CEO Says",
-    "published": "2026-07-28T22:00:27Z",
-    "publisher": "Benzinga",
-    "summary": "The first wave of the AI boom crowned Nvidia Corp. and memory leader SK Hynix Inc. as Wall Street’s biggest winners. But as AI infrastructure spending broadens, the next opportunities may lie deeper in the supply chain. GraniteShares CEO Will...",
-    "link": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-sk-hynix-3-220027741.html",
-    "sentiment_polarity": 0.083,
-    "sentiment_subjectivity": 0.111
-  },
-  {
-    "title": "These 3 Companies Reported Record Results and Raised Guidance",
-    "published": "2026-07-28T21:28:00Z",
-    "publisher": "Zacks",
-    "summary": "Abbott Laboratories, Taiwan Semiconductor, and Johnson & Johnson have all delivered strong earnings releases in the Q2 cycle, with each breaking records while also lifting their outlooks.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/3-companies-reported-record-results-212800831.html",
+    "summary": "Services like Meta’s Muse AI just increase demand for chips. But they’re also a big win for software",
+    "link": "https://www.barrons.com/articles/ai-agents-meta-muse-stocks-chips-cb06386a?siteid=yhoof2&yptr=yahoo",
     "sentiment_polarity": 0.433,
-    "sentiment_subjectivity": 0.733
+    "sentiment_subjectivity": 0.417
   },
   {
-    "title": "TSMC and Tencent break into the top 100 of the Fortune Global 500 list, as Asia rides the AI boom",
-    "published": "2026-07-28T21:00:00Z",
-    "publisher": "Fortune",
-    "summary": "Here's who's rising, and who's debuting, from Asia on this year's Global 500, Fortune's ranking of the world's largest companies by revenue.",
-    "link": "https://finance.yahoo.com/technology/articles/tsmc-tencent-break-top-100-210000080.html",
-    "sentiment_polarity": 0.167,
-    "sentiment_subjectivity": 0.167
+    "title": "Nvidia Supplier FormFactor’s Stock Surges After Deutsche Bank Says It’s a Buy",
+    "published": "2026-09-30T17:49:00Z",
+    "publisher": "Barrons.com",
+    "summary": "FormFactor is Nvidia’s second-biggest supplier of chip-testing equipment. Deutsche Bank says the stock is a Buy.",
+    "link": "https://www.barrons.com/articles/nvidia-formfactor-stock-4aca02ed?siteid=yhoof2&yptr=yahoo",
+    "sentiment_polarity": 0.0,
+    "sentiment_subjectivity": 0.0
   },
   {
-    "title": "Why Amkor Plunged Today",
-    "published": "2026-07-28T20:05:42Z",
+    "title": "TSMC (TSM) is a Great Momentum Stock: Should You Buy?",
+    "published": "2026-09-30T15:00:02Z",
+    "publisher": "Zacks",
+    "summary": "Does TSMC (TSM) have what it takes to be a top stock pick for momentum investors? Let's find out.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/tsmc-tsm-great-momentum-stock-150002955.html",
+    "sentiment_polarity": 0.65,
+    "sentiment_subjectivity": 0.625
+  },
+  {
+    "title": "TSMC's $265 Billion U.S. Expansion May Be Getting Even Bigger",
+    "published": "2026-09-30T14:25:20Z",
+    "publisher": "GuruFocus.com",
+    "summary": "The world's largest contract chipmaker is evaluating a potential Texas expansion on top of its enormous manufacturing commitment in Arizona.",
+    "link": "https://finance.yahoo.com/technology/articles/tsmcs-265-billion-u-expansion-142520071.html",
+    "sentiment_polarity": 0.125,
+    "sentiment_subjectivity": 0.725
+  },
+  {
+    "title": "Target upgraded, Moderna downgraded: Wall Street's top analyst calls",
+    "published": "2026-09-30T13:40:37Z",
+    "publisher": "The Fly",
+    "summary": "Target upgraded, Moderna downgraded: Wall Street's top analyst calls",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/target-upgraded-moderna-downgraded-wall-134037091.html",
+    "sentiment_polarity": 0.5,
+    "sentiment_subjectivity": 0.5
+  },
+  {
+    "title": "TSMC Reportedly Weighs Texas Chip Investment On Top Of $265B Arizona Push",
+    "published": "2026-09-30T13:17:20Z",
+    "publisher": "Stocktwits",
+    "summary": "TSMC increased its Arizona commitment by $100 billion in July, bringing the total from $165 billion to $265 billion.",
+    "link": "https://stocktwits.com/news-articles/markets/equity/tsmc-weighs-texas-chip-investment-on-top-of-265-b-arizona-push/cZMF7zVRBhY",
+    "sentiment_polarity": 0.25,
+    "sentiment_subjectivity": 0.625
+  },
+  {
+    "title": "TSMC Is Ready to Spend $265 Billion in the U.S. It Could Spend Even More.",
+    "published": "2026-09-30T13:10:00Z",
+    "publisher": "Barrons.com",
+    "summary": "Taiwan Semiconductor Manufacturing already plans to invest big in the U. S.—$265 billion.  Taiwan Semiconductor  is considering whether to build a second American manufacturing hub in Texas, according to Reuters and Taiwanese media, which cited sources familiar with the matter.  Taiwan Semi’s American depositary receipts were down 0.6% Wednesday in premarket trading.",
+    "link": "https://www.barrons.com/articles/taiwan-semi-stock-us-hub-acf4515d?siteid=yhoof2&yptr=yahoo",
+    "sentiment_polarity": 0.115,
+    "sentiment_subjectivity": 0.236
+  },
+  {
+    "title": "Anthropic’s Prospectus Shows a Giant Loss and an Even Bigger Ask",
+    "published": "2026-09-30T12:45:58Z",
+    "publisher": "24/7 Wall St.",
+    "summary": "Anthropic filed confidentially for an IPO at a valuation that would place it above some of the most established names in tech, yet its financials raise hard questions about whether public markets will price ambition the same way private backers did.",
+    "link": "https://247wallst.com/investing/2026/09/30/anthropics-prospectus-shows-a-giant-loss-and-an-even-bigger-ask/",
+    "sentiment_polarity": 0.026,
+    "sentiment_subjectivity": 0.401
+  },
+  {
+    "title": "ASML, TSM Earnings Could Expose a New Risk for the AI Trade",
+    "published": "2026-09-30T12:05:40Z",
+    "publisher": "GuruFocus.com",
+    "summary": "Wall Street Has a Big Question for ASML and TSM Before Earnings",
+    "link": "https://finance.yahoo.com/technology/ai/articles/asml-tsm-earnings-could-expose-120540020.html",
+    "sentiment_polarity": 0.068,
+    "sentiment_subjectivity": 0.277
+  },
+  {
+    "title": "US Wants to Break Taiwan Dependence — But Here's Why Taipei Will Remain 'Central' Character in the AI Chips Story",
+    "published": "2026-09-30T11:30:06Z",
+    "publisher": "Benzinga",
+    "summary": "The U.S. is pouring billions into domestic semiconductor manufacturing to secure its AI ambitions, but replicating Taiwan’s decades-old chipmaking ecosystem could be far harder than building factories. US Bets Big on Domestic AI Chip Manufacturing The U.S. is stepping up efforts to reduce its reliance on Taiwan for advanced AI chips, with Taiwan Semiconductor Manufacturing Co.’s (NYSE:TSM) U.S. investment commitment reaching $265 billion. The planned expansion includes six logic fabs, two advanc",
+    "link": "https://finance.yahoo.com/technology/ai/articles/us-wants-break-taiwan-dependence-113006015.html",
+    "sentiment_polarity": 0.111,
+    "sentiment_subjectivity": 0.317
+  },
+  {
+    "title": "Meet the Magnificent Semiconductor Stock Crushing Nvidia in 2026",
+    "published": "2026-09-25T20:20:00Z",
     "publisher": "Motley Fool",
-    "summary": "Is this a golden buying opportunity for the AI beneficiary?",
-    "link": "https://www.fool.com/investing/2026/07/28/why-amkor-plunged-today/",
+    "summary": "Few companies are in a league of their own quite like this one.",
+    "link": "https://www.fool.com/investing/2026/09/25/meet-the-magnificent-semiconductor-stock-crushing/",
+    "sentiment_polarity": 0.45,
+    "sentiment_subjectivity": 0.75
+  },
+  {
+    "title": "Nvidia, AMD Love This High-Tech Facilitator. So Does Wall Street.",
+    "published": "2026-09-25T20:00:08Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "After Nvidia, AMD and Apple design the AI chips and TSMC makes them, ASE Technology steps in to complete the process.",
+    "link": "https://www.investors.com/research/ibd-stock-analysis/ase-technology-rides-ai-boom-alongside-amd-apple-nvidia-tsmc/?src=A00220&yptr=yahoo",
     "sentiment_polarity": 0.3,
     "sentiment_subjectivity": 0.5
   },
   {
-    "title": "Wall Street’s Top AI Bull Dan Ives Says the Revolution Is Only in the Third Inning. Here’s What That Means for Your Portfolio.",
-    "published": "2026-07-28T17:59:11Z",
-    "publisher": "24/7 Wall St.",
-    "summary": "Wedbush's most vocal AI bull thinks investors keep flinching at the wrong signals, and he has a map of five stocks that traces where the real money is moving before the crowd catches on.",
-    "link": "https://247wallst.com/investing/2026/07/28/wall-streets-top-ai-bull-dan-ives-says-the-revolution-is-only-in-the-third-inning-heres-what-that-means-for-your-portfolio/",
-    "sentiment_polarity": 0.117,
-    "sentiment_subjectivity": 0.533
-  },
-  {
-    "title": "Billionaire Stanley Druckenmiller Slashed His Stake in This Stock. But Wall Street Thinks It Could Jump 50%.",
-    "published": "2026-07-28T15:50:00Z",
-    "publisher": "Motley Fool",
-    "summary": "Stanley Druckenmiller continues to sell a core position.",
-    "link": "https://www.fool.com/investing/2026/07/28/stanley-druckenmiller-slashed-his-stake-in-this/",
+    "title": "TSMC Stocks Rise as Packaging Moves Closer to Suppliers",
+    "published": "2026-09-25T15:57:00Z",
+    "publisher": "GuruFocus.com",
+    "summary": "Kaohsiung's validation hub may shorten qualification cycles without adding disclosed revenue-producing packaging capacity.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/tsmc-stocks-rise-packaging-moves-155700706.html",
     "sentiment_polarity": 0.0,
     "sentiment_subjectivity": 0.0
   },
   {
-    "title": "TSMC says Japan plant gradually resuming operations after earthquake",
-    "published": "2026-07-28T14:24:11Z",
-    "publisher": "Reuters",
-    "summary": "Taiwan Semiconductor Manufacturing Co, the world's largest ‌contract chipmaker, said late ‌on Tuesday it had begun gradually resuming ​operations at its Japan Advanced Semiconductor Manufacturing (JASM) plant in Japan's Kumamoto prefecture after a strong earthquake prompted ‌the precautionary evacuation ⁠of workers.  The company said all personnel at the Japan site were confirmed ​safe after ​being evacuated ​in accordance with ‌internal safety procedures.  JASM's construction site was ‌unaffected, TSMC said, adding ​that parts ​of the construction work had been suspended as a safety ​precaution because ‌there could still be occasional ​aftershocks.",
-    "link": "https://finance.yahoo.com/technology/articles/tsmc-says-japan-plant-gradually-142411723.html",
-    "sentiment_polarity": 0.187,
-    "sentiment_subjectivity": 0.612
+    "title": "4 Top-Ranked Chip Stocks to Buy for Better Returns in October",
+    "published": "2026-09-25T14:40:00Z",
+    "publisher": "Zacks",
+    "summary": "AI-driven demand is boosting semiconductor stocks, with ADI, SMTC, TSM and ASMIY positioned for growth across chips and AI infrastructure.",
+    "link": "https://finance.yahoo.com/technology/ai/articles/4-top-ranked-chip-stocks-144000450.html",
+    "sentiment_polarity": 0.5,
+    "sentiment_subjectivity": 0.5
   },
   {
-    "title": "Semiconductor stock charts just formed this bearish shape that signals more potential losses",
-    "published": "2026-07-27T14:54:40Z",
+    "title": "HSBC Upgrades Synopsys to Buy, Sees 28% Earnings Growth Through 2028",
+    "published": "2026-09-25T14:15:42Z",
+    "publisher": "24/7 Wall St.",
+    "summary": "HSBC just flipped its rating on Synopsys with a price target that towers above Wall Street consensus, and the reasoning behind it reframes the chip design giant as something the market may not have priced in yet.",
+    "link": "https://247wallst.com/investing/2026/09/25/hsbc-upgrades-synopsys-to-buy-sees-28-earnings-growth-through-2028/",
+    "sentiment_polarity": -0.133,
+    "sentiment_subjectivity": 0.6
+  },
+  {
+    "title": "Advanced Micro Devices vs. Taiwan Semiconductor Manufacturing: Which Technology Stock Is a Better Buy in 2026?",
+    "published": "2026-09-25T13:03:01Z",
+    "publisher": "Motley Fool",
+    "summary": "AMD trades at an 80x forward P/E while TSMC commands a 45% net margin, a stark contrast that frames the growth-versus-stability trade-off.",
+    "link": "https://www.fool.com/coverage/better-buy/2026/09/25/advanced-micro-devices-vs-taiwan-semiconductor-manufacturing-which-technology-stock-is-a-better-buy-in-2026/",
+    "sentiment_polarity": 0.175,
+    "sentiment_subjectivity": 0.425
+  },
+  {
+    "title": "Bet on These 5 Dividend Growth Stocks Amid Rising Treasury Yields",
+    "published": "2026-09-25T12:28:00Z",
+    "publisher": "Zacks",
+    "summary": "Rising Treasury yields are reshaping market preferences, putting dividend growth stocks like EnerSys and Amgen in focus for income and growth.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/bet-5-dividend-growth-stocks-122800072.html",
+    "sentiment_polarity": 0.0,
+    "sentiment_subjectivity": 0.0
+  },
+  {
+    "title": "Technology Stocks Are Back, Because Nothing Else Is",
+    "published": "2026-09-25T12:23:50Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "A month ago, only seven technology stocks appeared in the IBD 50 and none in the top 25, as the outlook for artificial intelligence dimmed.  Today, tech stocks are back in force with the likes of Nvidia, Advanced Micro Devices, Palantir and Taiwan Semiconductor showing up on the list.  In fact, Technology and Communications Services are the only two S&P sectors higher in September, while others nurse losses of about 2% to 6%.",
+    "link": "https://www.investors.com/stock-lists/ibd-50/technology-tech-stocks-ibd-50-nvidia-palantir-amd-micron/?src=A00220&yptr=yahoo",
+    "sentiment_polarity": 0.069,
+    "sentiment_subjectivity": 0.575
+  },
+  {
+    "title": "Dow Jones Futures Signal Rebound For Resilient Market; Tesla, Akamai, Taiwan Semi In Focus",
+    "published": "2026-09-25T12:04:53Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "Futures rose, with the market showing resilience even as yields keep rising. Taiwan Semi is a buy. Tesla held a Semi event.",
+    "link": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-market-rally-resilient-yields-oil-prices-rising-tesla-semi-event/?src=A00220&yptr=yahoo",
+    "sentiment_polarity": 0.6,
+    "sentiment_subjectivity": 0.95
+  },
+  {
+    "title": "AMD Just Joined Nvidia in the $1 Trillion Club. At $614, Wall Street Is Paying Too Much for a Distant No. 2.",
+    "published": "2026-09-25T11:23:00Z",
+    "publisher": "Motley Fool",
+    "summary": "AMD is the latest semiconductor stock to reach a trillion-dollar market cap.",
+    "link": "https://www.fool.com/investing/2026/09/25/amd-just-joined-nvidia-in-the-1-trillion-club-at-6/",
+    "sentiment_polarity": 0.2,
+    "sentiment_subjectivity": 0.483
+  },
+  {
+    "title": "ASML vs. Applied Materials: Which AI Chip-Equipment Stock Is the Better Buy?",
+    "published": "2026-09-25T04:07:17Z",
+    "publisher": "Insider Monkey",
+    "summary": "ASML Holding N.V. (NASDAQ:ASML) and Applied Materials, Inc. (NASDAQ:AMAT) sell different tools, but both compete for the same investor dollar tied to semiconductor capital spending. ASML trades around 31 times forward earnings, while Applied Materials trades near 27 times. That modest premium raises a useful question: how much should investors pay for a near-monopoly? The […]",
+    "link": "https://finance.yahoo.com/technology/ai/articles/asml-vs-applied-materials-ai-040717818.html",
+    "sentiment_polarity": 0.171,
+    "sentiment_subjectivity": 0.389
+  },
+  {
+    "title": "Dow Jones Futures: Market Rally Resilient As Yields, Oil Prices Keep Rising; Tesla Holds Semi Event",
+    "published": "2026-09-25T03:07:06Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "The stock market rallied to close mixed even as yields and oil prices kept rising. Taiwan Semi is a buy. A Tesla Semi event took place.",
+    "link": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-market-rally-resilient-yields-oil-prices-rising-tesla-semi-event/?src=A00220&yptr=yahoo",
+    "sentiment_polarity": 0.0,
+    "sentiment_subjectivity": 0.25
+  },
+  {
+    "title": "Why Is Taiwan Semiconductor Manufacturing (TSM) Raising Wafer Prices By 3% To 6%?",
+    "published": "2026-09-25T00:17:59Z",
+    "publisher": "Simply Wall St.",
+    "summary": "Taiwan Semiconductor Manufacturing (NYSE:TSM) plans to lift wafer foundry prices by 3% to 6% starting in 2027. The largest increases are planned for advanced process nodes used in high performance computing and AI chips. Management is preparing the multi year pricing update as capacity remains tight for AI related demand and advanced packaging through 2030. This planned 3% to 6% wafer pricing move for 2027 is worth weighing against the rest of our findings. Check out 1 major warning sign...",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/why-taiwan-semiconductor-manufacturing-tsm-001759290.html",
+    "sentiment_polarity": 0.143,
+    "sentiment_subjectivity": 0.391
+  },
+  {
+    "title": "Is Taiwan Semiconductor (TSM) Stock a Better Bet than ASML Holding (ASML) as Advanced Chipmaking Accelerates?",
+    "published": "2026-09-24T21:05:04Z",
+    "publisher": "Insider Monkey",
+    "summary": "On September 8, Taiwan Semiconductor Manufacturing Company Limited (NYSE:TSM) and ASML Holding N.V. (NASDAQ:ASML) announced a collaborative industry initiative to transition the semiconductor sector to a 12-inch Extreme Ultraviolet (EUV) photomask format. Currently, chipmakers use 6-inch masks for High NA EUV systems. Shifting to 12-inch photomasks aims to boost scanner productivity, eliminate stitching constraints on […]",
+    "link": "https://finance.yahoo.com/technology/articles/taiwan-semiconductor-tsm-stock-better-210504814.html",
+    "sentiment_polarity": 0.144,
+    "sentiment_subjectivity": 0.53
+  },
+  {
+    "title": "TSMC (TSM) Advances While Market Declines: Some Information for Investors",
+    "published": "2026-09-24T20:45:06Z",
+    "publisher": "Zacks",
+    "summary": "In the latest trading session, TSMC (TSM) closed at $451.15, marking a +1.03% move from the previous day.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/tsmc-tsm-advances-while-market-204506873.html",
+    "sentiment_polarity": 0.078,
+    "sentiment_subjectivity": 0.389
+  },
+  {
+    "title": "Why Did Cadence Design Systems (CDNS) Stock Climb Today?",
+    "published": "2026-09-24T20:18:23Z",
+    "publisher": "Simply Wall St.",
+    "summary": "Cadence Design Systems (CDNS) is back in focus after partnering with Global Unichip Corp to support advanced custom silicon for AI accelerators and hyperscale systems built on TSMC’s latest process technologies. Recent price action reflects that story. Cadence Design Systems has a 7 day share price return of 10.43% and a 1 day move of 2.03%. However, the 90 day share price return is down 16.06% and the 1 year total shareholder return is down 13.41%, while the 5 year total shareholder return...",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/why-did-cadence-design-systems-201823533.html",
+    "sentiment_polarity": 0.069,
+    "sentiment_subjectivity": 0.393
+  },
+  {
+    "title": "AMD and Micron Get New Price Targets as Taiwan Chip Exports Hit Record $30.8B",
+    "published": "2026-09-24T20:01:38Z",
+    "publisher": "BeInCrypto",
+    "summary": "Taiwan chip exports hit a record $30.8 billion as AMD and Micron break out of the triangles that capped them since July.",
+    "link": "https://beincrypto.com/taiwan-chip-exports-amd-micron-stock-price-impact/",
+    "sentiment_polarity": 0.136,
+    "sentiment_subjectivity": 0.455
+  },
+  {
+    "title": "Nvidia, AMD Love This High-Tech Facilitator. So Does Wall Street.",
+    "published": "2026-09-24T20:00:08Z",
+    "publisher": "Investor's Business Daily",
+    "summary": "After Nvidia, AMD and Apple design the AI chips and TSMC makes them, TSE Technology steps in to complete the process.",
+    "link": "https://www.investors.com/research/ibd-stock-analysis/tse-technology-rides-ai-boom-alongside-amd-apple-nvidia-tsmc/?src=A00220&yptr=yahoo",
+    "sentiment_polarity": 0.3,
+    "sentiment_subjectivity": 0.5
+  },
+  {
+    "title": "ASML Drops 1.8% as $400 Million High-NA Tools Reach More Fabs",
+    "published": "2026-09-24T19:18:25Z",
+    "publisher": "GuruFocus.com",
+    "summary": "Customer adoption strengthens ASML's monopoly while shifting attention toward throughput, installation schedules and manufacturing returns.",
+    "link": "https://finance.yahoo.com/technology/articles/asml-drops-1-8-400-191825215.html",
+    "sentiment_polarity": 0.5,
+    "sentiment_subjectivity": 0.5
+  },
+  {
+    "title": "TSMC Slips 1% as Packaging Moves Toward Supplier Validation",
+    "published": "2026-09-24T17:33:46Z",
+    "publisher": "GuruFocus.com",
+    "summary": "Supplier co-location can shorten qualification cycles, but operations remain three years away and capacity is undisclosed.",
+    "link": "https://finance.yahoo.com/technology/articles/tsmc-slips-1-packaging-moves-173346756.html",
+    "sentiment_polarity": 0.0,
+    "sentiment_subjectivity": 0.0
+  },
+  {
+    "title": "Arm vs. Taiwan Semiconductor Manufacturing: Which Chip Stock Is a Better Buy in 2026?",
+    "published": "2026-09-23T21:40:08Z",
+    "publisher": "Motley Fool",
+    "summary": "Arm's royalty model compounds reliably across billions of devices. TSMC's factories build the chips that power every major AI system in the world. Both are essential, but only one is truly irreplaceable.",
+    "link": "https://www.fool.com/coverage/better-buy/2026/09/23/arm-vs-taiwan-semiconductor-manufacturing-which-chip-stock-is-a-better-buy-in-2026/",
+    "sentiment_polarity": 0.141,
+    "sentiment_subjectivity": 0.575
+  },
+  {
+    "title": "Not Intel. Not Nvidia. This Chip Giant Holds an Unbreakable Moat in Next-Gen Data Centers.",
+    "published": "2026-09-23T17:35:00Z",
+    "publisher": "Motley Fool",
+    "summary": "Taiwan Semiconductor holds a massive market share advantage.",
+    "link": "https://www.fool.com/investing/2026/09/23/not-intel-not-nvidia-this-chip-giant-holds-an/",
+    "sentiment_polarity": 0.0,
+    "sentiment_subjectivity": 1.0
+  },
+  {
+    "title": "Institutional Investors Invest in Long-Dated Taiwan Semiconductor Call Options - A Bullish Signal on TSM",
+    "published": "2026-09-23T17:30:02Z",
+    "publisher": "Barchart",
+    "summary": "Some institutional investors bought a large volume of Taiwan Semiconductor (TSM) call options expiring in almost 9 months. The strike price is higher (out of the money), implying they are bullish on TSM.",
+    "link": "https://www.barchart.com/story/news/4761339/institutional-investors-invest-in-long-dated-taiwan-semiconductor-call-options-a-bullish-signal-on-tsm",
+    "sentiment_polarity": 0.232,
+    "sentiment_subjectivity": 0.464
+  },
+  {
+    "title": "CPUs Are Hot Again: AMD’s Lisa Su Says the Real Demand Wave Hasn’t Even Started",
+    "published": "2026-09-23T15:10:43Z",
+    "publisher": "Barchart",
+    "summary": "The arrival of mainstream agentic AI is forcing many to rethink their CPU demand forecast. AMD's Lisa Su thinks we're only getting started.",
+    "link": "https://www.barchart.com/story/news/4758632/cpus-are-hot-again-amds-lisa-su-says-the-real-demand-wave-hasnt-even-started",
+    "sentiment_polarity": 0.237,
+    "sentiment_subjectivity": 0.663
+  },
+  {
+    "title": "Nasdaq rally hasn't stopped these tech stocks from flashing warning signs",
+    "published": "2026-09-23T14:17:10Z",
     "publisher": "Yahoo Finance",
-    "summary": "Look out below for semis?",
-    "link": "https://finance.yahoo.com/markets/article/semiconductor-stock-charts-just-formed-this-bearish-shape-that-signals-more-potential-losses-145440205.html",
+    "summary": "No stock rally is perfect, as is the case with the one seen this week in the tech-heavy Nasdaq Composite.",
+    "link": "https://finance.yahoo.com/markets/article/nasdaq-rally-hasnt-stopped-these-tech-stocks-from-flashing-warning-signs-141710781.html",
+    "sentiment_polarity": 1.0,
+    "sentiment_subjectivity": 1.0
+  },
+  {
+    "title": "Intel’s Price Targets Reveal Just How Much Is Riding on Its Turnaround",
+    "published": "2026-09-23T14:00:02Z",
+    "publisher": "24/7 Wall St.",
+    "summary": "Intel has staged one of the most dramatic stock reversals in recent memory, but our proprietary model says the rally has outrun reality. Here is what needs to happen for the thesis to actually work.",
+    "link": "https://247wallst.com/investing/2026/09/23/intels-price-targets-reveal-just-how-much-is-riding-on-its-turnaround/",
+    "sentiment_polarity": 0.053,
+    "sentiment_subjectivity": 0.33
+  },
+  {
+    "title": "Wall Street Bulls Look Optimistic About TSMC (TSM): Should You Buy?",
+    "published": "2026-09-23T13:30:04Z",
+    "publisher": "Zacks",
+    "summary": "According to the average brokerage recommendation (ABR), one should invest in TSMC (TSM). It is debatable whether this highly sought-after metric is effective because Wall Street analysts' recommendations tend to be overly optimistic. Would it be worth investing in the stock?",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-bulls-look-optimistic-133004211.html",
+    "sentiment_polarity": 0.227,
+    "sentiment_subjectivity": 0.46
+  },
+  {
+    "title": "TSMC's A14 Gains Customer Traction Ahead of 2028 Volume Production",
+    "published": "2026-09-23T12:45:00Z",
+    "publisher": "Zacks",
+    "summary": "Taiwan Semiconductor's A14 process technology is gaining strong customer traction, with tape-outs ahead of schedule and volume production targeted for 2028.",
+    "link": "https://finance.yahoo.com/technology/articles/tsmcs-a14-gains-customer-traction-124500066.html",
+    "sentiment_polarity": 0.433,
+    "sentiment_subjectivity": 0.733
+  },
+  {
+    "title": "Buy 3 Top-Ranked AI-Led Stocks at Deep Discount to Maximize Your Gains",
+    "published": "2026-09-23T12:02:00Z",
+    "publisher": "Zacks",
+    "summary": "AI infrastructure stocks AMKR, CIEN and TTMI have rallied over 30% in 2026 yet trade more than 30% below 52-week highs.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/buy-3-top-ranked-ai-120200338.html",
     "sentiment_polarity": 0.25,
+    "sentiment_subjectivity": 0.45
+  },
+  {
+    "title": "European Indexes Led Higher by Banks, Tech",
+    "published": "2026-09-23T07:23:00Z",
+    "publisher": "The Wall Street Journal",
+    "summary": "STOCKS 0719 GMT – European stock indexes rise at the open, with banking and technology stocks pushing the Stoxx 600 up 0.4%. London’s FTSE 100 is 0.4% higher, boosted by energy-intensive industrials. Software group Sage adds 1.",
+    "link": "https://www.wsj.com/finance/stocks/ai-tech-enthusiasm-sends-taiwans-taiex-to-another-record-close-7b6b839e?siteid=yhoof2&yptr=yahoo",
+    "sentiment_polarity": 0.1,
+    "sentiment_subjectivity": 0.3
+  },
+  {
+    "title": "Intel Is Up 25% in 5 Days. The $145 Price Target Just Moved Too",
+    "published": "2026-09-22T19:05:33Z",
+    "publisher": "24/7 Wall St.",
+    "summary": "Intel just staged one of its fastest rallies in years, but the analyst who called the price target before the surge thinks the move is still missing its most important catalyst.",
+    "link": "https://247wallst.com/investing/2026/09/22/intel-is-up-25-in-5-days-the-145-price-target-just-moved-too/",
+    "sentiment_polarity": 0.233,
+    "sentiment_subjectivity": 0.517
+  },
+  {
+    "title": "TSMC Gains as Packaging Moves Closer to Its Suppliers",
+    "published": "2026-09-22T18:50:26Z",
+    "publisher": "GuruFocus.com",
+    "summary": "Kaohsiung's new validation hub could shorten qualification cycles without adding disclosed production capacity.",
+    "link": "https://finance.yahoo.com/technology/articles/tsmc-gains-packaging-moves-closer-185026951.html",
+    "sentiment_polarity": 0.136,
+    "sentiment_subjectivity": 0.455
+  },
+  {
+    "title": "Here is What to Know Beyond Why Taiwan Semiconductor Manufacturing Company Ltd. (TSM) is a Trending Stock",
+    "published": "2026-09-22T13:00:06Z",
+    "publisher": "Zacks",
+    "summary": "TSMC (TSM) has been one of the stocks most watched by Zacks.com users lately. So, it is worth exploring what lies ahead for the stock.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-taiwan-semiconductor-130006890.html",
+    "sentiment_polarity": 0.4,
+    "sentiment_subjectivity": 0.3
+  },
+  {
+    "title": "Nvidia and AMD Can't Make AI Chips Without This Growth Stock. Here's Why It Could Soar.",
+    "published": "2026-09-22T12:35:00Z",
+    "publisher": "Motley Fool",
+    "summary": "ASML is one of the most important companies in the AI semiconductor ecosystem.",
+    "link": "https://www.fool.com/investing/2026/09/22/nvidia-and-amd-cant-make-ai-chips-without-this-gro/",
+    "sentiment_polarity": 0.45,
     "sentiment_subjectivity": 0.75
   },
   {
-    "title": "TSMC might set up a price hike that could come straight for your next phone, laptop, or tablet",
-    "published": "2026-07-24T21:31:02Z",
-    "publisher": "Digital Trends",
-    "summary": "Reports suggest TSMC plans to hike chip prices by up to 10% in 2027, a change that could ripple into the cost of nearly every device you buy.",
-    "link": "https://www.digitaltrends.com/computing/tsmc-just-quietly-set-up-a-price-hike-thats-coming-straight-for-your-next-phone/",
-    "sentiment_polarity": 0.1,
-    "sentiment_subjectivity": 0.267
+    "title": "TSMC Spent $15.59 Billion on CapEx in a Single Quarter, 42% More Than the Quarter Before. Here’s What It Means For the Stock.",
+    "published": "2026-09-22T10:22:37Z",
+    "publisher": "TIKR",
+    "summary": "Key TakeawaysTSMC’s gross margin expanded from 59% in the June 2025 quarter to 68% in June 2026, even as management guided the next quarter down to 66% on 2 nanometer ramp dilution, a step back that is small next to the year’s climb. Quarterly capital expenditure jumped to $15.",
+    "link": "https://www.tikr.com/blog/tsmc-spent-15-59-billion-on-capex-in-a-single-quarter-42-more-than-the-quarter-before-heres-what-it-means-for-the-stock?ref=yahoofinance",
+    "sentiment_polarity": -0.008,
+    "sentiment_subjectivity": 0.25
   },
   {
-    "title": "Intel’s Strong Earnings Couldn’t Save the Stock From an AI Spending Panic",
-    "published": "2026-07-24T20:31:00Z",
-    "publisher": "Barrons.com",
-    "summary": "Intel  strong earnings weren’t enough to keep the stock’s gains going on Friday.  Late Thursday, Intel reported per-share earnings that were almost double what analysts had forecast for the second quarter, while revenue jumped ahead of estimates.  Intel management said on Thursday’s earnings call that they were raising their 2026 capital expenditure estimates to more than $20 billion, up from around $18 billion, as the company works to meet the rising demand of its products.",
-    "link": "https://www.barrons.com/articles/intel-stock-price-earnings-ai-panic-0c53fe8c?siteid=yhoof2&yptr=yahoo",
-    "sentiment_polarity": 0.152,
-    "sentiment_subjectivity": 0.438
+    "title": "Stocks rise on AI buzz, drop in oil prices",
+    "published": "2026-09-22T02:37:48Z",
+    "publisher": "AFP",
+    "summary": "Stock markets climbed on Tuesday as the success of Meta's new AI agent and US-China talks on artificial intelligence fanned a tech-led rally.- AI apocalypse -\nUS and Chinese economic officials met Sunday in New York for closely watched talks on trade and artificial intelligence to lay the groundwork for the meeting.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/stocks-rise-ai-buzz-drop-023748822.html",
+    "sentiment_polarity": -0.061,
+    "sentiment_subjectivity": 0.444
   },
   {
-    "title": "Chip Stocks Slide Friday—Memory Favorites Micron, Sandisk Among the Big Decliners",
-    "published": "2026-07-24T17:10:48Z",
-    "publisher": "Investopedia",
-    "summary": "Intel Shares Drop Despite Strong AI-Fueled Earnings",
-    "link": "https://www.investopedia.com/chip-stocks-slide-friday-memory-favorites-micron-sandisk-among-big-decliners-mu-sndk-intel-intc-12026380",
-    "sentiment_polarity": 0.217,
-    "sentiment_subjectivity": 0.417
+    "title": "3 Chip Stocks Set to Win TSMC’s Packaging Boom",
+    "published": "2026-09-21T21:45:35Z",
+    "publisher": "24/7 Wall St.",
+    "summary": "TSMC's advanced-packaging industrial park signals a surge in chip manufacturing complexity, and the companies that profit most will not be the ones building the packages. Three equipment suppliers sit at a critical chokepoint where every additional package produced forces a spending decision manufacturers cannot easily avoid.",
+    "link": "https://247wallst.com/investing/2026/09/21/3-chip-stocks-set-to-win-tsmcs-packaging-boom/",
+    "sentiment_polarity": 0.433,
+    "sentiment_subjectivity": 0.633
   },
   {
-    "title": "Qualcomm Tells Customers That Prices Are Going Up by Double Digits",
-    "published": "2026-07-24T16:10:51Z",
-    "publisher": "Bloomberg",
-    "summary": "(Bloomberg) -- Qualcomm Inc., the biggest maker of smartphone processors, told customers that rising costs are forcing it to increase prices by a percentage in the double digits. Most Read from BloombergRetina Chip Designed to Restore Sight to Go on Sale in EuropeHegseth Turns to UNC, Virginia Tech After Dropping Ivy LeagueApple Plans Overhaul of MacBooks, iMac in Push to Meet AI DemandTrump Rebuilds Tariffs With New Levies on 60 EconomiesSpaceX Turns Away Falcon Customers in Major Bet on Starsh",
-    "link": "https://finance.yahoo.com/technology/articles/qualcomm-tells-customers-prices-going-161051194.html",
-    "sentiment_polarity": 0.14,
-    "sentiment_subjectivity": 0.291
+    "title": "GlobalFoundries Drives Gross Margin Expansion: Can the Momentum Last?",
+    "published": "2026-09-21T17:12:00Z",
+    "publisher": "Zacks",
+    "summary": "GFS is expanding gross margins through a richer revenue mix, manufacturing gains and higher utilization, while future gains hinge on execution.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/globalfoundries-drives-gross-margin-expansion-171200756.html",
+    "sentiment_polarity": 0.05,
+    "sentiment_subjectivity": 0.138
+  },
+  {
+    "title": "AMD stock crosses $1 trillion market cap for first time",
+    "published": "2026-09-21T17:01:21Z",
+    "publisher": "Quartz",
+    "summary": "AMD stock gained as much as 10% on Monday, extending a five-session winning streak driven by renewed demand for AI chips",
+    "link": "https://qz.com/amd-stock-1-trillion-market-cap-ai-chips-092126",
+    "sentiment_polarity": 0.317,
+    "sentiment_subjectivity": 0.428
+  },
+  {
+    "title": "ASML Holding (ENXTAM:ASML) Alliances Put Valuation Back In Focus",
+    "published": "2026-09-21T16:13:13Z",
+    "publisher": "Simply Wall St.",
+    "summary": "ASML Holding stock: why fresh chip alliances are back in focus ASML Holding (ENXTAM:ASML) has landed a cluster of high profile partnerships with TSMC, Samsung, Intel and Xanadu that pushes its High NA EUV and quantum oriented lithography deeper into next generation chipmaking. These fresh agreements are landing after a powerful run in ASML Holding’s share price, with a year to date share price return of 46.61% and a 1 year total shareholder return of 79.51%. However, momentum has cooled over...",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/asml-holding-enxtam-asml-alliances-161313232.html",
+    "sentiment_polarity": 0.136,
+    "sentiment_subjectivity": 0.426
   }
 ]
